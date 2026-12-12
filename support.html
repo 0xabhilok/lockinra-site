@@ -1,90 +1,86 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-direction="hybrid">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <title>LockinRa — Support &amp; Help</title>
-  <meta name="description" content="Support and help for LockinRa, a local-first, privacy-first focus & productivity app for Windows and Linux. Setup, troubleshooting, and contact." />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0f1713" />
-  <link rel="canonical" href="https://lockinra.xyz/support.html" />
-  <meta property="og:site_name" content="LockinRa" />
-  <meta property="og:title" content="LockinRa — Support &amp; Help" />
-  <meta property="og:description" content="Setup, troubleshooting, and contact for LockinRa — the local-first focus & productivity workspace." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lockinra.xyz/support.html" />
-  <meta property="og:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <style>
-    :root { --bg:#0f1713; --card:#13201a; --tile1:#3B7257; --tile2:#2A5A42; --text:#e8efe9; --muted:#9fb3a6; --line:#27392f; }
-    * { box-sizing: border-box; }
-    html { color-scheme:dark; scrollbar-width:thin; scrollbar-color:hsl(150 3% 24%) transparent; }
-    ::-webkit-scrollbar { width:10px; height:10px; }
-    ::-webkit-scrollbar-track { background:transparent; }
-    ::-webkit-scrollbar-thumb { background:hsl(150 3% 24%); border-radius:8px; border:2px solid transparent; background-clip:content-box; }
-    ::-webkit-scrollbar-thumb:hover { background:hsl(150 4% 34%); background-clip:content-box; }
-    body { margin:0; font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); }
-    a { color:#86d3a6; }
-    .wrap { max-width:760px; margin:0 auto; padding:0 22px 64px; }
-    header { background:linear-gradient(135deg,var(--tile1),var(--tile2)); padding:56px 22px; text-align:center; }
-    .mark { width:84px; height:84px; border-radius:20px; background:rgba(255,255,255,.10); display:inline-flex; align-items:center; justify-content:center; margin-bottom:18px; }
-    .mark svg { width:46px; height:46px; }
-    h1 { margin:0; font-size:34px; letter-spacing:-.5px; }
-    .tag { margin:8px 0 0; color:rgba(255,255,255,.85); font-size:18px; }
-    h2 { margin:40px 0 10px; font-size:21px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-top:14px; }
-    .muted { color:var(--muted); }
-    .btn { display:inline-block; margin-top:8px; padding:10px 18px; border-radius:10px; background:var(--tile1); color:#fff; text-decoration:none; font-weight:600; }
-    ul { padding-left:20px; }
-    footer { border-top:1px solid var(--line); margin-top:48px; padding-top:18px; color:var(--muted); font-size:14px; }
-    code { background:#0c130f; padding:2px 6px; border-radius:6px; }
-  </style>
-  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · LockinRa</title>
+  <meta name="description" content="Find setup guides and contact the developer of LockinRa.">
+  <meta name="theme-color" content="#e1edf8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lockinra.xyz/support.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="LockinRa">
+  <meta property="og:url" content="https://lockinra.xyz/support.html">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:title" content="Support · LockinRa">
+  <meta name="twitter:description" content="Find setup guides and contact the developer of LockinRa.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Support · LockinRa">
+  <meta property="og:description" content="Find setup guides and contact the developer of LockinRa.">
+  <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    (function(){
+      var theme
+      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
+      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+      document.documentElement.dataset.theme=theme
+      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
+    })()
+  </script>
+  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/story.css">
+  <script type="module" src="/site.js"></script>
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
 </head>
-<body>
-  <header>
-    <div class="mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 V17 H17"/></svg>
+<body data-page="support">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wide bar">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <nav aria-label="Main" id="nav">
+        <a href="/#how">How it works</a>
+        <a href="/#awards">Awards</a>
+        <a href="/#privacy">Privacy</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="btn primary small" href="/#download">Download</a>
+        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
     </div>
-    <h1>LockinRa</h1>
-    <p class="tag">Focus &amp; productivity for Windows — your data stays on your device.</p>
   </header>
-
-  <div class="wrap">
-    <h2>Get support</h2>
-    <div class="card">
-      <p>Questions, bugs, or feedback? We're happy to help.</p>
-      <p><strong>Email:</strong> <a href="mailto:abhilokreddydev@gmail.com">abhilokreddydev@gmail.com</a></p>
-      <p class="muted">We typically respond within a few business days.</p>
+  <main id="main"><article class="guide wrap">
+  <h1>Get support</h1>
+  <p>For questions, bugs, or feedback, write to <a href="mailto:abhilokreddydev@gmail.com">abhilokreddydev@gmail.com</a>. We typically respond within a few business days.</p>
+  <h2>Installing LockinRa</h2>
+  <p>Find the <a href="/download.html">desktop downloads</a> or follow the installation guide for your operating system.</p>
+  <ul><li><a href="/windows.html">Windows setup and SmartScreen</a></li><li><a href="/mac.html">macOS setup and Gatekeeper</a></li><li><a href="/linux.html">Linux packages, FUSE, and Wayland</a></li></ul>
+  <h2>About LockinRa</h2>
+  <p>Capture tasks by voice or text, run focus sessions with distraction reminders, track habits, take notes, and play soundscapes. LockinRa stores your work on your device and runs offline without a LockinRa account.</p>
+  <p>Voice transcription and AI run on device by default. Third-party integrations and cloud AI are opt-in. Read the <a href="/privacy.html">Privacy Policy</a> for details.</p>
+</article>
+</main>
+  <footer>
+    <div class="wide foot">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <small>© 2026 LockinRa</small>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support.html">Support</a>
+        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a>
+        <a href="#main">Back to top</a>
+      </nav>
     </div>
-
-    <h2>About LockinRa</h2>
-    <div class="card">
-      <p>LockinRa is a local-first focus and productivity app: capture tasks (by voice or text),
-         run focus sessions with distraction reminders, track habits, take notes, and play focus
-         soundscapes — all stored on your own device.</p>
-      <ul>
-        <li>Works offline; no account required.</li>
-        <li>On-device voice transcription and on-device AI by default.</li>
-        <li>Optional integrations (Google, Microsoft, GitHub, Slack) and cloud AI are opt-in.</li>
-      </ul>
-    </div>
-
-    <h2>Privacy</h2>
-    <div class="card">
-      <p>We don't track you, show ads, or sell your data.</p>
-      <p><a class="btn" href="./privacy.html">Read the Privacy Policy</a></p>
-    </div>
-
-    <footer>
-      © <span id="y"></span> LockinRa. <a href="./privacy.html">Privacy Policy</a>
-      <script>document.getElementById('y').textContent = '2026';</script>
-    </footer>
-  </div>
+  </footer>
 </body>
 </html>

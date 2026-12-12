@@ -1,53 +1,68 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-direction="hybrid">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <title>LockinRa — Privacy Policy</title>
-  <meta name="description" content="LockinRa privacy policy. Local-first and privacy-first: no accounts, no tracking, no ads, and no data selling. Your data stays on your machine." />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0f1713" />
-  <link rel="canonical" href="https://lockinra.xyz/privacy.html" />
-  <meta property="og:site_name" content="LockinRa" />
-  <meta property="og:title" content="LockinRa — Privacy Policy" />
-  <meta property="og:description" content="Local-first and privacy-first: no accounts, no tracking, no ads, no data selling." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lockinra.xyz/privacy.html" />
-  <meta property="og:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <style>
-    :root { --bg:#0f1713; --card:#13201a; --tile1:#3B7257; --tile2:#2A5A42; --text:#e8efe9; --muted:#9fb3a6; --line:#27392f; }
-    * { box-sizing: border-box; }
-    html { color-scheme:dark; scrollbar-width:thin; scrollbar-color:hsl(150 3% 24%) transparent; }
-    ::-webkit-scrollbar { width:10px; height:10px; }
-    ::-webkit-scrollbar-track { background:transparent; }
-    ::-webkit-scrollbar-thumb { background:hsl(150 3% 24%); border-radius:8px; border:2px solid transparent; background-clip:content-box; }
-    ::-webkit-scrollbar-thumb:hover { background:hsl(150 4% 34%); background-clip:content-box; }
-    body { margin:0; font:16px/1.7 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); }
-    a { color:#86d3a6; }
-    .wrap { max-width:760px; margin:0 auto; padding:0 22px 64px; }
-    header { background:linear-gradient(135deg,var(--tile1),var(--tile2)); padding:40px 22px; }
-    header .wrap { padding-bottom:0; }
-    h1 { margin:0; font-size:30px; }
-    .eff { color:rgba(255,255,255,.85); margin:6px 0 0; }
-    h2 { margin:34px 0 8px; font-size:20px; }
-    .lead { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--tile1); border-radius:10px; padding:14px 18px; margin-top:18px; }
-    ul { padding-left:22px; }
-    .muted { color:var(--muted); }
-    footer { border-top:1px solid var(--line); margin-top:48px; padding-top:18px; color:var(--muted); font-size:14px; }
-    .back { display:inline-block; margin-top:18px; color:#86d3a6; text-decoration:none; }
-  </style>
-  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · LockinRa</title>
+  <meta name="description" content="How the desktop app stores your data and what happens when you enable optional integrations and cloud AI.">
+  <meta name="theme-color" content="#e1edf8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lockinra.xyz/privacy.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="LockinRa">
+  <meta property="og:url" content="https://lockinra.xyz/privacy.html">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:title" content="Privacy Policy · LockinRa">
+  <meta name="twitter:description" content="How the desktop app stores your data and what happens when you enable optional integrations and cloud AI.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy · LockinRa">
+  <meta property="og:description" content="How the desktop app stores your data and what happens when you enable optional integrations and cloud AI.">
+  <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    (function(){
+      var theme
+      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
+      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+      document.documentElement.dataset.theme=theme
+      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
+    })()
+  </script>
+  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/story.css">
+  <script type="module" src="/site.js"></script>
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
 </head>
-<body>
-  <header><div class="wrap"><h1>LockinRa — Privacy Policy</h1><p class="eff">Effective date: 18 June 2026</p></div></header>
-  <div class="wrap">
-    <p>LockinRa (“LockinRa”, “the app”, “we”, “us”) is a local-first focus and productivity application for Windows. This policy explains what data the app handles, where it is stored, and the limited circumstances in which any data leaves your device.</p>
+<body data-page="privacy">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wide bar">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <nav aria-label="Main" id="nav">
+        <a href="/#how">How it works</a>
+        <a href="/#awards">Awards</a>
+        <a href="/#privacy">Privacy</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="btn primary small" href="/#download">Download</a>
+        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><article class="guide policy wrap">
+  <h1>LockinRa privacy policy</h1>
+  <p class="effective">Effective June 18, 2026 · Windows desktop app</p>
+  <p>LockinRa (“LockinRa”, “the app”, “we”, “us”) is a local-first focus and productivity application for Windows. This policy explains what data the app handles, where it is stored, and the limited circumstances in which any data leaves your device.</p>
 
     <p class="lead"><strong>The short version:</strong> LockinRa stores your data on your own device and runs no servers that collect it. We do not track you, show ads, or sell your data. Information leaves your device only when you explicitly connect a third-party service or enable a cloud AI provider — and then it goes directly to that provider, not to us.</p>
 
@@ -115,8 +130,20 @@
     <h2>11. Contact</h2>
     <p><a href="mailto:abhilokreddydev@gmail.com">abhilokreddydev@gmail.com</a></p>
 
-    <a class="back" href="./support.html">← Back to support</a>
-    <footer>© 2026 LockinRa.</footer>
-  </div>
+  <a class="textlink" href="/support.html">Contact support</a>
+</article>
+</main>
+  <footer>
+    <div class="wide foot">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <small>© 2026 LockinRa</small>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support.html">Support</a>
+        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a>
+        <a href="#main">Back to top</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

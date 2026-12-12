@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-direction="hybrid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install on Windows · LockinRa</title>
+  <meta name="description" content="Windows x64 installation, SmartScreen, deployment and Microsoft Store options.">
+  <meta name="theme-color" content="#e1edf8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lockinra.xyz/windows.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="LockinRa">
+  <meta property="og:url" content="https://lockinra.xyz/windows.html">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:title" content="Install on Windows · LockinRa">
+  <meta name="twitter:description" content="Windows x64 installation, SmartScreen, deployment and Microsoft Store options.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Install on Windows · LockinRa">
+  <meta property="og:description" content="Windows x64 installation, SmartScreen, deployment and Microsoft Store options.">
+  <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    (function(){
+      var theme
+      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
+      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+      document.documentElement.dataset.theme=theme
+      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
+    })()
+  </script>
+  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/story.css">
+  <script type="module" src="/site.js"></script>
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
+</head>
+<body data-page="windows">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wide bar">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <nav aria-label="Main" id="nav">
+        <a href="/#how">How it works</a>
+        <a href="/#awards">Awards</a>
+        <a href="/#privacy">Privacy</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="btn primary small" href="/#download">Download</a>
+        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><article class="guide wrap">
+  <h1>LockinRa for Windows</h1>
+  <p>Version 1.9.0 runs on 64-bit Windows 10 and 11. The per-user installer lets you choose an installation folder and needs no administrator rights.</p>
+  <a class="btn primary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.exe"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Windows .exe</a>
+  <h2>Check your download</h2>
+  <p>The direct builds lack an Authenticode signature. Compare the SHA-256 hash of the file in your Downloads folder with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. Run this in PowerShell from the same folder.</p>
+  <pre><code>Get-FileHash .\LockinRa-1.9.0-win-x64.exe -Algorithm SHA256</code></pre>
+  <p>Only continue if the checksum matches and you trust the download. If SmartScreen shows “Windows protected your PC”, choose <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+  <h2>Other ways to install</h2>
+  <p>The <a href="https://apps.microsoft.com/detail/9n6kkxpcv2jw?gl=US&amp;hl=en-US">Microsoft Store</a> signs the app and handles updates. Its version can lag behind GitHub during review. Use the MSI for managed deployment. The APPX package is also available on the release.</p>
+  <p>Browser protection requires the Chrome, Edge, or Brave extension. The Windows beta app shield covers recognized distracting apps and exempts system tools.</p>
+  <a class="textlink" href="/download.html?os=win#download">All Windows files</a>
+</article>
+</main>
+  <footer>
+    <div class="wide foot">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <small>© 2026 LockinRa</small>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support.html">Support</a>
+        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a>
+        <a href="#main">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

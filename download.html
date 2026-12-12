@@ -1,909 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-direction="hybrid">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <title>Download LockinRa — Windows, macOS &amp; Linux</title>
-  <meta name="description" content="Download LockinRa v1.9.0 — the local-first AI focus workspace. Windows installer, MSI and Microsoft Store; macOS for Apple silicon and Intel; Linux AppImage, deb and rpm. Free, no account, with SHA-256 checksums for every file." />
-  <meta name="keywords" content="download LockinRa, LockinRa Windows, LockinRa macOS, LockinRa Linux, AppImage productivity, local-first focus app download, msi installer, focus app deb rpm" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0f1713" />
-  <link rel="canonical" href="https://lockinra.xyz/download.html" />
-  <meta property="og:site_name" content="LockinRa" />
-  <meta property="og:title" content="Download LockinRa — Windows, macOS &amp; Linux" />
-  <meta property="og:description" content="v1.9.0 for every desktop. Windows, macOS (Apple silicon + Intel) and Linux, with a checksum for every file." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lockinra.xyz/download.html" />
-  <meta property="og:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <style>
-    :root {
-      --bg:#0f1713; --card:#13201a; --card-hi:#16271e; --tile1:#3B7257; --tile2:#2A5A42;
-      --primary:#4fae7e; --primary-ink:#06120c; --text:#e8efe9; --muted:#9fb3a6;
-      --line:#27392f; --line-hi:#375145; --warn:#e2b04a; --warn-line:#5a4a20;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; color-scheme:dark; scrollbar-width:thin; scrollbar-color:hsl(150 3% 24%) transparent; }
-    ::-webkit-scrollbar { width:10px; height:10px; }
-    ::-webkit-scrollbar-track { background:transparent; }
-    ::-webkit-scrollbar-thumb { background:hsl(150 3% 24%); border-radius:8px; border:2px solid transparent; background-clip:content-box; }
-    ::-webkit-scrollbar-thumb:hover { background:hsl(150 4% 34%); background-clip:content-box; }
-    body { margin:0; font:16px/1.65 -apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
-    a { color:#86d3a6; }
-    .wrap { max-width:940px; margin:0 auto; padding:0 22px 72px; }
-
-    /* ---------- header ---------- */
-    header.hero { background:linear-gradient(135deg,var(--tile1),var(--tile2)); padding:54px 22px 46px; text-align:center; }
-    .mark { width:76px; height:76px; border-radius:19px; background:rgba(255,255,255,.10); display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px; }
-    .mark svg { width:42px; height:42px; }
-    h1 { margin:0; font-size:clamp(30px,5vw,40px); letter-spacing:-.6px; line-height:1.1; }
-    .tag { margin:10px auto 0; max-width:46ch; color:rgba(255,255,255,.86); font-size:17px; }
-    .pill { display:inline-block; margin-top:18px; padding:5px 14px; border-radius:999px; background:rgba(255,255,255,.15); color:#fff; font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-family:var(--mono); }
-
-    /* ---------- detected banner ---------- */
-    .detected { display:none; margin:26px 0 0; padding:18px 20px; border-radius:14px; background:var(--card-hi); border:1px solid var(--line-hi); }
-    .detected.on { display:block; }
-    .detected .lbl { font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); }
-    .detected .row { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:8px; }
-    .detected .name { font-size:19px; font-weight:650; letter-spacing:-.2px; }
-    .detected .sub { color:var(--muted); font-size:14px; margin-top:3px; }
-
-    /* ---------- sections ---------- */
-    h2 { margin:44px 0 6px; font-size:23px; letter-spacing:-.3px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-    h2 .os { width:26px; height:26px; flex:none; opacity:.9; }
-    h2 .here { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--primary-ink); background:var(--primary); padding:3px 9px; border-radius:999px; font-weight:700; }
-    .sec-note { color:var(--muted); font-size:14.5px; margin:0 0 14px; max-width:70ch; }
-
-    /* ---------- format cards ---------- */
-    .formats { display:grid; gap:12px; }
-    @media (min-width:700px) { .formats { grid-template-columns:1fr 1fr; } .formats .wide { grid-column:1 / -1; } }
-    /* min-width:0 so a card holding a wide command block lets it scroll rather
-       than widening its grid track — one column on a phone, so that column was
-       being sized by the longest line of the terminal install. */
-    .fmt { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; transition:border-color .16s, background .16s; }
-    .fmt:hover { border-color:var(--line-hi); background:var(--card-hi); }
-    .fmt.best { border-color:rgba(79,174,126,.45); background:linear-gradient(160deg,rgba(79,174,126,.09),transparent 60%),var(--card); }
-    .fmt .top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-    .fmt .ttl { font-size:16.5px; font-weight:650; letter-spacing:-.15px; }
-    .fmt .badge { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:999px; white-space:nowrap; flex:none; }
-    .badge.rec { background:var(--primary); color:var(--primary-ink); font-weight:700; }
-    .badge.alt { background:rgba(255,255,255,.07); color:var(--muted); border:1px solid var(--line); }
-    .fmt .why { color:var(--muted); font-size:14px; line-height:1.55; margin:0; flex:1; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 20px; border-radius:11px; background:var(--primary); color:var(--primary-ink); text-decoration:none; font-weight:700; font-size:15px; box-shadow:0 10px 26px rgba(40,120,80,.28); transition:transform .16s cubic-bezier(.16,1,.3,1), filter .16s; }
-    .btn:hover { transform:translateY(-1px); filter:brightness(1.06); }
-    .btn svg { width:17px; height:17px; flex:none; }
-    .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line-hi); box-shadow:none; font-weight:600; }
-    .btn.ghost:hover { background:rgba(255,255,255,.04); }
-    .btn.big { padding:15px 28px; font-size:16.5px; }
-    .meta { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.02em; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-    .meta .dot { opacity:.4; }
-
-    /* ---------- notes ---------- */
-    .note { margin-top:14px; padding:15px 18px; border-radius:13px; background:rgba(226,176,74,.06); border:1px solid var(--warn-line); font-size:14.5px; line-height:1.6; }
-    .note strong { color:var(--warn); }
-    .note p { margin:0; }
-    .note p + p { margin-top:9px; }
-    .note code, code { background:#0b110d; padding:2px 7px; border-radius:6px; font-family:var(--mono); font-size:13px; }
-    pre { background:#0b110d; border:1px solid var(--line); border-radius:11px; padding:14px 16px; overflow-x:auto; font-size:13px; font-family:var(--mono); margin:12px 0 0; }
-    pre code { background:none; padding:0; }
-
-    /* ---------- checksums ---------- */
-    details.sums { margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:2px 20px; }
-    details.sums summary { cursor:pointer; padding:16px 0; font-weight:650; font-size:15.5px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    details.sums summary::-webkit-details-marker { display:none; }
-    details.sums summary::after { content:"+"; font-family:var(--mono); color:var(--muted); font-size:19px; line-height:1; }
-    details.sums[open] summary::after { content:"–"; }
-    .sumtable { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:16px; }
-    .sumtable th { text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
-    .sumtable td { padding:10px 10px 10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-    .sumtable tr:last-child td { border-bottom:none; }
-    .sumtable .file { font-family:var(--mono); font-size:12px; color:var(--text); white-space:nowrap; }
-    .sumtable .hash { font-family:var(--mono); font-size:11.5px; color:var(--muted); word-break:break-all; line-height:1.5; }
-    .copy { background:transparent; border:1px solid var(--line-hi); color:var(--muted); border-radius:7px; padding:4px 9px; font-size:11px; font-family:var(--mono); cursor:pointer; white-space:nowrap; transition:color .15s, border-color .15s; }
-    .copy:hover { color:var(--text); border-color:var(--primary); }
-    .copy.done { color:var(--primary); border-color:var(--primary); }
-
-    /* ---------- matrix ---------- */
-    .mtx-scroll { overflow-x:auto; margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
-    .mtx { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
-    .mtx th, .mtx td { padding:13px 16px; text-align:left; border-bottom:1px solid var(--line); }
-    .mtx thead th { font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; }
-    .mtx tbody tr:last-child td { border-bottom:none; }
-    .mtx td:first-child { color:var(--text); font-weight:550; }
-    .mtx .y { color:var(--primary); font-weight:600; }
-    .mtx .p { color:var(--warn); }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-top:14px; }
-    .card ul { margin:0; padding-left:20px; }
-    .card li { margin:6px 0; }
-    .muted { color:var(--muted); }
-
-    footer { border-top:1px solid var(--line); margin-top:52px; padding-top:20px; color:var(--muted); font-size:14px; display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; }
-    .back { display:inline-block; margin-top:26px; color:var(--muted); text-decoration:none; font-size:14px; }
-    .back:hover { color:var(--text); }
-    @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } .btn:hover { transform:none; } }
-
-    /* ---------- Download instructions modal ---------- */
-    .dl-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(8, 14, 11, 0.82);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      z-index: 9999; display: flex; align-items: center; justify-content: center;
-      padding: 18px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
-    }
-    .dl-modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
-    .dl-modal-card {
-      position: relative; background: var(--card); border: 1px solid var(--line-hi);
-      border-radius: 18px; max-width: 560px; width: 100%; max-height: 88vh;
-      overflow-y: auto; padding: 26px 22px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(79, 174, 126, 0.2);
-      transform: translateY(14px) scale(0.98);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .dl-modal-backdrop.is-open .dl-modal-card { transform: translateY(0) scale(1); }
-    .dl-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .dl-modal-close {
-      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
-      background: transparent; color: var(--muted); font-size: 22px; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .dl-modal-close:hover { background: var(--line); color: #fff; }
-    .dl-modal-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px;
-      border-radius: 999px; background: rgba(79, 174, 126, 0.15);
-      border: 1px solid rgba(79, 174, 126, 0.35); color: var(--primary);
-      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .dl-modal-pill-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--primary); box-shadow: 0 0 8px var(--primary);
-    }
-    .dl-modal-title { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.3px; color: var(--text); }
-    .dl-modal-desc { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
-    .dl-modal-callout {
-      background: rgba(226, 176, 74, 0.08); border: 1px solid var(--warn-line);
-      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
-      font-size: 13.5px; color: #f0e6d2; line-height: 1.5;
-    }
-    .dl-modal-step { margin-bottom: 12px; }
-    .dl-modal-step-title {
-      font-size: 14px; font-weight: 600; color: var(--text);
-      display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
-    }
-    .dl-modal-step-num {
-      width: 20px; height: 20px; border-radius: 50%;
-      background: var(--primary); color: var(--primary-ink);
-      font-size: 11px; font-weight: 700; display: inline-flex;
-      align-items: center; justify-content: center; flex: none;
-    }
-    .dl-modal-code-box {
-      background: #0b120e; border: 1px solid var(--line);
-      border-radius: 9px; padding: 8px 12px; display: flex;
-      align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0;
-    }
-    .dl-modal-code { font-family: var(--mono); font-size: 12.5px; color: #86d3a6; white-space: nowrap; overflow-x: auto; }
-    .dl-modal-copy-btn {
-      background: transparent; border: 1px solid var(--line); border-radius: 6px;
-      color: var(--muted); font-size: 11.5px; font-weight: 600; padding: 3px 8px;
-      cursor: pointer; transition: background 0.15s, color 0.15s; flex: none;
-    }
-    .dl-modal-copy-btn:hover { background: var(--line); color: #fff; }
-    .dl-modal-copy-btn.done { color: var(--primary); border-color: var(--primary); }
-    .dl-modal-actions {
-      display: flex; gap: 12px; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line);
-    }
-    .dl-modal-btn-primary {
-      background: var(--primary); color: var(--primary-ink); border: none;
-      border-radius: 10px; padding: 10px 18px; font-weight: 600; font-size: 13.5px;
-      cursor: pointer; transition: opacity 0.15s, transform 0.15s;
-    }
-    .dl-modal-btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-    .dl-modal-btn-link { color: var(--muted); font-size: 13px; text-decoration: none; }
-    .dl-modal-btn-link:hover { color: #fff; text-decoration: underline; }
-    @keyframes sectionPulse {
-      0% { box-shadow: 0 0 0 0 rgba(79, 174, 126, 0); }
-      30% { box-shadow: 0 0 0 4px rgba(79, 174, 126, 0.4), 0 0 32px rgba(79, 174, 126, 0.25); }
-      100% { box-shadow: 0 0 0 0 rgba(79, 174, 126, 0); }
-    }
-    .pulse-highlight {
-      animation: sectionPulse 1.8s ease-out 1;
-      border-radius: 16px;
-    }
-  </style>
-  <link rel="stylesheet" href="./copy.css" />
-  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script><!-- End Cloudflare Web Analytics -->
-</head>
-<body>
-  <header class="hero">
-    <div class="mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 V17 H17"/></svg>
-    </div>
-    <h1>Download LockinRa</h1>
-    <p class="tag">One local-first focus workspace, built for all three desktops. No account, no cloud, no telemetry.</p>
-    <span class="pill">v1.9.0 · Free in open beta</span>
-  </header>
-
-  <div class="wrap">
-
-    <!-- Filled in by the detector at the bottom of this page. Hidden unless it
-         actually recognises the platform — a wrong guess is worse than none. -->
-    <div class="detected" id="detected">
-      <div class="lbl">Looks like you're on</div>
-      <div class="row">
-        <div>
-          <div class="name" id="det-name"></div>
-          <div class="sub" id="det-sub"></div>
-        </div>
-        <a class="btn big" id="det-btn" href="#" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-          <span id="det-label">Download</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- ===================== WINDOWS ===================== -->
-    <section id="windows" data-os="win">
-      <h2>
-        <svg class="os" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.2 4.5v7.02H3V5.5Zm0 13L10.2 19.5v-6.93H3V18.5Zm8.3 1.15L21 21V12.57h-9.7v7.08Zm0-15.3v7.17H21V3l-9.7 1.35Z"/></svg>
-        Windows
-        <span class="here" data-here hidden>You're here</span>
-      </h2>
-      <p class="sec-note">Windows 10 and 11, 64-bit. The installer is what most people want; the other two exist for the Store and for managed deployments.</p>
-
-      <div class="formats">
-        <div class="fmt best">
-          <div class="top">
-            <div class="ttl">Installer · <code>.exe</code></div>
-            <span class="badge rec">Recommended</span>
-          </div>
-          <p class="why">The normal download. Installs per-user, so it needs no administrator rights, and lets you pick the install folder.</p>
-          <a class="btn" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.exe" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download for Windows
-          </a>
-          <div class="meta"><span>x64</span><span class="dot">·</span><span>223&nbsp;MB</span><span class="dot">·</span><span>NSIS</span></div>
-        </div>
-
-        <div class="fmt">
-          <div class="top">
-            <div class="ttl">Microsoft Store</div>
-            <span class="badge alt">Auto-updates</span>
-          </div>
-          <p class="why">Installs and updates through the Store, with no SmartScreen prompt — Microsoft signs the package. Store releases go through review, so this channel can trail the direct download by a version.</p>
-          <a class="btn ghost" href="https://apps.microsoft.com/detail/9N6KKXPCV2JW" target="_blank" rel="noopener">
-            <svg viewBox="0 0 23 23" style="width:15px;height:15px;"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
-            Get it from the Store
-          </a>
-          <div class="meta"><span>Signed by Microsoft</span><span class="dot">·</span><span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.appx" style="color:inherit;">.appx</a> on the release</span></div>
-        </div>
-
-        <div class="fmt wide">
-          <div class="top">
-            <div class="ttl">Windows Installer · <code>.msi</code></div>
-            <span class="badge alt">For IT / deployment</span>
-          </div>
-          <p class="why">A standard MSI for silent installs and Group Policy rollout — <code class="cmd-inline">msiexec /i LockinRa-1.9.0-win-x64.msi /qn</code>. Same app as the <code>.exe</code>; pick this only if your deployment tooling needs an MSI.</p>
-          <a class="btn ghost" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.msi" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download the MSI
-          </a>
-          <div class="meta"><span>x64</span><span class="dot">·</span><span>291&nbsp;MB</span><span class="dot">·</span><span>WiX</span></div>
-        </div>
-      </div>
-
-      <div class="note">
-        <p><strong>Windows will warn you the first time.</strong> The direct downloads are not signed with an Authenticode certificate yet, so SmartScreen shows "Windows protected your PC". Choose <strong>More info → Run anyway</strong>. The Store build does not do this, because Microsoft signs it on their side.</p>
-        <p class="muted" style="margin-bottom:0;">A code-signing certificate is the fix, and the release pipeline is already wired for one. Until there is a certificate, verifying the SHA-256 below is the real check — it tells you the file is byte-for-byte what was published.</p>
-      </div>
-    </section>
-
-    <!-- ===================== MACOS ===================== -->
-    <section id="macos" data-os="mac">
-      <h2>
-        <svg class="os" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-1-2.4-3.9ZM14.2 5.9c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3Z"/></svg>
-        macOS
-        <span class="here" data-here hidden>You're here</span>
-      </h2>
-      <p class="sec-note">macOS 11 Big Sur or newer. Separate builds per chip rather than a universal binary — a universal app would carry both database engines and double everyone's download to serve one.</p>
-
-      <div class="formats">
-        <div class="fmt best">
-          <div class="top">
-            <div class="ttl">Apple silicon · <code>.dmg</code></div>
-            <span class="badge rec">M1–M4</span>
-          </div>
-          <p class="why">For every Mac with an Apple chip. Not sure? Apple menu → <em>About This Mac</em> — "Apple M1/M2/M3/M4" means this one.</p>
-          <a class="btn" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-arm64.dmg" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download for Apple silicon
-          </a>
-          <div class="meta"><span>arm64</span><span class="dot">·</span><span>273&nbsp;MB</span></div>
-        </div>
-
-        <div class="fmt">
-          <div class="top">
-            <div class="ttl">Intel · <code>.dmg</code></div>
-            <span class="badge alt">x86-64</span>
-          </div>
-          <p class="why">For Intel Macs — <em>About This Mac</em> reports an Intel processor rather than an Apple chip.</p>
-          <a class="btn ghost" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-x64.dmg" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download for Intel
-          </a>
-          <div class="meta"><span>x64</span><span class="dot">·</span><span>278&nbsp;MB</span></div>
-        </div>
-
-        <div class="fmt wide">
-          <div class="top">
-            <div class="ttl">Zip archives · <code>.zip</code></div>
-            <span class="badge alt">For updates &amp; scripting</span>
-          </div>
-          <p class="why">The same app as a plain archive, which is the format the updater consumes. Useful if you deploy with a script; for a normal install take the <code>.dmg</code> above.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="btn ghost" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-arm64.zip" download>Apple silicon zip</a>
-            <a class="btn ghost" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-x64.zip" download>Intel zip</a>
-          </div>
-          <div class="meta"><span>arm64 266&nbsp;MB</span><span class="dot">·</span><span>x64 273&nbsp;MB</span></div>
-        </div>
-
-        <div class="fmt wide">
-          <div class="top">
-            <div class="ttl">Terminal install · <code>install-macos.sh</code></div>
-            <span class="badge rec">No Gatekeeper warning</span>
-          </div>
-          <p class="why">The quarantine flag that makes Gatekeeper block the app is attached by the program doing the downloading. Browsers set it; <code>curl</code> does not. Install from a terminal and there is nothing to override, because nothing was ever flagged.</p>
-          <div class="cmd" style="margin-top:0;">
-            <div class="cmd-bar"><span class="cmd-label">Step 1 · Download the script</span></div>
-            <pre><code>curl -fsSL https://lockinra.xyz/install-macos.sh -o install-macos.sh</code></pre>
-          </div>
-          <div class="cmd">
-            <div class="cmd-bar"><span class="cmd-label">Step 2 · Read it first</span></div>
-            <pre><code>less install-macos.sh</code></pre>
-          </div>
-          <div class="cmd">
-            <div class="cmd-bar"><span class="cmd-label">Step 3 · Run it</span></div>
-            <pre><code>bash install-macos.sh</code></pre>
-          </div>
-          <div class="meta"><span>Picks your chip</span><span class="dot">·</span><span>verifies SHA-256</span><span class="dot">·</span><span>no sudo</span></div>
-        </div>
-      </div>
-
-      <div class="note">
-        <p><strong>Gatekeeper blocks the first launch, and that is expected.</strong> This build is ad-hoc signed but not notarized by Apple, so opening it shows "Apple could not verify LockinRa is free of malware" — or, on older systems, "LockinRa can't be opened because Apple cannot check it for malicious software." It is a statement about a certificate we do not have, not a finding about the app.</p>
-        <p><strong>On macOS 15 Sequoia and later, right-click → Open no longer works</strong> — Apple removed that bypass, so any instructions telling you to use it (including the ones that were on this page until v1.8.0) will not help. Either use the terminal install above, or clear the flag by hand after dragging the app to Applications:</p>
-        <div class="cmd">
-          <pre><code>xattr -dr com.apple.quarantine /Applications/LockinRa.app</code></pre>
-        </div>
-        <p>The third route is <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, which only appears <em>after</em> you have tried to open the app and been blocked.</p>
-        <p class="muted" style="margin-bottom:0;">If macOS calls the app <em>damaged</em> rather than unverified, that is a broken signature and it is our bug — from v1.8.0 the build fails rather than publishing one, so please <a href="support.html">report it</a>. Notarization needs a paid Apple Developer ID; the <a href="mac.html">macOS page</a> explains the whole picture.</p>
-      </div>
-    </section>
-
-    <!-- ===================== LINUX ===================== -->
-    <section id="linux" data-os="linux">
-      <h2>
-        <svg class="os" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.2 0-3.5 1.7-3.5 4 0 1.4.2 2.3-.4 3.4-.7 1.3-2 2.6-2.6 4.4-.4 1.2-.2 2 .1 2.4-.5.5-.8 1.2-.5 1.8.2.5.7.7 1.3.9.9.3 1.6.6 2.3 1.3.5.5 1.3.8 2.1.8h2.4c.8 0 1.6-.3 2.1-.8.7-.7 1.4-1 2.3-1.3.6-.2 1.1-.4 1.3-.9.3-.6 0-1.3-.5-1.8.3-.4.5-1.2.1-2.4-.6-1.8-1.9-3.1-2.6-4.4-.6-1.1-.4-2-.4-3.4 0-2.3-1.3-4-3.5-4Zm-1.6 3.3c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9Zm3.2 0c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9Zm-1.6 2.6c.9 0 1.9.5 1.9 1 0 .3-.4.5-.8.8-.4.2-.7.5-1.1.5s-.8-.3-1.2-.5c-.4-.3-.8-.5-.8-.8 0-.5 1-1 2-1Z"/></svg>
-        Linux
-        <span class="here" data-here hidden>You're here</span>
-      </h2>
-      <p class="sec-note">Built on Ubuntu 22.04, so the glibc floor is as low as it can reasonably go. x86-64.</p>
-
-      <div class="formats">
-        <div class="fmt best">
-          <div class="top">
-            <div class="ttl">AppImage</div>
-            <span class="badge rec">Any distro</span>
-          </div>
-          <p class="why">One portable file, no package manager and no root. Mark it executable and run it.</p>
-          <a class="btn" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.AppImage" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download the AppImage
-          </a>
-          <div class="meta"><span>x86_64</span><span class="dot">·</span><span>291&nbsp;MB</span></div>
-        </div>
-
-        <div class="fmt">
-          <div class="top">
-            <div class="ttl">Debian &amp; Ubuntu · <code>.deb</code></div>
-            <span class="badge alt">apt</span>
-          </div>
-          <p class="why">Installs into the system with a launcher entry, and pulls in the libraries Electron's sandbox needs.</p>
-          <a class="btn ghost" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-amd64.deb" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download the deb
-          </a>
-          <div class="meta"><span>amd64</span><span class="dot">·</span><span>206&nbsp;MB</span></div>
-        </div>
-
-        <div class="fmt wide">
-          <div class="top">
-            <div class="ttl">Fedora &amp; openSUSE · <code>.rpm</code></div>
-            <span class="badge alt">dnf / zypper</span>
-          </div>
-          <p class="why">The same system install for RPM distributions.</p>
-          <a class="btn ghost" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.rpm" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-            Download the rpm
-          </a>
-          <div class="meta"><span>x86_64</span><span class="dot">·</span><span>207&nbsp;MB</span></div>
-        </div>
-      </div>
-
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">AppImage</span></div>
-        <pre><code>chmod +x LockinRa-1.9.0-linux-x86_64.AppImage
-./LockinRa-1.9.0-linux-x86_64.AppImage</code></pre>
-      </div>
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">Debian · Ubuntu</span></div>
-        <pre><code>sudo apt install ./LockinRa-1.9.0-linux-amd64.deb</code></pre>
-      </div>
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">Fedora · openSUSE</span></div>
-        <pre><code>sudo dnf install ./LockinRa-1.9.0-linux-x86_64.rpm</code></pre>
-      </div>
-
-      <div class="note">
-        <p><strong>Two things behave differently on Linux.</strong> Under <strong>Wayland</strong> there is no protocol for reading another window's title, so desktop-app distraction detection goes quiet — the browser extension still covers the web, and tasks, notes, timers, habits and the AI are all unaffected. Under X11 it works fully.</p>
-        <p class="muted" style="margin-bottom:0;">And the focus mini-player's "now playing" needs <code>playerctl</code>, which most distributions do not install by default. Without it the surface simply reads as nothing playing. The <a href="linux.html">Linux page</a> has the details.</p>
-      </div>
-    </section>
-
-    <!-- ===================== VERIFY ===================== -->
-    <h2 id="verify">Verify what you downloaded</h2>
-    <p class="sec-note">Because the Windows and macOS builds are not signed with a paid certificate yet, the checksum is the meaningful integrity check: it proves the file on your disk is byte-for-byte the file that was published. Compare the output against the row below.</p>
-
-    <div class="cmd">
-      <div class="cmd-bar"><span class="cmd-label">Windows · PowerShell</span></div>
-      <pre><code>Get-FileHash .\LockinRa-1.9.0-win-x64.exe -Algorithm SHA256</code></pre>
-    </div>
-    <div class="cmd">
-      <div class="cmd-bar"><span class="cmd-label">macOS</span></div>
-      <pre><code>shasum -a 256 LockinRa-1.9.0-mac-arm64.dmg</code></pre>
-    </div>
-    <div class="cmd">
-      <div class="cmd-bar"><span class="cmd-label">Linux</span></div>
-      <pre><code>sha256sum LockinRa-1.9.0-linux-x86_64.AppImage</code></pre>
-    </div>
-
-    <details class="sums">
-      <summary>SHA-256 for every v1.9.0 file</summary>
-      <table class="sumtable">
-        <thead><tr><th>File</th><th>SHA-256</th><th></th></tr></thead>
-        <tbody id="sumbody">
-          <tr><td class="file">win-x64.exe</td><td class="hash">412a7de68729d53f2491c422243aad7b90e19ca05a5486e36b2050843a9e763f</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">win-x64.msi</td><td class="hash">7c1d456fa1ff57352a4155ea982d305bcca89c9bb617da58d26cb2245acbbe23</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">win-x64.appx</td><td class="hash">b784cd30f187653f390ae2a2d621d8dfc78ea5a13b115d621612b86d9ee35b97</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">mac-arm64.dmg</td><td class="hash">378194c851eb9bb06a9581f59622c0a2080a5309bc7a7eb78ef2a3ac3e470bbf</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">mac-x64.dmg</td><td class="hash">63eca69092fd03879ceb7b5bd8759629f3f3d0813cc1a3e6046ff4906006447b</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">mac-arm64.zip</td><td class="hash">a2b0ca1b81c1a897ac12beab9a971d7315862b6c6c3f9c7125612910cc4e284d</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">mac-x64.zip</td><td class="hash">fab8c3733515ddba502e9f3bfd089b7096f4a3e659ee61eb8266248ac042358c</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">linux-x86_64.AppImage</td><td class="hash">debb91817c2f45703f68801f5ce8c18b42f046170f6c14b7345d2e84c88063cb</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">linux-amd64.deb</td><td class="hash">bbf777935ca91ac7a35d5d5ac439c78baff91531a7b93ef530bf1c1aa97908e3</td><td><button class="copy">copy</button></td></tr>
-          <tr><td class="file">linux-x86_64.rpm</td><td class="hash">c7e26fd80cd370b6c6486e567d7a903ba4df0cae20c7816b179391af67f436d7</td><td><button class="copy">copy</button></td></tr>
-        </tbody>
-      </table>
-      <p class="muted" style="font-size:13.5px;margin:0 0 18px;">Also published as <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/SHA256SUMS.txt">SHA256SUMS.txt</a> on the release.</p>
-    </details>
-
-    <!-- ===================== WHAT DIFFERS ===================== -->
-    <h2>What differs by platform</h2>
-    <p class="sec-note">Everything that makes LockinRa what it is — tasks, notes, focus sessions, habits, screen time, the local AI — is identical everywhere. These are the parts that touch the operating system directly, and this is the honest state of each.</p>
-    <div class="mtx-scroll">
-      <table class="mtx">
-        <thead><tr><th>Capability</th><th>Windows</th><th>macOS</th><th>Linux</th></tr></thead>
-        <tbody>
-          <tr><td>App &amp; window tracking</td><td class="y">Full</td><td class="p">Titles need Screen&nbsp;Recording</td><td class="p">X11 full · Wayland app-level only</td></tr>
-          <tr><td>Website blocking (extension)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-          <tr><td>Launch apps from Workspaces</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-          <tr><td>Run at startup</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes (XDG autostart)</td></tr>
-          <tr><td>Close to tray</td><td class="y">Yes</td><td class="y">Yes</td><td class="p">Only where a tray exists</td></tr>
-          <tr><td>Now playing in mini-player</td><td class="y">Yes</td><td class="y">Music &amp; Spotify</td><td class="p">Needs <code>playerctl</code></td></tr>
-          <tr><td>Local AI (Ollama)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-          <tr><td>Signed build</td><td class="p">Store only</td><td class="p">Ad-hoc, not notarized</td><td class="p">Unsigned</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- ===================== REQUIREMENTS ===================== -->
-    <h2>System requirements</h2>
-    <div class="card">
-      <ul>
-        <li><strong>Windows</strong> 10 or 11, 64-bit. <strong>macOS</strong> 11 Big Sur or newer, Apple silicon or Intel. <strong>Linux</strong> x86-64 with glibc 2.35 or newer (Ubuntu 22.04+, Fedora 36+, and equivalents).</li>
-        <li><strong>8&nbsp;GB RAM</strong> for the small local models; 16&nbsp;GB recommended for the larger ones.</li>
-        <li><strong>No GPU required.</strong> Every model in the catalog runs on CPU — a GPU only makes responses snappier.</li>
-        <li>Roughly <strong>650&nbsp;MB</strong> installed, before any language model you choose to add — the download is compressed to about a third of that.</li>
-        <li><strong>No internet needed</strong> after setup. Nothing is uploaded, because there is nowhere to upload it to.</li>
-      </ul>
-    </div>
-
-    <p style="margin-top:26px;">Deeper platform notes: <a href="mac.html">macOS</a> · <a href="linux.html">Linux</a>. Every build, including older versions, is on the <a href="https://github.com/0xabhilok/lockinra-site/releases">releases page</a>.</p>
-
-    <a class="back" href="index.html">← Back to lockinra.xyz</a>
-
-    <footer>
-      <div>© <span id="y">2026</span> LockinRa · v1.9.0</div>
-      <div><a href="./privacy.html">Privacy Policy</a> · <a href="./support.html">Support</a></div>
-    </footer>
-  </div>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download LockinRa · LockinRa</title>
+  <meta name="description" content="Find the desktop installer for your computer.">
+  <meta name="theme-color" content="#e1edf8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lockinra.xyz/download.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="LockinRa">
+  <meta property="og:url" content="https://lockinra.xyz/download.html">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:title" content="Download LockinRa · LockinRa">
+  <meta name="twitter:description" content="Find the desktop installer for your computer.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Download LockinRa · LockinRa">
+  <meta property="og:description" content="Find the desktop installer for your computer.">
+  <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <script>
-  (function () {
-    'use strict';
-
-    // ---- platform detection -------------------------------------------------
-    // Only ever used to REORDER and HIGHLIGHT. Every download stays visible and
-    // reachable no matter what this guesses, because user-agent sniffing is a
-    // hint and a wrong guess must never hide the file somebody actually needs.
-    var ua = navigator.userAgent || '';
-    var plat = navigator.platform || '';
-    var os = null;
-
-    if (/Windows|Win32|Win64|WOW64/.test(ua + plat)) os = 'win';
-    else if (/Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad|iPod/.test(ua)) os = 'mac';
-    else if (/Linux|X11/.test(ua) && !/Android/.test(ua)) os = 'linux';
-
-    var REC = {
-      win: {
-        name: 'Windows',
-        sub: 'The per-user installer — no administrator rights needed.',
-        label: 'Download for Windows',
-        href: 'https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.exe'
-      },
-      mac: {
-        name: 'macOS',
-        sub: 'Apple silicon build. On an Intel Mac, take the Intel download below.',
-        label: 'Download for Mac',
-        href: 'https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-arm64.dmg'
-      },
-      linux: {
-        name: 'Linux',
-        sub: 'The portable AppImage — no package manager, no root.',
-        label: 'Download the AppImage',
-        href: 'https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.AppImage'
-      }
-    };
-
-    // Apple silicon vs Intel cannot be read from the user agent — every Mac
-    // reports "Intel Mac OS X". A WebGL renderer string is the one reliable
-    // tell, so ask for it, and fall back to Apple silicon (the overwhelming
-    // majority of Macs in use) rather than guessing Intel and sending most
-    // visitors to the wrong build.
-    function macIsIntel() {
-      try {
-        var c = document.createElement('canvas');
-        var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
-        if (!gl) return false;
-        var ext = gl.getExtension('WEBGL_debug_renderer_info');
-        if (!ext) return false;
-        var r = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
-        return /Intel/i.test(r) && !/Apple/i.test(r);
-      } catch (e) { return false; }
-    }
-
-    if (os) {
-      var rec = REC[os];
-      if (os === 'mac' && macIsIntel()) {
-        rec = {
-          name: 'macOS',
-          sub: 'Intel build — your Mac reports an Intel graphics processor.',
-          label: 'Download for Mac (Intel)',
-          href: 'https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-x64.dmg'
-        };
-      }
-
-      var box = document.getElementById('detected');
-      document.getElementById('det-name').textContent = rec.name;
-      document.getElementById('det-sub').textContent = rec.sub;
-      document.getElementById('det-label').textContent = rec.label;
-      document.getElementById('det-btn').setAttribute('href', rec.href);
-      box.classList.add('on');
-
-      var mine = document.querySelector('section[data-os="' + os + '"]');
-      if (mine) {
-        var flag = mine.querySelector('[data-here]');
-        if (flag) flag.hidden = false;
-        // Move the matching platform directly under the banner, so the section
-        // a visitor wants is the first one they scroll into.
-        box.parentNode.insertBefore(mine, box.nextSibling);
-      }
-    }
-
-    // ---- copy buttons -------------------------------------------------------
-    document.getElementById('sumbody').addEventListener('click', function (e) {
-      var btn = e.target.closest('.copy');
-      if (!btn) return;
-      var row = btn.closest('tr');
-      var hash = row.querySelector('.hash').textContent.trim();
-
-      function done() {
-        btn.textContent = 'copied';
-        btn.classList.add('done');
-        setTimeout(function () { btn.textContent = 'copy'; btn.classList.remove('done'); }, 1600);
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(hash).then(done, fallback);
-      } else {
-        fallback();
-      }
-
-      function fallback() {
-        // Clipboard API is unavailable over plain http and in some embedded
-        // browsers; select the text so a manual copy still works.
-        var sel = window.getSelection();
-        var range = document.createRange();
-        range.selectNodeContents(row.querySelector('.hash'));
-        sel.removeAllRanges();
-        sel.addRange(range);
-        try { document.execCommand('copy'); done(); } catch (err) { /* leave it selected */ }
-      }
-    });
-
-    // ---- Mac & Linux download interceptor & permission modal -----------------
-    var modal = document.getElementById('dl-modal');
-    var modalContent = document.getElementById('dl-modal-content');
-    var currentTargetOs = null;
-
-    function openModal(osType, format) {
-      currentTargetOs = osType;
-      var html = '';
-
-      if (osType === 'mac') {
-        html = [
-          '<div class="dl-modal-header">',
-            '<div class="dl-modal-pill"><span class="dl-modal-pill-dot"></span> Download Started</div>',
-            '<button type="button" class="dl-modal-close" id="dl-modal-close" aria-label="Close">&times;</button>',
-          '</div>',
-          '<h3 class="dl-modal-title">macOS Setup &amp; Gatekeeper</h3>',
-          '<p class="dl-modal-desc">Because LockinRa is an indie release waiting on an Apple Developer certificate, macOS Gatekeeper blocks opening on first launch.</p>',
-          '<div class="dl-modal-callout">',
-            '<div style="display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:4px;color:var(--warn);">',
-              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-              '<span>Expected Gatekeeper Warning:</span>',
-            '</div>',
-            '<em>&ldquo;Apple cannot check LockinRa for malicious software&rdquo;</em>',
-            '<div style="margin-top:4px;font-size:12.5px;color:var(--muted);">This is an unsigned certificate notice from Apple, not an issue with the app.</div>',
-          '</div>',
-          '<div class="dl-modal-step">',
-            '<div class="dl-modal-step-title"><span class="dl-modal-step-num">1</span> How to Open (Choose One):</div>',
-            '<div style="font-size:13.5px;color:var(--muted);margin-bottom:6px;">',
-              '<strong>Option A (In Finder):</strong> Open <code>/Applications</code> &rarr; <strong>Right-click</strong> (or Control-click) LockinRa &rarr; choose <strong>Open</strong> &rarr; click <strong>Open</strong> again.',
-            '</div>',
-            '<div style="font-size:13.5px;color:var(--muted);margin-bottom:6px;">',
-              '<strong>Option B (Terminal &mdash; Instant):</strong> Run this command to remove the quarantine flag:',
-            '</div>',
-            '<div class="dl-modal-code-box">',
-              '<code class="dl-modal-code">xattr -cr /Applications/LockinRa.app</code>',
-              '<button type="button" class="dl-modal-copy-btn" data-copy="xattr -cr /Applications/LockinRa.app">copy</button>',
-            '</div>',
-          '</div>',
-          '<div class="dl-modal-step" style="margin-top:14px;">',
-            '<div class="dl-modal-step-title"><span class="dl-modal-step-num">2</span> Focus Tracking Permission:</div>',
-            '<p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">For LockinRa to classify active window titles and detect distractions, enable <strong>Screen Recording</strong> in <em>System Settings &rarr; Privacy &amp; Security</em>.</p>',
-          '</div>',
-          '<div class="dl-modal-actions">',
-            '<button type="button" class="dl-modal-btn-primary" id="dl-modal-ok">Got it &rarr; View macOS section</button>',
-            '<a href="mac.html" class="dl-modal-btn-link" target="_blank">Full macOS Guide &rarr;</a>',
-          '</div>'
-        ].join('');
-      } else if (osType === 'linux') {
-        var isAppImage = format === 'appimage' || format === 'default';
-        var isDeb = format === 'deb';
-        var isRpm = format === 'rpm';
-
-        html = [
-          '<div class="dl-modal-header">',
-            '<div class="dl-modal-pill"><span class="dl-modal-pill-dot"></span> Download Started</div>',
-            '<button type="button" class="dl-modal-close" id="dl-modal-close" aria-label="Close">&times;</button>',
-          '</div>',
-          '<h3 class="dl-modal-title">Linux Setup &amp; Permissions</h3>',
-          '<p class="dl-modal-desc">Linux requires setting execution permissions or installing package dependencies before running.</p>'
-        ];
-
-        if (isAppImage) {
-          html.push(
-            '<div class="dl-modal-step">',
-              '<div class="dl-modal-step-title"><span class="dl-modal-step-num">1</span> Make AppImage executable:</div>',
-              '<div class="dl-modal-code-box">',
-                '<code class="dl-modal-code">chmod +x LockinRa-1.9.0-linux-x86_64.AppImage &amp;&amp; ./LockinRa-1.9.0-linux-x86_64.AppImage</code>',
-                '<button type="button" class="dl-modal-copy-btn" data-copy="chmod +x LockinRa-1.9.0-linux-x86_64.AppImage &amp;&amp; ./LockinRa-1.9.0-linux-x86_64.AppImage">copy</button>',
-              '</div>',
-            '</div>',
-            '<div class="dl-modal-callout" style="margin-top:12px;">',
-              '<div style="font-weight:600;margin-bottom:2px;color:var(--primary);">AppImage not launching on Ubuntu 22.04+?</div>',
-              'Ubuntu 22.04 and newer do not ship <code>libfuse2</code> by default. Run:',
-              '<div class="dl-modal-code-box" style="margin-top:8px;">',
-                '<code class="dl-modal-code">sudo apt install libfuse2</code>',
-                '<button type="button" class="dl-modal-copy-btn" data-copy="sudo apt install libfuse2">copy</button>',
-              '</div>',
-            '</div>'
-          );
-        } else if (isDeb) {
-          html.push(
-            '<div class="dl-modal-step">',
-              '<div class="dl-modal-step-title"><span class="dl-modal-step-num">1</span> Install with apt:</div>',
-              '<div class="dl-modal-code-box">',
-                '<code class="dl-modal-code">sudo apt install ./LockinRa-1.9.0-linux-amd64.deb</code>',
-                '<button type="button" class="dl-modal-copy-btn" data-copy="sudo apt install ./LockinRa-1.9.0-linux-amd64.deb">copy</button>',
-              '</div>',
-            '</div>'
-          );
-        } else if (isRpm) {
-          html.push(
-            '<div class="dl-modal-step">',
-              '<div class="dl-modal-step-title"><span class="dl-modal-step-num">1</span> Install with dnf:</div>',
-              '<div class="dl-modal-code-box">',
-                '<code class="dl-modal-code">sudo dnf install ./LockinRa-1.9.0-linux-x86_64.rpm</code>',
-                '<button type="button" class="dl-modal-copy-btn" data-copy="sudo dnf install ./LockinRa-1.9.0-linux-x86_64.rpm">copy</button>',
-              '</div>',
-            '</div>'
-          );
-        }
-
-        html.push(
-          '<div class="dl-modal-step" style="margin-top:14px;">',
-            '<div class="dl-modal-step-title"><span class="dl-modal-step-num">2</span> Focus Tracking Note:</div>',
-            '<p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">Under <strong>X11</strong>, window tracking is 100% full. Under <strong>Wayland</strong>, compositor privacy restricts reading other window titles (browser tracking still works via the extension).</p>',
-          '</div>',
-          '<div class="dl-modal-actions">',
-            '<button type="button" class="dl-modal-btn-primary" id="dl-modal-ok">Got it &rarr; View Linux section</button>',
-            '<a href="linux.html" class="dl-modal-btn-link" target="_blank">Full Linux Guide &rarr;</a>',
-          '</div>'
-        );
-
-        html = html.join('');
-      }
-
-      modalContent.innerHTML = html;
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-
-      // Setup copy buttons inside modal
-      var copyBtns = modalContent.querySelectorAll('.dl-modal-copy-btn');
-      copyBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          var cmd = b.getAttribute('data-copy');
-          function done() {
-            b.textContent = 'copied!';
-            b.classList.add('done');
-            setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1800);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(cmd).then(done, function () {
-              if (window.lkCopy) window.lkCopy(cmd).then(done);
-            });
-          } else if (window.lkCopy) {
-            window.lkCopy(cmd).then(done);
-          }
-        });
-      });
-
-      var closeBtn = document.getElementById('dl-modal-close');
-      if (closeBtn) closeBtn.addEventListener('click', closeModalAndScroll);
-
-      var okBtn = document.getElementById('dl-modal-ok');
-      if (okBtn) okBtn.addEventListener('click', closeModalAndScroll);
-    }
-
-    function closeModal() {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    function closeModalAndScroll() {
-      closeModal();
-      if (currentTargetOs) {
-        scrollToSection(currentTargetOs);
-      }
-    }
-
-    function scrollToSection(osType) {
-      var secId = osType === 'mac' ? 'macos' : (osType === 'linux' ? 'linux' : null);
-      if (!secId) return;
-      var sec = document.getElementById(secId);
-      if (sec) {
-        try {
-          history.replaceState(null, '', '#' + secId);
-        } catch (e) {}
-        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        sec.classList.remove('pulse-highlight');
-        void sec.offsetWidth; // trigger reflow
-        sec.classList.add('pulse-highlight');
-      }
-    }
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModalAndScroll();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeModalAndScroll();
-      }
-    });
-
-    // Wire clicks on Mac and Linux download links
-    function handleDownloadClick(e, osType, format) {
-      // Allow the native file download to proceed
-      openModal(osType, format);
-      scrollToSection(osType);
-    }
-
-    // Top detected button
-    var detBtn = document.getElementById('det-btn');
-    if (detBtn) {
-      detBtn.addEventListener('click', function (e) {
-        if (os === 'mac') {
-          handleDownloadClick(e, 'mac', 'dmg');
-        } else if (os === 'linux') {
-          handleDownloadClick(e, 'linux', 'appimage');
-        }
-      });
-    }
-
-    // All links inside macOS section
-    var macSec = document.getElementById('macos');
-    if (macSec) {
-      var macLinks = macSec.querySelectorAll('a[download]');
-      macLinks.forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          handleDownloadClick(e, 'mac', 'dmg');
-        });
-      });
-    }
-
-    // All links inside Linux section
-    var linuxSec = document.getElementById('linux');
-    if (linuxSec) {
-      var linuxLinks = linuxSec.querySelectorAll('a[download]');
-      linuxLinks.forEach(function (link) {
-        var href = link.getAttribute('href') || '';
-        var fmt = 'appimage';
-        if (href.endsWith('.deb')) fmt = 'deb';
-        else if (href.endsWith('.rpm')) fmt = 'rpm';
-        link.addEventListener('click', function (e) {
-          handleDownloadClick(e, 'linux', fmt);
-        });
-      });
-    }
-
-    // Auto-trigger on page load if arriving with hash or query param (e.g. from index.html)
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var dlParam = params.get('dl') || params.get('download');
-      var hashParam = window.location.hash;
-      if (dlParam === 'mac' || hashParam === '#macos') {
-        setTimeout(function () {
-          scrollToSection('mac');
-          if (dlParam === 'mac') openModal('mac', 'dmg');
-        }, 300);
-      } else if (dlParam === 'linux' || hashParam === '#linux') {
-        setTimeout(function () {
-          scrollToSection('linux');
-          if (dlParam === 'linux') openModal('linux', 'appimage');
-        }, 300);
-      }
-    } catch (err) {}
-
-  })();
+    (function(){
+      var theme
+      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
+      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+      document.documentElement.dataset.theme=theme
+      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
+    })()
   </script>
-  <script src="./copy.js" defer></script>
+  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/story.css">
+  <script type="module" src="/site.js"></script>
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
+</head>
+<body data-page="download">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wide bar">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <nav aria-label="Main" id="nav">
+        <a href="/#how">How it works</a>
+        <a href="/#awards">Awards</a>
+        <a href="/#privacy">Privacy</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="btn primary small" href="/#download">Download</a>
+        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><section class="download section" id="download" aria-labelledby="download-title">
+  <div class="land endscape" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
+  <div class="wide download-inner">
+    <div class="close">
+      <img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt="">
+      <h2 id="download-title"><em>There is no tomorrow.</em><br>LOCK IN NOW.</h2>
 
-  <!-- ===================== DOWNLOAD NEXT-STEPS MODAL ===================== -->
-  <div id="dl-modal" class="dl-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="dl-modal-card">
-      <div id="dl-modal-content"></div>
+    </div>
+    <div class="os-picker">
+      <h3>Download LockinRa</h3>
+      <p class="version">v1.9.0 · Free open beta</p>
+      <div class="platform" role="tablist" aria-label="Operating system">
+        <button role="tab" aria-controls="win" id="choose-win" aria-selected="true"><svg aria-hidden="true" focusable="false" class="icon i-windows" viewBox="0 0 448 512"><path fill="currentColor" d="m0 93.7l183.6-25.3v177.4H0zm0 324.6l183.6 25.3V268.4H0zm203.8 28L448 480V268.4H203.8zm0-380.6v180.1H448V32z"/></svg>Windows</button>
+        <button role="tab" aria-controls="mac" id="choose-mac" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="icon i-apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8c-18.8-26.9-47.2-41.7-84.7-44.6c-35.5-2.8-74.3 20.7-88.5 20.7c-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2c25.2-.6 43-17.9 75.8-17.9c31.8 0 48.3 17.9 76.4 17.9c48.6-.7 90.4-82.5 102.6-119.3c-65.2-30.7-61.7-90-61.7-91.9m-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5c-24.1 1.4-52 16.4-67.9 34.9c-17.5 19.8-27.8 44.3-25.6 71.9c26.1 2 49.9-11.4 69.5-34.3"/></svg>macOS</button>
+        <button role="tab" aria-controls="linux" id="choose-linux" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="icon i-linux" viewBox="0 0 448 512"><path fill="currentColor" d="M220.8 123.3c1 .5 1.8 1.7 3 1.7c1.1 0 2.8-.4 2.9-1.5c.2-1.4-1.9-2.3-3.2-2.9c-1.7-.7-3.9-1-5.5-.1c-.4.2-.8.7-.6 1.1c.3 1.3 2.3 1.1 3.4 1.7m-21.9 1.7c1.2 0 2-1.2 3-1.7c1.1-.6 3.1-.4 3.5-1.6c.2-.4-.2-.9-.6-1.1c-1.6-.9-3.8-.6-5.5.1c-1.3.6-3.4 1.5-3.2 2.9c.1 1 1.8 1.5 2.8 1.4M420 403.8c-3.6-4-5.3-11.6-7.2-19.7c-1.8-8.1-3.9-16.8-10.5-22.4c-1.3-1.1-2.6-2.1-4-2.9c-1.3-.8-2.7-1.5-4.1-2c9.2-27.3 5.6-54.5-3.7-79.1c-11.4-30.1-31.3-56.4-46.5-74.4c-17.1-21.5-33.7-41.9-33.4-72C311.1 85.4 315.7.1 234.8 0C132.4-.2 158 103.4 156.9 135.2c-1.7 23.4-6.4 41.8-22.5 64.7c-18.9 22.5-45.5 58.8-58.1 96.7c-6 17.9-8.8 36.1-6.2 53.3c-6.5 5.8-11.4 14.7-16.6 20.2c-4.2 4.3-10.3 5.9-17 8.3s-14 6-18.5 14.5c-2.1 3.9-2.8 8.1-2.8 12.4c0 3.9.6 7.9 1.2 11.8c1.2 8.1 2.5 15.7.8 20.8c-5.2 14.4-5.9 24.4-2.2 31.7c3.8 7.3 11.4 10.5 20.1 12.3c17.3 3.6 40.8 2.7 59.3 12.5c19.8 10.4 39.9 14.1 55.9 10.4c11.6-2.6 21.1-9.6 25.9-20.2c12.5-.1 26.3-5.4 48.3-6.6c14.9-1.2 33.6 5.3 55.1 4.1c.6 2.3 1.4 4.6 2.5 6.7v.1c8.3 16.7 23.8 24.3 40.3 23c16.6-1.3 34.1-11 48.3-27.9c13.6-16.4 36-23.2 50.9-32.2c7.4-4.5 13.4-10.1 13.9-18.3c.4-8.2-4.4-17.3-15.5-29.7M223.7 87.3c9.8-22.2 34.2-21.8 44-.4c6.5 14.2 3.6 30.9-4.3 40.4c-1.6-.8-5.9-2.6-12.6-4.9c1.1-1.2 3.1-2.7 3.9-4.6c4.8-11.8-.2-27-9.1-27.3c-7.3-.5-13.9 10.8-11.8 23c-4.1-2-9.4-3.5-13-4.4c-1-6.9-.3-14.6 2.9-21.8M183 75.8c10.1 0 20.8 14.2 19.1 33.5c-3.5 1-7.1 2.5-10.2 4.6c1.2-8.9-3.3-20.1-9.6-19.6c-8.4.7-9.8 21.2-1.8 28.1c1 .8 1.9-.2-5.9 5.5c-15.6-14.6-10.5-52.1 8.4-52.1m-13.6 60.7c6.2-4.6 13.6-10 14.1-10.5c4.7-4.4 13.5-14.2 27.9-14.2c7.1 0 15.6 2.3 25.9 8.9c6.3 4.1 11.3 4.4 22.6 9.3c8.4 3.5 13.7 9.7 10.5 18.2c-2.6 7.1-11 14.4-22.7 18.1c-11.1 3.6-19.8 16-38.2 14.9c-3.9-.2-7-1-9.6-2.1c-8-3.5-12.2-10.4-20-15c-8.6-4.8-13.2-10.4-14.7-15.3q-2.1-7.35 4.2-12.3m3.3 334c-2.7 35.1-43.9 34.4-75.3 18c-29.9-15.8-68.6-6.5-76.5-21.9c-2.4-4.7-2.4-12.7 2.6-26.4v-.2c2.4-7.6.6-16-.6-23.9c-1.2-7.8-1.8-15 .9-20c3.5-6.7 8.5-9.1 14.8-11.3c10.3-3.7 11.8-3.4 19.6-9.9c5.5-5.7 9.5-12.9 14.3-18c5.1-5.5 10-8.1 17.7-6.9c8.1 1.2 15.1 6.8 21.9 16l19.6 35.6c9.5 19.9 43.1 48.4 41 68.9m-1.4-25.9c-4.1-6.6-9.6-13.6-14.4-19.6c7.1 0 14.2-2.2 16.7-8.9c2.3-6.2 0-14.9-7.4-24.9c-13.5-18.2-38.3-32.5-38.3-32.5c-13.5-8.4-21.1-18.7-24.6-29.9s-3-23.3-.3-35.2c5.2-22.9 18.6-45.2 27.2-59.2c2.3-1.7.8 3.2-8.7 20.8c-8.5 16.1-24.4 53.3-2.6 82.4c.6-20.7 5.5-41.8 13.8-61.5c12-27.4 37.3-74.9 39.3-112.7c1.1.8 4.6 3.2 6.2 4.1c4.6 2.7 8.1 6.7 12.6 10.3c12.4 10 28.5 9.2 42.4 1.2c6.2-3.5 11.2-7.5 15.9-9c9.9-3.1 17.8-8.6 22.3-15c7.7 30.4 25.7 74.3 37.2 95.7c6.1 11.4 18.3 35.5 23.6 64.6c3.3-.1 7 .4 10.9 1.4c13.8-35.7-11.7-74.2-23.3-84.9c-4.7-4.6-4.9-6.6-2.6-6.5c12.6 11.2 29.2 33.7 35.2 59c2.8 11.6 3.3 23.7.4 35.7c16.4 6.8 35.9 17.9 30.7 34.8c-2.2-.1-3.2 0-4.2 0c3.2-10.1-3.9-17.6-22.8-26.1c-19.6-8.6-36-8.6-38.3 12.5c-12.1 4.2-18.3 14.7-21.4 27.3c-2.8 11.2-3.6 24.7-4.4 39.9c-.5 7.7-3.6 18-6.8 29c-32.1 22.9-76.7 32.9-114.3 7.2m257.4-11.5c-.9 16.8-41.2 19.9-63.2 46.5c-13.2 15.7-29.4 24.4-43.6 25.5s-26.5-4.8-33.7-19.3c-4.7-11.1-2.4-23.1 1.1-36.3c3.7-14.2 9.2-28.8 9.9-40.6c.8-15.2 1.7-28.5 4.2-38.7c2.6-10.3 6.6-17.2 13.7-21.1c.3-.2.7-.3 1-.5c.8 13.2 7.3 26.6 18.8 29.5c12.6 3.3 30.7-7.5 38.4-16.3c9-.3 15.7-.9 22.6 5.1c9.9 8.5 7.1 30.3 17.1 41.6c10.6 11.6 14 19.5 13.7 24.6M173.3 148.7c2 1.9 4.7 4.5 8 7.1c6.6 5.2 15.8 10.6 27.3 10.6c11.6 0 22.5-5.9 31.8-10.8c4.9-2.6 10.9-7 14.8-10.4s5.9-6.3 3.1-6.6s-2.6 2.6-6 5.1c-4.4 3.2-9.7 7.4-13.9 9.8c-7.4 4.2-19.5 10.2-29.9 10.2s-18.7-4.8-24.9-9.7c-3.1-2.5-5.7-5-7.7-6.9c-1.5-1.4-1.9-4.6-4.3-4.9c-1.4-.1-1.8 3.7 1.7 6.5"/></svg>Linux</button>
+      </div>
+      <div class="installer" role="tabpanel" id="win" aria-labelledby="choose-win">
+        <h4>Windows 10 or 11 · x64</h4>
+        <div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.0-win-x64.exe" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.exe" aria-label="Download Windows .exe, 273 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Windows .exe</a><span class="size">273 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.0-win-x64.msi" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.msi" aria-label="Managed install .msi, 291 MB">Managed install .msi</a><a class="textlink" data-installer="LockinRa-1.9.0-win-x64.appx" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-win-x64.appx" aria-label="Store package .appx, 363 MB">Store package .appx</a></div>
+        <p>Direct downloads are unsigned. SmartScreen may show a warning. Microsoft signs the Store build, which may be a version behind.</p>
+        <p>The beta Lock-in shield can block recognized distracting apps.</p>
+        <div class="tools"><a href="/windows.html">Windows install guide</a><a href="https://apps.microsoft.com/detail/9n6kkxpcv2jw?gl=US&amp;hl=en-US">View on Microsoft Store</a></div>
+      </div>
+      <div class="installer" role="tabpanel" id="mac" aria-labelledby="choose-mac" hidden>
+        <h4>macOS 11 Big Sur or newer</h4>
+        <div role="group" class="options chips" aria-label="Mac processor">
+          <button aria-pressed="true" data-chip="arm">Apple silicon</button>
+          <button aria-pressed="false" data-chip="intel">Intel</button>
+        </div>
+        <div id="arm"><div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.0-mac-arm64.dmg" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-arm64.dmg" aria-label="Download Apple silicon .dmg, 273 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Apple silicon .dmg</a><span class="size">273 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.0-mac-arm64.zip" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-arm64.zip" aria-label="Archive .zip, 266 MB">Archive .zip</a></div></div><div id="intel" hidden><div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.0-mac-x64.dmg" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-x64.dmg" aria-label="Download Intel .dmg, 278 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Intel .dmg</a><span class="size">278 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.0-mac-x64.zip" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-x64.zip" aria-label="Archive .zip, 273 MB">Archive .zip</a></div></div>
+        <p>Check your chip in About This Mac. These builds are ad-hoc signed and unnotarized. Gatekeeper may block the first launch.</p>
+        <p>Screen Recording permission enables window titles and slide capture.</p>
+        <a class="textlink" href="/mac.html">macOS install guide</a>
+      </div>
+      <div class="installer" role="tabpanel" id="linux" aria-labelledby="choose-linux" hidden>
+        <h4>Linux · x86-64 with glibc 2.35+</h4>
+        <div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.0-linux-x86_64.AppImage" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.AppImage" aria-label="Download Linux .AppImage, 291 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Linux .AppImage</a><span class="size">291 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.0-linux-amd64.deb" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-amd64.deb" aria-label="Ubuntu / Debian .deb, 206 MB">Ubuntu / Debian .deb</a><a class="textlink" data-installer="LockinRa-1.9.0-linux-x86_64.rpm" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.rpm" aria-label="Fedora / openSUSE .rpm, 207 MB">Fedora / openSUSE .rpm</a></div>
+        <p>Use a 64-bit desktop such as Ubuntu 22.04+ or Debian 12+. Packages are unsigned. AppImage may require FUSE 2.</p>
+        <p>Desktop distraction detection works on X11. On Wayland it’s limited, but the browser extension still works.</p>
+        <a class="textlink" href="/linux.html">Linux install guide</a>
+      </div>
+      <div class="verification" id="verify">
+        <p>Check your file against <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/SHA256SUMS.txt">SHA256SUMS.txt</a> before installing.</p>
+        <div class="tools">
+          <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
+</main>
+  <footer>
+    <div class="wide foot">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <small>© 2026 LockinRa</small>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support.html">Support</a>
+        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a>
+        <a href="#main">Back to top</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

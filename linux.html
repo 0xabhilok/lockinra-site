@@ -1,172 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-direction="hybrid">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <title>LockinRa for Linux — AppImage, deb and rpm</title>
-  <meta name="description" content="Download LockinRa for Linux — AppImage, deb or rpm. The local-first, privacy-first focus workspace. Everything works except desktop-app distraction detection under Wayland." />
-  <meta name="keywords" content="LockinRa Linux, focus app Linux, AppImage productivity, local-first AI Linux, distraction blocker Linux" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0f1713" />
-  <link rel="canonical" href="https://lockinra.xyz/linux.html" />
-  <meta property="og:site_name" content="LockinRa" />
-  <meta property="og:title" content="LockinRa for Linux — AppImage, deb and rpm" />
-  <meta property="og:description" content="A portable AppImage of the local-first focus & productivity workspace. No installer, no account, no cloud." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lockinra.xyz/linux.html" />
-  <meta property="og:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://lockinra.xyz/thumbnail.webp" />
-  <style>
-    :root { --bg:#0f1713; --card:#13201a; --tile1:#3B7257; --tile2:#2A5A42; --primary:#4fae7e; --text:#e8efe9; --muted:#9fb3a6; --line:#27392f; }
-    * { box-sizing: border-box; }
-    html { color-scheme:dark; scrollbar-width:thin; scrollbar-color:hsl(150 3% 24%) transparent; }
-    ::-webkit-scrollbar { width:10px; height:10px; }
-    ::-webkit-scrollbar-track { background:transparent; }
-    ::-webkit-scrollbar-thumb { background:hsl(150 3% 24%); border-radius:8px; border:2px solid transparent; background-clip:content-box; }
-    ::-webkit-scrollbar-thumb:hover { background:hsl(150 4% 34%); background-clip:content-box; }
-    body { margin:0; font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); }
-    a { color:#86d3a6; }
-    .wrap { max-width:760px; margin:0 auto; padding:0 22px 64px; }
-    header { background:linear-gradient(135deg,var(--tile1),var(--tile2)); padding:56px 22px; text-align:center; }
-    .mark { width:84px; height:84px; border-radius:20px; background:rgba(255,255,255,.10); display:inline-flex; align-items:center; justify-content:center; margin-bottom:18px; }
-    .mark svg { width:46px; height:46px; }
-    h1 { margin:0; font-size:34px; letter-spacing:-.5px; }
-    .tag { margin:8px 0 0; color:rgba(255,255,255,.85); font-size:18px; }
-    .pill { display:inline-block; margin-top:16px; padding:5px 14px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
-    h2 { margin:40px 0 10px; font-size:21px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-top:14px; }
-    .muted { color:var(--muted); }
-    .dl { display:inline-flex; align-items:center; gap:10px; margin:6px 10px 0 0; padding:15px 28px; border-radius:12px; background:var(--primary); color:#06120c; text-decoration:none; font-weight:700; font-size:17px; box-shadow:0 14px 34px rgba(40,120,80,.35); }
-    .dl svg { width:19px; height:19px; }
-    .dl-alt { background:transparent; color:var(--text); border:1px solid var(--line); box-shadow:none; font-weight:600; }
-    .meta { margin-top:12px; font-size:13px; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.03em; }
-    ul { padding-left:20px; }
-    li { margin:5px 0; }
-    .grid { display:grid; gap:14px; }
-    @media (min-width:620px){ .grid.two { grid-template-columns:1fr 1fr; } }
-    pre { background:#0b110d; border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow:auto; font-size:13.5px; }
-    code { background:#0c130f; padding:2px 6px; border-radius:6px; font-size:13.5px; }
-    pre code { background:none; padding:0; }
-    footer { border-top:1px solid var(--line); margin-top:48px; padding-top:18px; color:var(--muted); font-size:14px; }
-    .back { display:inline-block; margin-top:22px; color:var(--muted); text-decoration:none; font-size:14px; }
-  </style>
-  <link rel="stylesheet" href="./copy.css" />
-  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install on Linux · LockinRa</title>
+  <meta name="description" content="Install the Linux AppImage, DEB or RPM and check system requirements.">
+  <meta name="theme-color" content="#e1edf8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lockinra.xyz/linux.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="LockinRa">
+  <meta property="og:url" content="https://lockinra.xyz/linux.html">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:title" content="Install on Linux · LockinRa">
+  <meta name="twitter:description" content="Install the Linux AppImage, DEB or RPM and check system requirements.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Install on Linux · LockinRa">
+  <meta property="og:description" content="Install the Linux AppImage, DEB or RPM and check system requirements.">
+  <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    (function(){
+      var theme
+      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
+      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+      document.documentElement.dataset.theme=theme
+      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
+    })()
+  </script>
+  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/story.css">
+  <script type="module" src="/site.js"></script>
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
 </head>
-<body>
-  <header>
-    <div class="mark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 V17 H17"/></svg>
+<body data-page="linux">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wide bar">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <nav aria-label="Main" id="nav">
+        <a href="/#how">How it works</a>
+        <a href="/#awards">Awards</a>
+        <a href="/#privacy">Privacy</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="btn primary small" href="/#download">Download</a>
+        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
     </div>
-    <h1>LockinRa for Linux</h1>
-    <p class="tag">The local-first focus workspace — AppImage, deb and rpm.</p>
-    <span class="pill">v1.9.0 · Current</span>
   </header>
-
-  <div class="wrap">
-    <h2>Download</h2>
-    <div class="card">
-      <a class="dl" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.AppImage" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7 10l5 5 5-5M12 15V3"/></svg>
-        AppImage
-      </a>
-      <a class="dl dl-alt" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-amd64.deb" download>.deb</a>
-      <a class="dl dl-alt" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.rpm" download>.rpm</a>
-      <div class="meta">v1.9.0 · x86_64 · AppImage 291&nbsp;MB · deb 206&nbsp;MB · rpm 207&nbsp;MB</div>
-      <p class="muted" style="margin-bottom:0;">The AppImage is one self-contained file — nothing installed system-wide, delete it to uninstall. The deb and rpm register a launcher entry like any other app. Either way your data lives in <code>~/.config/LockinRa</code>.</p>
-    </div>
-
-    <h2>Run it</h2>
-    <div class="card">
-      <p><strong>deb or rpm</strong> — install and launch it from your applications menu:</p>
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">Debian · Ubuntu</span></div>
-        <pre><code>sudo apt install ./LockinRa-1.9.0-linux-amd64.deb</code></pre>
-      </div>
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">Fedora · openSUSE</span></div>
-        <pre><code>sudo dnf install ./LockinRa-1.9.0-linux-x86_64.rpm</code></pre>
-      </div>
-      <p style="margin-top:18px;"><strong>AppImage</strong> — make it executable and launch it:</p>
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">AppImage</span></div>
-        <pre><code>chmod +x LockinRa-1.9.0-linux-x86_64.AppImage
+  <main id="main"><article class="guide wrap">
+  <h1>LockinRa for Linux</h1>
+  <p>Use a 64-bit x86 desktop with glibc 2.35 or newer, such as Ubuntu 22.04+ or Debian 12+. Linux builds are unsigned. Compare your download with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/SHA256SUMS.txt">SHA256SUMS.txt</a> before running it.</p>
+  <h2>AppImage</h2>
+  <p><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.AppImage">Download the AppImage</a> and run these commands in its folder. You can also allow execution in the file’s Permissions tab and double-click it.</p>
+  <pre><code>chmod +x LockinRa-1.9.0-linux-x86_64.AppImage
 ./LockinRa-1.9.0-linux-x86_64.AppImage</code></pre>
-      </div>
-      <p class="muted">Or right-click the file → <em>Properties → Permissions → Allow executing as program</em>, then double-click it.</p>
-      <p style="margin-bottom:0;"><strong>Hit a FUSE error?</strong> Some distros don't ship FUSE 2 by default. Either install it —
-        <code class="cmd-inline">sudo apt install libfuse2</code> (Debian/Ubuntu) or <code class="cmd-inline">sudo dnf install fuse</code> (Fedora) —
-        or run it without FUSE:</p>
-      <div class="cmd">
-        <div class="cmd-bar"><span class="cmd-label">AppImage without FUSE</span></div>
-        <pre><code>./LockinRa-1.9.0-linux-x86_64.AppImage --appimage-extract-and-run</code></pre>
-      </div>
+  <p>If FUSE 2 is missing, install it with <code>sudo apt install libfuse2</code> on Debian or Ubuntu, or <code>sudo dnf install fuse</code> on Fedora. To run without FUSE, use the following command.</p>
+  <pre><code>./LockinRa-1.9.0-linux-x86_64.AppImage --appimage-extract-and-run</code></pre>
+  <h2>Debian, Ubuntu, and Fedora packages</h2>
+  <p>Use the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-amd64.deb">DEB package</a> on Debian or Ubuntu.</p>
+  <pre><code>sudo apt install ./LockinRa-1.9.0-linux-amd64.deb</code></pre>
+  <p>Use the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-linux-x86_64.rpm">RPM package</a> on Fedora or another compatible distribution.</p>
+  <pre><code>sudo dnf install ./LockinRa-1.9.0-linux-x86_64.rpm</code></pre>
+  <p>Launch installed packages from the applications menu. The AppImage is self-contained. All three store your data in <code>~/.config/LockinRa</code>.</p>
+  <h2>Desktop detection and media</h2>
+  <p>X11 supports full desktop-app distraction detection. Wayland restricts window titles, so app detection is limited. The browser extension still covers websites. The mini-player requires <code>playerctl</code>. Close-to-tray works where a system tray is available.</p>
+  <p>Re-download to update. Small local models need about 8 GB of RAM, with 16 GB recommended for larger models. A dedicated GPU is optional.</p>
+  <a class="textlink" href="/download.html?os=linux#download">All Linux files</a>
+</article>
+</main>
+  <footer>
+    <div class="wide foot">
+      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+      <small>© 2026 LockinRa</small>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support.html">Support</a>
+        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a>
+        <a href="#main">Back to top</a>
+      </nav>
     </div>
-
-    <h2>What to expect on Linux</h2>
-    <p class="muted" style="margin-top:6px;">Almost everything works. One feature is limited by your display server, and one needs a package you may not have.</p>
-    <div class="grid two">
-      <div class="card">
-        <strong style="color:var(--primary);">Works</strong>
-        <ul style="margin-bottom:0;">
-          <li>Tasks, voice &amp; text capture</li>
-          <li>Focus sessions, Pomodoro, soundscapes</li>
-          <li>Notes, habits, analytics, calendar</li>
-          <li>Local AI (Ollama) &amp; on-device voice (Whisper)</li>
-          <li>Browser-extension web distraction detection</li>
-          <li>Coach &amp; Copilot, integrations</li>
-        </ul>
-      </div>
-      <div class="card">
-        <strong style="color:#e2b04a;">Limited</strong>
-        <ul style="margin-bottom:0;">
-          <li><strong>Desktop-app distraction detection</strong> works on X11 but is unreliable on <strong>Wayland</strong> (the default on many distros) — the web/extension path still covers browser distractions. This one is permanent: Wayland has no protocol for reading another window's title, by design.</li>
-          <li>The now-playing mini-player needs <code>playerctl</code> installed (<code class="cmd-inline">sudo apt install playerctl</code>). Without it the panel simply says nothing is playing.</li>
-          <li>No built-in auto-update yet — re-download to upgrade.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h2>What the Linux build brought (v1.7.0)</h2>
-    <p class="muted" style="margin-top:6px;">Linux was three versions behind, and the gap was never really about packaging — it was that the parts of the app which talk to the operating system had one implementation, and it was the Windows one. That is what this release fixes, alongside the whole Notes rebuild.</p>
-    <div class="card">
-      <ul style="margin:0;">
-        <li><strong>.deb and .rpm</strong> alongside the AppImage, with a proper freedesktop entry — so the app appears in your launcher instead of being a file you have to remember where you put.</li>
-        <li><strong>Run at login actually works.</strong> Electron's login-item API is a documented no-op on Linux, so LockinRa now writes an XDG autostart entry itself. Under an AppImage it records the image's real path rather than the temporary mount it is running from — which is why this looked like it worked and then silently stopped after a reboot.</li>
-        <li><strong>The app picker reads your <code>.desktop</code> entries</strong> — system, user, Flatpak and Snap — instead of returning nothing.</li>
-        <li><strong>Now playing</strong> reads any MPRIS player through <code>playerctl</code>. If <code>playerctl</code> is not installed the panel says nothing is playing, which is the truth rather than an error.</li>
-        <li><strong>Close-to-tray refuses to hide</strong> when your session has no status-icon host — a stock GNOME desktop has none, and hiding there used to mean losing the window with no way back.</li>
-        <li><strong>Local AI</strong> finds Ollama at any of the paths the install script, your distro package or Snap put it at.</li>
-      </ul>
-    </div>
-
-    <h2>System requirements</h2>
-    <div class="card">
-      <ul style="margin:0;">
-        <li>A 64-bit Linux desktop (glibc-based, e.g. Ubuntu 22.04+, Fedora, Debian 12+).</li>
-        <li>8&nbsp;GB RAM for small local models, 16&nbsp;GB recommended for larger ones.</li>
-        <li>A discrete GPU helps AI inference but isn't required.</li>
-      </ul>
-    </div>
-
-    <p style="margin-top:26px;">Prefer Windows? <a href="index.html#download">Download for Windows</a> or get it on the
-      <a href="https://apps.microsoft.com/detail/9N6KKXPCV2JW" target="_blank" rel="noopener">Microsoft Store</a>.
-      On a Mac? <a href="mac.html">macOS ships in this release too</a>.
-      Every file for every platform, with SHA-256 checksums, is on the <a href="download.html">downloads page</a>.
-      Found a bug on Linux? <a href="mailto:abhilokreddydev@gmail.com">Email us</a> — Linux feedback genuinely helps.</p>
-
-    <a class="back" href="index.html">← Back to lockinra.xyz</a>
-
-    <footer>
-      © <span id="y"></span> LockinRa. <a href="./privacy.html">Privacy Policy</a> · <a href="./support.html">Support</a>
-      <script>document.getElementById('y').textContent = '2026';</script>
-    </footer>
-  </div>
-  <script src="./copy.js" defer></script>
+  </footer>
 </body>
 </html>

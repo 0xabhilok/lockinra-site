@@ -152,7 +152,10 @@ Static HTML, no build step — GitHub Pages serves this directory as-is at the d
 | --- | --- |
 | `index.html` | Landing page |
 | `download.html` | Downloads hub — all three platforms |
-| `mac.html` / `linux.html` | Platform-specific install guides |
-| `support.html`, `support.js` | Support page |
+| `windows.html`, `mac.html`, `linux.html` | Platform-specific install guides |
+| `support.html` | Support page |
 | `privacy.html` | Privacy policy |
 | `sitemap.xml`, `robots.txt`, `site.webmanifest` | Site metadata |
+| `style.css`, `story.css` | Theme and responsive layouts |
+| `site.js`, `journey.js`, `scenes.js` | Navigation, downloads and the interactive session |
+| `assets/` | Original winter artwork, social image, fonts and licenses |

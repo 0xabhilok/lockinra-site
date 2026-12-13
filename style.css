@@ -17,15 +17,21 @@
   --hover:color-mix(in srgb,#28543e,#c0e5cc var(--night));
   --accent:color-mix(in srgb,#306146,#a6d4b6 var(--night));
   --sky:color-mix(in srgb,#e1edf8,#101d2c var(--night));
-  --hero-ink:color-mix(in srgb,#182023,#f9fbff var(--night));
-  --hero-secondary:color-mix(in srgb,#f8fbf7d9,#172536ae var(--night));
+  --ink-phase:var(--night);
+  --hero-ink:color-mix(in srgb,#182023,#f9fbff var(--ink-phase));
+  --hero-secondary:color-mix(in srgb,#f8fbf7d9,#172536ae var(--ink-phase));
   --hero-edge:color-mix(in srgb,#73847e,#b8c4d1 var(--night));
   --side:clamp(1.25rem,5.45vw,7rem);--band:clamp(5rem,9vw,9.5rem);
   --turn:0s;--ease:cubic-bezier(.22,.65,.22,1);
   --serif:Newsreader,Georgia,'Times New Roman',serif;
 }
 :root[data-theme=dark]{color-scheme:dark;--night:100%}
-.ready{--turn:.3s;transition:--night var(--turn) ease}
+.ready{--turn:.3s;transition:--night var(--turn) ease-in-out}
+/* Invert foreground ink as the sky crosses mid-light, keeping the type legible. */
+@supports (opacity:round(.5,1)){
+  :root{--ink-phase:round(nearest,calc(var(--night) - 3%),100%)}
+  :is(.masthead,.hero) .primary{color:color-mix(in srgb,#fff,#142b21 var(--ink-phase))}
+}
 *{box-sizing:border-box}
 html{font-family:Inter,Arial,sans-serif;font-optical-sizing:none;background:var(--page);color:var(--ink);scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
 body,h1,h2,h3,h4,p,figure,blockquote,pre{margin:0}
@@ -75,9 +81,9 @@ button:active,.btn:active{transform:scale(.976)}
   min-height:clamp(45rem,100svh,70rem);text-align:center;
   --head:clamp(4.75rem,min(9.3vw,11.65svh),8.25rem);
 }
-.artwork,.artwork picture,.artwork img{position:absolute;inset:0;width:100%;height:100%}
+.artwork,.artwork picture,.artwork .night,.artwork img{position:absolute;inset:0;width:100%;height:100%}
 .artwork{z-index:-1;pointer-events:none;isolation:isolate}
-.artwork picture{transition:opacity var(--turn) ease;mix-blend-mode:plus-lighter}
+.artwork>.day,.artwork>.night{transition:opacity var(--turn) ease-in-out;mix-blend-mode:plus-lighter}
 .artwork img{object-fit:cover;object-position:50% 65%}
 [data-theme=light] .night,[data-theme=dark] .day{opacity:0}
 .promise{position:relative;padding:clamp(7.2rem,14.5svh,11rem) 1rem 13rem}
@@ -274,4 +280,49 @@ body:not([data-page=index]) footer{border-top:1px solid var(--line)}
 }
 @media (forced-colors:active){
   .artwork{display:none}
+}
+/* The sky is a masked layer above the registered paintings. CSS transitions reverse
+   from their current positions even if the visitor changes their mind mid-rise. */
+@property --dusk {syntax:"<number>";inherits:false;initial-value:0}
+.artwork .sky-cover,.artwork .sky{position:absolute;display:none}
+.artwork.layered :is(.sky-cover,.sky){display:block}
+.artwork .sky-cover{mask-image:radial-gradient(circle closest-side,#000 var(--disc),transparent 100%)}
+.sky,.twilight,.stars{inset:0;width:100%;height:100%;pointer-events:none}
+.stars,.twilight,.luna{position:absolute}
+.luna{
+  width:var(--size);height:var(--size);top:0;left:0;
+  offset-path:var(--arc);offset-anchor:50% 50%;offset-rotate:0deg;offset-distance:0%;
+  background:url('/assets/moon.webp') center/contain no-repeat;
+  opacity:0;isolation:isolate
+}
+.luna:before,.luna:after{content:"";position:absolute;inset:-290%;border-radius:50%;z-index:-1}
+.luna:before{background:radial-gradient(closest-side,#e4f3ff57,rgba(167,207,255,.105) 29%,rgba(154,195,249,.034) 55%,transparent)}
+.luna:after{inset:-60%;background:radial-gradient(closest-side,#fffce6c9,#fff5d63b 40%,transparent 70%)}
+.stars{opacity:0}
+.twilight{
+  background:radial-gradient(ellipse 39% 32% at var(--origin) var(--horizon),#ffc990db 0%,#f7aa8840 46%,transparent 93%),
+             linear-gradient(177deg,#253e7814 5%,#816fbc47 36%,#fca48070 64%,transparent 82%);
+  opacity:calc(min(var(--dusk),1 - var(--dusk))*1.42)
+}
+[data-theme=dark] .twilight{--dusk:1}
+[data-theme=dark] .stars{opacity:.82}
+[data-theme=dark] .luna{opacity:1;offset-distance:100%}
+#theme,#session-theme{display:grid;place-items:center}
+#theme .icon,#session-theme .icon{display:block;grid-area:1/1;transform-origin:50% 50%}
+[data-theme=light] :is(#theme,#session-theme) .i-Sun{opacity:0;transform:rotate(-55deg) scale(.5)}
+[data-theme=dark] :is(#theme,#session-theme) .i-Moon{opacity:0;transform:rotate(48deg) scale(.5)}
+@media (prefers-reduced-motion:no-preference){
+  .ready :is(#theme,#session-theme) .icon{transition:transform .44s var(--ease),opacity .24s ease}
+  .ready .luna{transition:offset-distance .42s cubic-bezier(.4,0,.68,.88),opacity .29s .06s ease-in,transform .12s ease}
+  .ready .stars{transition:opacity .26s ease-in}
+  .ready .twilight{transition:--dusk .52s ease}
+  .ready[data-theme=dark] .luna{transition:offset-distance .98s cubic-bezier(.22,.54,.18,1),opacity .25s ease-out,transform .29s .385s ease}
+  .ready[data-theme=dark] .stars{transition:opacity .76s .12s ease-out}
+  .ready[data-theme=dark] .twilight{transition:--dusk .69s cubic-bezier(.2,.63,.34,1)}
+}
+@media (max-width:680px),(max-aspect-ratio:4/5){
+  .luna{transform:scale(var(--drift))}
+  [data-theme=dark] .luna{transform:scale(1)}
+  .luna:before{inset:-185%}
+  .twilight{background:radial-gradient(ellipse 78% 27% at var(--origin) var(--horizon),#ffd69ad9,#ffa6824d 46%,transparent 89%)}
 }

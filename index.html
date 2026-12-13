@@ -70,11 +70,19 @@
       <source media="(max-aspect-ratio: 3/2), (max-width: 1030px)" srcset="/assets/day-mid.webp">
       <img src="/assets/day.webp" alt="" width="1672" height="941" fetchpriority="high">
     </picture>
-    <picture class="night">
+    <div class="night">
+      <picture>
       <source media="(max-width: 680px), (max-aspect-ratio: 4/5)" srcset="/assets/night-tall.webp">
       <source media="(max-aspect-ratio: 3/2), (max-width: 1030px)" srcset="/assets/night-mid.webp">
       <img src="/assets/night.webp" alt="" width="1671" height="941" fetchpriority="high">
-    </picture>
+      </picture>
+      <span class="sky-cover"></span>
+    </div>
+    <span class="twilight"></span>
+    <div class="sky">
+      <canvas class="stars"></canvas>
+      <span class="luna"></span>
+    </div>
   </div>
   <div class="promise">
     <h1 id="promise">Start the work.<br><em>Stay with it.</em></h1>

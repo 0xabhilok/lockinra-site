@@ -1,3 +1,4 @@
+import { mountSky } from './sky.js';
 import { setupScenes, endScene } from './scenes.js';
 import { setupJourney } from './journey.js';
 const root = document.documentElement;
@@ -20,6 +21,9 @@ function applyTheme(mode) {
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#101d2c' : '#e1edf8');
 }
 applyTheme(root.dataset.theme);
+const landscape = document.querySelector('.hero .artwork');
+if (landscape)
+    mountSky(landscape);
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
 theme.addEventListener('click', () => {
     choice = root.dataset.theme === 'dark' ? 'light' : 'dark';

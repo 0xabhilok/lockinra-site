@@ -35,14 +35,14 @@
 #
 set -euo pipefail
 
-VERSION="1.9.0"
+VERSION="1.9.1"
 BASE="https://github.com/0xabhilok/lockinra-site/releases/download/v${VERSION}"
 
 # SHA-256 of the .zip assets for v${VERSION}. Cross-check against SHA256SUMS.txt
 # on the release page — these are served from lockinra.xyz, the files are served
 # from github.com, and they have to agree.
-SHA256_ARM64="a2b0ca1b81c1a897ac12beab9a971d7315862b6c6c3f9c7125612910cc4e284d"
-SHA256_X64="fab8c3733515ddba502e9f3bfd089b7096f4a3e659ee61eb8266248ac042358c"
+SHA256_ARM64="4138b52a686745d22e2b8567e87e2182e6b43f1ea091e80e28df403a69afa979"
+SHA256_X64="d1cb378063806107a743a16d0156a8f6da5fba6951fa1f2ce25efeea36c8b62d"
 
 DEST="/Applications"
 FORCE=0

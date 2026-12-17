@@ -62,9 +62,9 @@
   <main id="main"><article class="guide wrap">
   <h1>LockinRa for macOS</h1>
   <p>Requires macOS 11 Big Sur or newer. In the Apple menu, choose <strong>About This Mac</strong>. Choose Apple silicon for an Apple M-series chip, or Intel for an Intel processor.</p>
-  <div class="hero-buttons"><a class="btn primary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-arm64.dmg"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Apple silicon .dmg</a><a class="btn secondary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/LockinRa-1.9.0-mac-x64.dmg"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Intel .dmg</a></div>
+  <div class="hero-buttons"><a class="btn primary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.dmg"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Apple silicon .dmg</a><a class="btn secondary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Intel .dmg</a></div>
   <h2>Before the first launch</h2>
-  <p>This build is ad-hoc signed and <strong>not notarized by Apple</strong>. Gatekeeper blocks the first launch. Compare the file’s SHA-256 with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.0/SHA256SUMS.txt">the published checksums</a> and continue only if you trust the source.</p>
+  <p>This build is ad-hoc signed and <strong>not notarized by Apple</strong>. Gatekeeper blocks the first launch. Compare the file’s SHA-256 with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt">the published checksums</a> and continue only if you trust the source.</p>
   <p>Open the disk image and drag LockinRa into Applications. If macOS says the app is damaged, stop and <a href="/support.html">contact support</a>. That is different from an unverified developer warning.</p>
   <h2>Open the app on macOS 15 or later</h2>
   <ol><li>Double-click LockinRa and dismiss the Gatekeeper warning.</li><li>Go to <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>. Scroll to Security.</li><li>Find the LockinRa message and choose <strong>Open Anyway</strong>. Authenticate when prompted. This option appears only after the blocked launch.</li></ol>
@@ -72,7 +72,7 @@
   <h2>Terminal options</h2>
   <p>You can verify the installed app’s code signature with this command.</p>
   <pre><code>codesign --verify --deep --strict --verbose=2 /Applications/LockinRa.app</code></pre>
-  <p>The <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">release notes</a> also document an app-specific quarantine command and a terminal installer. Review the <a href="https://github.com/0xabhilok/lockinra-site/blob/main/install-macos.sh">installer script</a> before using it. It chooses the build for your processor and checks its hash and signature.</p>
+  <p>The <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">release notes</a> also document an app-specific quarantine command and a terminal installer. Review the <a href="https://github.com/0xabhilok/lockinra-site/blob/main/install-macos.sh">installer script</a> before using it. It chooses the build for your processor and checks its hash and signature.</p>
   <h2>Permissions and updates</h2>
   <p>Reading window titles requires Screen Recording permission. Without it, focus detection still sees the app name. The mini-player works with Music and Spotify. This build has no automatic updates.</p>
   <p>Allow 8 GB of RAM for small local models or 16 GB for larger ones.</p>
@@ -86,7 +86,7 @@
       <nav aria-label="Footer">
         <a href="/privacy.html">Privacy</a>
         <a href="/support.html">Support</a>
-        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.0">Release notes</a>
+        <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">Release notes</a>
         <a href="#main">Back to top</a>
       </nav>
     </div>

@@ -1,371 +1,689 @@
 <!doctype html>
-<html lang="en" data-direction="hybrid">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LockinRa — Start the work. Stay with it.</title>
-  <meta name="description" content="Choose a task, protect your focus and see where your time went. Download LockinRa, a private desktop workspace for Windows, macOS and Linux.">
-  <meta name="theme-color" content="#e1edf8">
-  <meta name="google-site-verification" content="ynwm1QZAcKhX5B0qMXfZrve8gwUPjJP5s4UAPTmSyo4" />
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition {navigation:auto} }</style>
+  <title>LockinRa — Focus timer, website blocker and Glass Notes</title>
+  <meta name="description" content="Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.">
+  <meta name="referrer" content="no-referrer">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","softwareVersion":"1.9.1","downloadUrl":"https://lockinra.xyz/download.html","image":"https://lockinra.xyz/assets/lockinra-og.png","name":"LockinRa","description":"Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lockinra.xyz/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <link rel="canonical" href="https://lockinra.xyz/">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:site_name" content="LockinRa">
-  <meta property="og:url" content="https://lockinra.xyz/">
   <meta property="og:image:type" content="image/png">
-  <meta name="twitter:title" content="LockinRa — Start the work. Stay with it.">
-  <meta name="twitter:description" content="Choose a task, protect your focus and see where your time went. Download LockinRa, a private desktop workspace for Windows, macOS and Linux.">
-  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
-  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LockinRa","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux","softwareVersion":"1.9.1","url":"https://lockinra.xyz/","downloadUrl":"https://lockinra.xyz/download.html","image":"https://lockinra.xyz/icon-512.png","description":"Choose a task, protect your focus and see where your time went. Download LockinRa, a private desktop workspace for Windows, macOS and Linux."}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LockinRa","url":"https://lockinra.xyz/","logo":"https://lockinra.xyz/icon-512.png","sameAs":["https://github.com/0xabhilok"]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LockinRa","url":"https://lockinra.xyz/","publisher":{"@type":"Organization","name":"LockinRa","url":"https://lockinra.xyz/"}}</script>
+  <meta property="og:url" content="https://lockinra.xyz/">
+  <meta name="theme-color" content="#fffaf0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LockinRa — Start the work. Stay with it.">
-  <meta property="og:description" content="Choose a task, protect your focus and see where your time went. Download LockinRa, a private desktop workspace for Windows, macOS and Linux.">
+  <meta property="og:title" content="LockinRa — Focus timer, website blocker and Glass Notes">
+  <meta property="og:description" content="Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.">
   <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
-  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:alt" content="LockinRa. One quiet place for your best work. A private workspace with a timer, Glass Notes and distraction blocking.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:title" content="LockinRa — Focus timer, website blocker and Glass Notes">
+  <meta name="twitter:description" content="Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. One quiet place for your best work. A private workspace with a timer, Glass Notes and distraction blocking.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <script>
-    (function(){
-      var theme
-      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
-      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
-      document.documentElement.dataset.theme=theme
-      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
-    })()
-  </script>
-  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/story.css">
-  <script type="module" src="/site.js"></script>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/JetBrainsMono-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('lockinra-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <link rel="preload" href="./assets/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./stories.css">
+  <link rel="stylesheet" href="./store.css">
+  <link rel="stylesheet" href="./shop.css">
+  <link rel="stylesheet" href="./moon.css">
+  <link rel="stylesheet" href="./alpine.css">
+  <link rel="stylesheet" href="./chapters.css">
+  <link rel="stylesheet" href="./lifetime.css">
+  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./journey.css">
+  <script type="module" src="./site.js"></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-site-verification" content="ynwm1QZAcKhX5B0qMXfZrve8gwUPjJP5s4UAPTmSyo4" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LockinRa","url":"https://lockinra.xyz/","logo":"https://lockinra.xyz/icon-512.png","sameAs":["https://github.com/0xabhilok"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LockinRa","url":"https://lockinra.xyz/","publisher":{"@type":"Organization","name":"LockinRa","url":"https://lockinra.xyz/"}}</script>
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
 </head>
-<body data-page="index">
+<body data-page="index" data-version="1.9.1" data-counts="off" data-commerce="off">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icon-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="icon-NotebookPen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="icon-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol><symbol id="icon-CloudOff" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol><symbol id="icon-Table2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></symbol><symbol id="icon-Download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol><symbol id="icon-Search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="icon-Menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol><symbol id="icon-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="icon-Play" viewBox="0 0 24 24"><path d="M6 4.5Q6 3 7.4 3.8l12 7.3q1.3.9 0 1.8l-12 7.3Q6 21 6 19.5z" fill="currentColor" stroke="none"/></symbol><symbol id="icon-windows" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" transform="translate(1.5 0) scale(0.046875)"><path fill="currentColor" d="m0 93.7l183.6-25.3v177.4H0zm0 324.6l183.6 25.3V268.4H0zm203.8 28L448 480V268.4H203.8zm0-380.6v180.1H448V32z"/></g></symbol><symbol id="icon-apple" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" transform="translate(3 0) scale(0.046875)"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8c-18.8-26.9-47.2-41.7-84.7-44.6c-35.5-2.8-74.3 20.7-88.5 20.7c-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2c25.2-.6 43-17.9 75.8-17.9c31.8 0 48.3 17.9 76.4 17.9c48.6-.7 90.4-82.5 102.6-119.3c-65.2-30.7-61.7-90-61.7-91.9m-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5c-24.1 1.4-52 16.4-67.9 34.9c-17.5 19.8-27.8 44.3-25.6 71.9c26.1 2 49.9-11.4 69.5-34.3"/></g></symbol><symbol id="icon-linux" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" transform="translate(1.5 0) scale(0.046875)"><path fill="currentColor" d="M220.8 123.3c1 .5 1.8 1.7 3 1.7c1.1 0 2.8-.4 2.9-1.5c.2-1.4-1.9-2.3-3.2-2.9c-1.7-.7-3.9-1-5.5-.1c-.4.2-.8.7-.6 1.1c.3 1.3 2.3 1.1 3.4 1.7m-21.9 1.7c1.2 0 2-1.2 3-1.7c1.1-.6 3.1-.4 3.5-1.6c.2-.4-.2-.9-.6-1.1c-1.6-.9-3.8-.6-5.5.1c-1.3.6-3.4 1.5-3.2 2.9c.1 1 1.8 1.5 2.8 1.4M420 403.8c-3.6-4-5.3-11.6-7.2-19.7c-1.8-8.1-3.9-16.8-10.5-22.4c-1.3-1.1-2.6-2.1-4-2.9c-1.3-.8-2.7-1.5-4.1-2c9.2-27.3 5.6-54.5-3.7-79.1c-11.4-30.1-31.3-56.4-46.5-74.4c-17.1-21.5-33.7-41.9-33.4-72C311.1 85.4 315.7.1 234.8 0C132.4-.2 158 103.4 156.9 135.2c-1.7 23.4-6.4 41.8-22.5 64.7c-18.9 22.5-45.5 58.8-58.1 96.7c-6 17.9-8.8 36.1-6.2 53.3c-6.5 5.8-11.4 14.7-16.6 20.2c-4.2 4.3-10.3 5.9-17 8.3s-14 6-18.5 14.5c-2.1 3.9-2.8 8.1-2.8 12.4c0 3.9.6 7.9 1.2 11.8c1.2 8.1 2.5 15.7.8 20.8c-5.2 14.4-5.9 24.4-2.2 31.7c3.8 7.3 11.4 10.5 20.1 12.3c17.3 3.6 40.8 2.7 59.3 12.5c19.8 10.4 39.9 14.1 55.9 10.4c11.6-2.6 21.1-9.6 25.9-20.2c12.5-.1 26.3-5.4 48.3-6.6c14.9-1.2 33.6 5.3 55.1 4.1c.6 2.3 1.4 4.6 2.5 6.7v.1c8.3 16.7 23.8 24.3 40.3 23c16.6-1.3 34.1-11 48.3-27.9c13.6-16.4 36-23.2 50.9-32.2c7.4-4.5 13.4-10.1 13.9-18.3c.4-8.2-4.4-17.3-15.5-29.7M223.7 87.3c9.8-22.2 34.2-21.8 44-.4c6.5 14.2 3.6 30.9-4.3 40.4c-1.6-.8-5.9-2.6-12.6-4.9c1.1-1.2 3.1-2.7 3.9-4.6c4.8-11.8-.2-27-9.1-27.3c-7.3-.5-13.9 10.8-11.8 23c-4.1-2-9.4-3.5-13-4.4c-1-6.9-.3-14.6 2.9-21.8M183 75.8c10.1 0 20.8 14.2 19.1 33.5c-3.5 1-7.1 2.5-10.2 4.6c1.2-8.9-3.3-20.1-9.6-19.6c-8.4.7-9.8 21.2-1.8 28.1c1 .8 1.9-.2-5.9 5.5c-15.6-14.6-10.5-52.1 8.4-52.1m-13.6 60.7c6.2-4.6 13.6-10 14.1-10.5c4.7-4.4 13.5-14.2 27.9-14.2c7.1 0 15.6 2.3 25.9 8.9c6.3 4.1 11.3 4.4 22.6 9.3c8.4 3.5 13.7 9.7 10.5 18.2c-2.6 7.1-11 14.4-22.7 18.1c-11.1 3.6-19.8 16-38.2 14.9c-3.9-.2-7-1-9.6-2.1c-8-3.5-12.2-10.4-20-15c-8.6-4.8-13.2-10.4-14.7-15.3q-2.1-7.35 4.2-12.3m3.3 334c-2.7 35.1-43.9 34.4-75.3 18c-29.9-15.8-68.6-6.5-76.5-21.9c-2.4-4.7-2.4-12.7 2.6-26.4v-.2c2.4-7.6.6-16-.6-23.9c-1.2-7.8-1.8-15 .9-20c3.5-6.7 8.5-9.1 14.8-11.3c10.3-3.7 11.8-3.4 19.6-9.9c5.5-5.7 9.5-12.9 14.3-18c5.1-5.5 10-8.1 17.7-6.9c8.1 1.2 15.1 6.8 21.9 16l19.6 35.6c9.5 19.9 43.1 48.4 41 68.9m-1.4-25.9c-4.1-6.6-9.6-13.6-14.4-19.6c7.1 0 14.2-2.2 16.7-8.9c2.3-6.2 0-14.9-7.4-24.9c-13.5-18.2-38.3-32.5-38.3-32.5c-13.5-8.4-21.1-18.7-24.6-29.9s-3-23.3-.3-35.2c5.2-22.9 18.6-45.2 27.2-59.2c2.3-1.7.8 3.2-8.7 20.8c-8.5 16.1-24.4 53.3-2.6 82.4c.6-20.7 5.5-41.8 13.8-61.5c12-27.4 37.3-74.9 39.3-112.7c1.1.8 4.6 3.2 6.2 4.1c4.6 2.7 8.1 6.7 12.6 10.3c12.4 10 28.5 9.2 42.4 1.2c6.2-3.5 11.2-7.5 15.9-9c9.9-3.1 17.8-8.6 22.3-15c7.7 30.4 25.7 74.3 37.2 95.7c6.1 11.4 18.3 35.5 23.6 64.6c3.3-.1 7 .4 10.9 1.4c13.8-35.7-11.7-74.2-23.3-84.9c-4.7-4.6-4.9-6.6-2.6-6.5c12.6 11.2 29.2 33.7 35.2 59c2.8 11.6 3.3 23.7.4 35.7c16.4 6.8 35.9 17.9 30.7 34.8c-2.2-.1-3.2 0-4.2 0c3.2-10.1-3.9-17.6-22.8-26.1c-19.6-8.6-36-8.6-38.3 12.5c-12.1 4.2-18.3 14.7-21.4 27.3c-2.8 11.2-3.6 24.7-4.4 39.9c-.5 7.7-3.6 18-6.8 29c-32.1 22.9-76.7 32.9-114.3 7.2m257.4-11.5c-.9 16.8-41.2 19.9-63.2 46.5c-13.2 15.7-29.4 24.4-43.6 25.5s-26.5-4.8-33.7-19.3c-4.7-11.1-2.4-23.1 1.1-36.3c3.7-14.2 9.2-28.8 9.9-40.6c.8-15.2 1.7-28.5 4.2-38.7c2.6-10.3 6.6-17.2 13.7-21.1c.3-.2.7-.3 1-.5c.8 13.2 7.3 26.6 18.8 29.5c12.6 3.3 30.7-7.5 38.4-16.3c9-.3 15.7-.9 22.6 5.1c9.9 8.5 7.1 30.3 17.1 41.6c10.6 11.6 14 19.5 13.7 24.6M173.3 148.7c2 1.9 4.7 4.5 8 7.1c6.6 5.2 15.8 10.6 27.3 10.6c11.6 0 22.5-5.9 31.8-10.8c4.9-2.6 10.9-7 14.8-10.4s5.9-6.3 3.1-6.6s-2.6 2.6-6 5.1c-4.4 3.2-9.7 7.4-13.9 9.8c-7.4 4.2-19.5 10.2-29.9 10.2s-18.7-4.8-24.9-9.7c-3.1-2.5-5.7-5-7.7-6.9c-1.5-1.4-1.9-4.6-4.3-4.9c-1.4-.1-1.8 3.7 1.7 6.5"/></g></symbol><symbol id="icon-Puzzle" viewBox="0 0 24 24"><path d="M9 5a3 3 0 1 1 6 0v1h4a1 1 0 0 1 1 1v4h1a2.5 2.5 0 0 1 0 5h-1v4a1 1 0 0 1-1 1h-5v-1a2.5 2.5 0 0 0-5 0v1H4a1 1 0 0 1-1-1v-5h1a2.5 2.5 0 0 0 0-5H3V7a1 1 0 0 1 1-1h5z" transform="translate(-.6 .2) scale(.98)"/></symbol><symbol id="icon-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="icon-LockKeyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="icon-Pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol><symbol id="icon-Maximize2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol><symbol id="icon-Focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol><symbol id="icon-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="icon-ShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="icon-ChartNoAxesColumn" viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></symbol><symbol id="icon-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="icon-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="icon-GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="icon-Cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol><symbol id="icon-Layers3" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></symbol><symbol id="icon-MemoryStick" viewBox="0 0 24 24"><path d="M6 19v-3"/><path d="M10 19v-3"/><path d="M14 19v-3"/><path d="M18 19v-3"/><path d="M8 11V9"/><path d="M16 11V9"/><path d="M12 11V9"/><path d="M2 15h20"/><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></symbol><symbol id="icon-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="icon-Ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="icon-Pin" viewBox="0 0 24 24"><path d="m15 3 6 6m-5-5-6 5-4 1-1 1 8 8 1-1 1-4 5-6M9 15l-6 6"/></symbol><symbol id="icon-MoveRight" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></symbol><symbol id="icon-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="icon-Minimize2" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/></symbol><symbol id="icon-FileText" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="icon-Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="icon-PanelTop" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></symbol><symbol id="icon-CircleDot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="icon-ShieldAlert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="icon-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="icon-AppWindow" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></symbol><symbol id="icon-Shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="icon-Layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol><symbol id="icon-ScanText" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></symbol><symbol id="icon-Sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol><symbol id="icon-PenLine" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol><symbol id="icon-Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="icon-SquarePen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol><symbol id="icon-Headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="icon-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="icon-Volume2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="icon-Square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="icon-CloudRain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></symbol><symbol id="icon-Coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol><symbol id="icon-Waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol><symbol id="icon-HardDrive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol><symbol id="icon-Database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="icon-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="icon-Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol></defs></svg>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wide bar">
-      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="LockinRa home"><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"><span>Lockin<em>Ra</em></span></a>
       <nav aria-label="Main" id="nav">
-        <a href="#how">How it works</a>
-        <a href="#awards">Awards</a>
-        <a href="#privacy">Privacy</a>
+        <details class="drop features">
+          <summary>Product <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary>
+          <div>
+            <div class="shelf" aria-hidden="true">
+              <img loading="lazy" src="./assets/hourglass.webp" width="170" height="172" alt="">
+              <span>Make time<br>for <em>one thing.</em></span>
+            </div>
+            <div class="menu-links">
+              <a href="#product"><svg aria-hidden="true" class="icon i-Timer" viewBox="0 0 24 24"><use href="#icon-Timer"></use></svg><span>Focus sessions<small>Choose a task and protect your time</small></span></a>
+              <a href="#glass-notes"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg><span>Glass Notes<small>Write while the lecture plays</small></span></a>
+              <a href="#workspace"><svg aria-hidden="true" class="icon i-PanelsTopLeft" viewBox="0 0 24 24"><use href="#icon-PanelsTopLeft"></use></svg><span>Desktop tools<small>Tasks, workspaces, sounds and insights</small></span></a>
+              <a href="#privacy"><svg aria-hidden="true" class="icon i-CloudOff" viewBox="0 0 24 24"><use href="#icon-CloudOff"></use></svg><span>Local privacy<small>See what stays on your device</small></span></a>
+              <a href="#compare"><svg aria-hidden="true" class="icon i-Table2" viewBox="0 0 24 24"><use href="#icon-Table2"></use></svg><span>Compare tools<small>Compare the cost of your tools</small></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="drop audiences">
+          <summary>Use cases <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary>
+          <div>
+            <a href="./students.html"><img src="./assets/study.webp" alt="" width="88" height="59" loading="lazy"><span>Students<small>Keep up with lectures and prepare for exams.</small></span></a>
+            <a href="./developers.html"><img src="./assets/code.webp" alt="" width="88" height="59" loading="lazy"><span>Developers<small>Restore your workspace and get back to code.</small></span></a>
+            <a href="./detox.html"><img src="./assets/peak.webp" alt="" width="88" height="59" loading="lazy"><span>Digital Detox<small>Plan a longer break from games and sites.</small></span></a>
+          </div>
+        </details>
+        <a href="./extension.html">Extension</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn primary nav-cta" href="./download.html"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Download desktop app</a>
       </nav>
       <div class="bar-actions">
-        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-        <a class="btn primary small" href="#download">Download</a>
-        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button id="find" class="iconbtn" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" title="Search the site (Ctrl or ⌘ K)"><svg aria-hidden="true" class="icon i-Search" viewBox="0 0 24 24"><use href="#icon-Search"></use></svg></button>
+        <button class="iconbtn theme" id="theme" aria-label="Switch to dark mode"><span class="landscape" aria-hidden="true"><i></i></span></button>
+        <a class="btn primary" href="./download.html" data-event="nav_desktop"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Download<span> LockinRa</span></a>
+        <button class="iconbtn menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon i-Menu" viewBox="0 0 24 24"><use href="#icon-Menu"></use></svg><svg aria-hidden="true" class="icon i-X" viewBox="0 0 24 24"><use href="#icon-X"></use></svg></button>
       </div>
     </div>
+    <span class="reading" aria-hidden="true"></span>
   </header>
-  <main id="main"><section class="hero" aria-labelledby="promise">
+  <dialog id="finder" aria-label="Search LockinRa">
+    <div class="search-line"><svg aria-hidden="true" class="icon i-Search" viewBox="0 0 24 24"><use href="#icon-Search"></use></svg><input type="search" autocomplete="off" id="query" role="combobox" autofocus aria-label="Search pages and features" aria-controls="results" aria-expanded="true" placeholder="Search pages and features…"><form method="dialog"><button class="iconbtn" aria-label="Close search"><svg aria-hidden="true" class="icon i-X" viewBox="0 0 24 24"><use href="#icon-X"></use></svg></button></form></div>
+    <div id="results" role="listbox" aria-label="Pages and features"></div>
+    <p class="empty-results" hidden role="status">No results. Try “timer”, “notes” or “download”.</p>
+    <div class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> Choose</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div>
+  </dialog>
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+  <main id="main"><section class="opening" aria-labelledby="hero-title">
   <div class="artwork" aria-hidden="true">
     <picture class="day">
-      <source media="(max-width: 680px), (max-aspect-ratio: 4/5)" srcset="/assets/day-tall.webp">
-      <source media="(max-aspect-ratio: 3/2), (max-width: 1030px)" srcset="/assets/day-mid.webp">
-      <img src="/assets/day.webp" alt="" width="1672" height="941" fetchpriority="high">
+      <source media="(max-width: 620px)" srcset="./assets/day-tall.webp">
+      <source media="(max-width: 990px)" srcset="./assets/day-mid.webp">
+      <img src="./assets/day.webp" width="1672" height="941" alt="" fetchpriority="high">
     </picture>
     <div class="night">
       <picture>
-      <source media="(max-width: 680px), (max-aspect-ratio: 4/5)" srcset="/assets/night-tall.webp">
-      <source media="(max-aspect-ratio: 3/2), (max-width: 1030px)" srcset="/assets/night-mid.webp">
-      <img src="/assets/night.webp" alt="" width="1671" height="941" fetchpriority="high">
+        <source media="(max-width: 620px)" srcset="./assets/night-tall.webp">
+        <source media="(max-width: 990px)" srcset="./assets/night-mid.webp">
+        <img src="./assets/night.webp" width="1671" height="941" alt="">
       </picture>
       <span class="sky-cover"></span>
     </div>
     <span class="twilight"></span>
-    <div class="sky">
-      <canvas class="stars"></canvas>
-      <span class="luna"></span>
-    </div>
+    <div class="sky-light"><i></i><i></i></div>
+    <div class="sky"><canvas class="stars"></canvas><span class="luna"></span></div>
+    <div class="flurries"></div>
   </div>
-  <div class="promise">
-    <h1 id="promise">Start the work.<br><em>Stay with it.</em></h1>
-    <p>Choose what to work on, block distractions, and see where your time went. LockinRa is a private desktop workspace for focused work.</p>
-    <div class="hero-buttons">
-      <a class="btn primary" href="#download"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download LockinRa</a>
-      <a class="btn secondary" href="#how">See how it works</a>
-    </div>
-    <div class="systems" aria-label="Available platforms">
-      <a data-platform="win" href="#download"><svg aria-hidden="true" focusable="false" class="icon i-windows" viewBox="0 0 448 512"><path fill="currentColor" d="m0 93.7l183.6-25.3v177.4H0zm0 324.6l183.6 25.3V268.4H0zm203.8 28L448 480V268.4H203.8zm0-380.6v180.1H448V32z"/></svg>Windows</a><span>·</span>
-      <a data-platform="mac" href="#download"><svg aria-hidden="true" focusable="false" class="icon i-apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8c-18.8-26.9-47.2-41.7-84.7-44.6c-35.5-2.8-74.3 20.7-88.5 20.7c-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2c25.2-.6 43-17.9 75.8-17.9c31.8 0 48.3 17.9 76.4 17.9c48.6-.7 90.4-82.5 102.6-119.3c-65.2-30.7-61.7-90-61.7-91.9m-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5c-24.1 1.4-52 16.4-67.9 34.9c-17.5 19.8-27.8 44.3-25.6 71.9c26.1 2 49.9-11.4 69.5-34.3"/></svg>macOS</a><span>·</span>
-      <a data-platform="linux" href="#download"><svg aria-hidden="true" focusable="false" class="icon i-linux" viewBox="0 0 448 512"><path fill="currentColor" d="M220.8 123.3c1 .5 1.8 1.7 3 1.7c1.1 0 2.8-.4 2.9-1.5c.2-1.4-1.9-2.3-3.2-2.9c-1.7-.7-3.9-1-5.5-.1c-.4.2-.8.7-.6 1.1c.3 1.3 2.3 1.1 3.4 1.7m-21.9 1.7c1.2 0 2-1.2 3-1.7c1.1-.6 3.1-.4 3.5-1.6c.2-.4-.2-.9-.6-1.1c-1.6-.9-3.8-.6-5.5.1c-1.3.6-3.4 1.5-3.2 2.9c.1 1 1.8 1.5 2.8 1.4M420 403.8c-3.6-4-5.3-11.6-7.2-19.7c-1.8-8.1-3.9-16.8-10.5-22.4c-1.3-1.1-2.6-2.1-4-2.9c-1.3-.8-2.7-1.5-4.1-2c9.2-27.3 5.6-54.5-3.7-79.1c-11.4-30.1-31.3-56.4-46.5-74.4c-17.1-21.5-33.7-41.9-33.4-72C311.1 85.4 315.7.1 234.8 0C132.4-.2 158 103.4 156.9 135.2c-1.7 23.4-6.4 41.8-22.5 64.7c-18.9 22.5-45.5 58.8-58.1 96.7c-6 17.9-8.8 36.1-6.2 53.3c-6.5 5.8-11.4 14.7-16.6 20.2c-4.2 4.3-10.3 5.9-17 8.3s-14 6-18.5 14.5c-2.1 3.9-2.8 8.1-2.8 12.4c0 3.9.6 7.9 1.2 11.8c1.2 8.1 2.5 15.7.8 20.8c-5.2 14.4-5.9 24.4-2.2 31.7c3.8 7.3 11.4 10.5 20.1 12.3c17.3 3.6 40.8 2.7 59.3 12.5c19.8 10.4 39.9 14.1 55.9 10.4c11.6-2.6 21.1-9.6 25.9-20.2c12.5-.1 26.3-5.4 48.3-6.6c14.9-1.2 33.6 5.3 55.1 4.1c.6 2.3 1.4 4.6 2.5 6.7v.1c8.3 16.7 23.8 24.3 40.3 23c16.6-1.3 34.1-11 48.3-27.9c13.6-16.4 36-23.2 50.9-32.2c7.4-4.5 13.4-10.1 13.9-18.3c.4-8.2-4.4-17.3-15.5-29.7M223.7 87.3c9.8-22.2 34.2-21.8 44-.4c6.5 14.2 3.6 30.9-4.3 40.4c-1.6-.8-5.9-2.6-12.6-4.9c1.1-1.2 3.1-2.7 3.9-4.6c4.8-11.8-.2-27-9.1-27.3c-7.3-.5-13.9 10.8-11.8 23c-4.1-2-9.4-3.5-13-4.4c-1-6.9-.3-14.6 2.9-21.8M183 75.8c10.1 0 20.8 14.2 19.1 33.5c-3.5 1-7.1 2.5-10.2 4.6c1.2-8.9-3.3-20.1-9.6-19.6c-8.4.7-9.8 21.2-1.8 28.1c1 .8 1.9-.2-5.9 5.5c-15.6-14.6-10.5-52.1 8.4-52.1m-13.6 60.7c6.2-4.6 13.6-10 14.1-10.5c4.7-4.4 13.5-14.2 27.9-14.2c7.1 0 15.6 2.3 25.9 8.9c6.3 4.1 11.3 4.4 22.6 9.3c8.4 3.5 13.7 9.7 10.5 18.2c-2.6 7.1-11 14.4-22.7 18.1c-11.1 3.6-19.8 16-38.2 14.9c-3.9-.2-7-1-9.6-2.1c-8-3.5-12.2-10.4-20-15c-8.6-4.8-13.2-10.4-14.7-15.3q-2.1-7.35 4.2-12.3m3.3 334c-2.7 35.1-43.9 34.4-75.3 18c-29.9-15.8-68.6-6.5-76.5-21.9c-2.4-4.7-2.4-12.7 2.6-26.4v-.2c2.4-7.6.6-16-.6-23.9c-1.2-7.8-1.8-15 .9-20c3.5-6.7 8.5-9.1 14.8-11.3c10.3-3.7 11.8-3.4 19.6-9.9c5.5-5.7 9.5-12.9 14.3-18c5.1-5.5 10-8.1 17.7-6.9c8.1 1.2 15.1 6.8 21.9 16l19.6 35.6c9.5 19.9 43.1 48.4 41 68.9m-1.4-25.9c-4.1-6.6-9.6-13.6-14.4-19.6c7.1 0 14.2-2.2 16.7-8.9c2.3-6.2 0-14.9-7.4-24.9c-13.5-18.2-38.3-32.5-38.3-32.5c-13.5-8.4-21.1-18.7-24.6-29.9s-3-23.3-.3-35.2c5.2-22.9 18.6-45.2 27.2-59.2c2.3-1.7.8 3.2-8.7 20.8c-8.5 16.1-24.4 53.3-2.6 82.4c.6-20.7 5.5-41.8 13.8-61.5c12-27.4 37.3-74.9 39.3-112.7c1.1.8 4.6 3.2 6.2 4.1c4.6 2.7 8.1 6.7 12.6 10.3c12.4 10 28.5 9.2 42.4 1.2c6.2-3.5 11.2-7.5 15.9-9c9.9-3.1 17.8-8.6 22.3-15c7.7 30.4 25.7 74.3 37.2 95.7c6.1 11.4 18.3 35.5 23.6 64.6c3.3-.1 7 .4 10.9 1.4c13.8-35.7-11.7-74.2-23.3-84.9c-4.7-4.6-4.9-6.6-2.6-6.5c12.6 11.2 29.2 33.7 35.2 59c2.8 11.6 3.3 23.7.4 35.7c16.4 6.8 35.9 17.9 30.7 34.8c-2.2-.1-3.2 0-4.2 0c3.2-10.1-3.9-17.6-22.8-26.1c-19.6-8.6-36-8.6-38.3 12.5c-12.1 4.2-18.3 14.7-21.4 27.3c-2.8 11.2-3.6 24.7-4.4 39.9c-.5 7.7-3.6 18-6.8 29c-32.1 22.9-76.7 32.9-114.3 7.2m257.4-11.5c-.9 16.8-41.2 19.9-63.2 46.5c-13.2 15.7-29.4 24.4-43.6 25.5s-26.5-4.8-33.7-19.3c-4.7-11.1-2.4-23.1 1.1-36.3c3.7-14.2 9.2-28.8 9.9-40.6c.8-15.2 1.7-28.5 4.2-38.7c2.6-10.3 6.6-17.2 13.7-21.1c.3-.2.7-.3 1-.5c.8 13.2 7.3 26.6 18.8 29.5c12.6 3.3 30.7-7.5 38.4-16.3c9-.3 15.7-.9 22.6 5.1c9.9 8.5 7.1 30.3 17.1 41.6c10.6 11.6 14 19.5 13.7 24.6M173.3 148.7c2 1.9 4.7 4.5 8 7.1c6.6 5.2 15.8 10.6 27.3 10.6c11.6 0 22.5-5.9 31.8-10.8c4.9-2.6 10.9-7 14.8-10.4s5.9-6.3 3.1-6.6s-2.6 2.6-6 5.1c-4.4 3.2-9.7 7.4-13.9 9.8c-7.4 4.2-19.5 10.2-29.9 10.2s-18.7-4.8-24.9-9.7c-3.1-2.5-5.7-5-7.7-6.9c-1.5-1.4-1.9-4.6-4.3-4.9c-1.4-.1-1.8 3.7 1.7 6.5"/></svg>Linux</a>
-    </div>
-    <div class="proof">
-      <a href="https://startupbase.io/launches/yearly/2026" class="rank" aria-label="Reached number one on StartupBase in 2026">
-        <span class="leaf"><svg aria-hidden="true" focusable="false" class="icon i-laurel-wreath-filled" viewBox="0 0 24 24"><path fill="currentColor" d="M16.956 2.057c.355.124.829.375 1.303.796a3.77 3.77 0 0 1 1.246 2.204c.173.989-.047 1.894-.519 2.683l-.123.194q-.097.147-.196.272q.066.234.117.471q.26-.178.545-.307c.851-.389 1.727-.442 2.527-.306q.226.04.346.076a1 1 0 0 1 .689.712l.029.13q.015.08.03.18a4.45 4.45 0 0 1-.324 2.496a3.94 3.94 0 0 1-1.71 1.85l-.242.12a4.23 4.23 0 0 1-2.234.349A9 9 0 0 1 17.997 15c.37.016.748.093 1.128.24c.732.28 1.299.758 1.711 1.367a3.95 3.95 0 0 1 .654 1.613a1 1 0 0 1-.356.917a3.8 3.8 0 0 1-.716.443c-.933.455-1.978.588-3.043.179l-.032-.015l-.205-.086a3.6 3.6 0 0 1-1.33-1.069l-.143-.197a4 4 0 0 1-.26-.433a6 6 0 0 1-.927.511q.18.262.337.56a7.4 7.4 0 0 1 .66 1.747a1 1 0 0 1-1.95.444l-.028-.11a6 6 0 0 0-.449-1.143C12.706 19.323 12.338 19 12 19s-.706.323-1.048.969a5.6 5.6 0 0 0-.367.874l-.082.269l-.028.11a1 1 0 0 1-1.95-.444a7.3 7.3 0 0 1 .66-1.747q.158-.298.337-.561a6.4 6.4 0 0 1-.93-.508a4 4 0 0 1-.256.43c-.366.541-.855.98-1.473 1.267l-.238.1c-.994.382-1.97.292-2.855-.091l-.188-.087a3.8 3.8 0 0 1-.716-.443a1 1 0 0 1-.356-.917a3.95 3.95 0 0 1 .654-1.613a3.6 3.6 0 0 1 1.71-1.368c.38-.146.758-.223 1.13-.24a9 9 0 0 1-.445-1.023a4.23 4.23 0 0 1-2.233-.348a4 4 0 0 1-.916-.587l-.207-.191a4 4 0 0 1-.724-.977l-.105-.216a4.45 4.45 0 0 1-.265-2.806a1 1 0 0 1 .69-.712q.119-.036.345-.076c.801-.135 1.678-.082 2.53.308q.283.129.545.304q.048-.235.112-.47a5 5 0 0 1-.194-.272c-.556-.832-.83-1.806-.642-2.877l.05-.242a3.75 3.75 0 0 1 1.027-1.803l.169-.159a4 4 0 0 1 1.303-.796a1 1 0 0 1 .975.178c.2.168.462.446.719.83c.556.833.83 1.807.642 2.878a3.77 3.77 0 0 1-1.246 2.204c-.303.27-.607.47-.879.61A7.5 7.5 0 0 0 7 10.728C7 14.23 9.285 17 12 17s5-2.77 5-6.276a7.6 7.6 0 0 0-.253-1.967a4.3 4.3 0 0 1-.881-.61a3.77 3.77 0 0 1-1.246-2.204c-.188-1.07.086-2.045.642-2.877c.257-.385.52-.663.72-.831a1 1 0 0 1 .974-.178"/></svg></span><span>#1 on StartupBase in 2026</span><span class="leaf"><svg aria-hidden="true" focusable="false" class="icon i-laurel-wreath-filled" viewBox="0 0 24 24"><path fill="currentColor" d="M16.956 2.057c.355.124.829.375 1.303.796a3.77 3.77 0 0 1 1.246 2.204c.173.989-.047 1.894-.519 2.683l-.123.194q-.097.147-.196.272q.066.234.117.471q.26-.178.545-.307c.851-.389 1.727-.442 2.527-.306q.226.04.346.076a1 1 0 0 1 .689.712l.029.13q.015.08.03.18a4.45 4.45 0 0 1-.324 2.496a3.94 3.94 0 0 1-1.71 1.85l-.242.12a4.23 4.23 0 0 1-2.234.349A9 9 0 0 1 17.997 15c.37.016.748.093 1.128.24c.732.28 1.299.758 1.711 1.367a3.95 3.95 0 0 1 .654 1.613a1 1 0 0 1-.356.917a3.8 3.8 0 0 1-.716.443c-.933.455-1.978.588-3.043.179l-.032-.015l-.205-.086a3.6 3.6 0 0 1-1.33-1.069l-.143-.197a4 4 0 0 1-.26-.433a6 6 0 0 1-.927.511q.18.262.337.56a7.4 7.4 0 0 1 .66 1.747a1 1 0 0 1-1.95.444l-.028-.11a6 6 0 0 0-.449-1.143C12.706 19.323 12.338 19 12 19s-.706.323-1.048.969a5.6 5.6 0 0 0-.367.874l-.082.269l-.028.11a1 1 0 0 1-1.95-.444a7.3 7.3 0 0 1 .66-1.747q.158-.298.337-.561a6.4 6.4 0 0 1-.93-.508a4 4 0 0 1-.256.43c-.366.541-.855.98-1.473 1.267l-.238.1c-.994.382-1.97.292-2.855-.091l-.188-.087a3.8 3.8 0 0 1-.716-.443a1 1 0 0 1-.356-.917a3.95 3.95 0 0 1 .654-1.613a3.6 3.6 0 0 1 1.71-1.368c.38-.146.758-.223 1.13-.24a9 9 0 0 1-.445-1.023a4.23 4.23 0 0 1-2.233-.348a4 4 0 0 1-.916-.587l-.207-.191a4 4 0 0 1-.724-.977l-.105-.216a4.45 4.45 0 0 1-.265-2.806a1 1 0 0 1 .69-.712q.119-.036.345-.076c.801-.135 1.678-.082 2.53.308q.283.129.545.304q.048-.235.112-.47a5 5 0 0 1-.194-.272c-.556-.832-.83-1.806-.642-2.877l.05-.242a3.75 3.75 0 0 1 1.027-1.803l.169-.159a4 4 0 0 1 1.303-.796a1 1 0 0 1 .975.178c.2.168.462.446.719.83c.556.833.83 1.807.642 2.878a3.77 3.77 0 0 1-1.246 2.204c-.303.27-.607.47-.879.61A7.5 7.5 0 0 0 7 10.728C7 14.23 9.285 17 12 17s5-2.77 5-6.276a7.6 7.6 0 0 0-.253-1.967a4.3 4.3 0 0 1-.881-.61a3.77 3.77 0 0 1-1.246-2.204c-.188-1.07.086-2.045.642-2.877c.257-.385.52-.663.72-.831a1 1 0 0 1 .974-.178"/></svg></span>
+  <div class="intro wrap">
+    <button id="watch" type="button" aria-label="Watch LockinRa in action, 22 seconds" aria-haspopup="dialog">
+      <span class="film-still"><i><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg></i></span>
+      <strong>Watch the tour</strong><time datetime="PT22S">0:22</time>
+    </button>
+    <h1 id="hero-title">One quiet place for<br><em>your best work.<svg class="ink-stroke" aria-hidden="true" viewBox="0 0 440 26" preserveAspectRatio="none"><path pathLength="1" d="M6 19 Q155 -1 351 6 T394 15 Q341 13 291 18"/></svg></em></h1>
+    <p>Block distractions, write notes over lectures, and see where your time went. All in one private desktop app.</p>
+    <div class="actions">
+      <a class="btn primary" id="hero-get" href="./download.html" data-event="hero_desktop">
+        <svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg><svg aria-hidden="true" class="icon i-windows" viewBox="0 0 24 24"><use href="#icon-windows"></use></svg><svg aria-hidden="true" class="icon i-apple" viewBox="0 0 24 24"><use href="#icon-apple"></use></svg><svg aria-hidden="true" class="icon i-linux" viewBox="0 0 24 24"><use href="#icon-linux"></use></svg><span>Download LockinRa</span>
       </a>
+      <a class="btn secondary" href="./extension.html#install" data-event="hero_extension"><svg aria-hidden="true" class="icon i-Puzzle" viewBox="0 0 24 24"><use href="#icon-Puzzle"></use></svg>Get free extension</a>
+    </div>
+    <div class="assurances"><span><svg aria-hidden="true" class="icon i-CircleCheck" viewBox="0 0 24 24"><use href="#icon-CircleCheck"></use></svg>Free to start</span><span><svg aria-hidden="true" class="icon i-LockKeyhole" viewBox="0 0 24 24"><use href="#icon-LockKeyhole"></use></svg>No account needed</span><span><svg aria-hidden="true" class="icon i-CloudOff" viewBox="0 0 24 24"><use href="#icon-CloudOff"></use></svg>Works offline</span></div>
+  </div>
+  <div class="tour" data-scene="focus" role="group" aria-label="15 second product tour with sample data">
+  <div class="tour-steps" role="group" aria-label="Product tour"><i class="glider"></i>
+    <button id="tour-auto" aria-label="Pause walkthrough"><svg aria-hidden="true" class="icon i-Pause" viewBox="0 0 24 24"><use href="#icon-Pause"></use></svg><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg></button>
+    <button data-scene-btn="focus" aria-pressed="true">Focus</button>
+    <button data-scene-btn="glass" aria-pressed="false">Glass Notes</button>
+    <button data-scene-btn="block" aria-pressed="false">Blocking</button>
+  </div>
+  <div class="desktop-sample">
+    <div class="sample-head">
+      <span class="traffic" aria-hidden="true"><b></b><b></b><b></b></span>
+      <strong><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"> LockinRa</strong>
+      <button aria-label="Open interactive desktop preview" class="demo-expand" data-detail="guardian"><svg aria-hidden="true" class="icon i-Maximize2" viewBox="0 0 24 24"><use href="#icon-Maximize2"></use></svg></button>
+    </div>
+    <div class="sample-body">
+      <div class="rail">
+        <button data-scene-btn="focus" aria-pressed="true"><svg aria-hidden="true" class="icon i-Focus" viewBox="0 0 24 24"><use href="#icon-Focus"></use></svg>Focus</button>
+        <button data-detail="tasks"><svg aria-hidden="true" class="icon i-CircleCheck" viewBox="0 0 24 24"><use href="#icon-CircleCheck"></use></svg>Tasks</button>
+        <a href="./developers.html#calendar"><svg aria-hidden="true" class="icon i-CalendarDays" viewBox="0 0 24 24"><use href="#icon-CalendarDays"></use></svg>Calendar</a>
+        <button data-scene-btn="glass" aria-pressed="false"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg>Glass Notes</button>
+        <button data-scene-btn="block" aria-pressed="false"><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg>Blocking</button>
+        <button data-detail="insights"><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg>Insights</button>
+        <span><svg aria-hidden="true" class="icon i-CloudOff" viewBox="0 0 24 24"><use href="#icon-CloudOff"></use></svg>Local only</span>
+      </div>
+      <div class="session-sample">
+        <div class="focus-line"><i></i><span>Focus session</span></div>
+        <div class="tour-dial">
+          <svg viewBox="0 0 280 280" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-linecap="round"><line transform="rotate(0 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(3 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(6 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(9 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(12 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(15 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(18 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(21 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(24 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(27 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(30 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(33 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(36 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(39 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(42 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(45 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(48 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(51 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(54 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(57 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(60 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(63 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(66 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(69 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(72 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(75 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(78 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(81 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(84 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(87 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(90 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(93 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(96 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(99 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(102 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(105 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(108 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(111 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(114 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(117 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(120 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(123 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(126 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(129 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(132 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(135 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(138 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(141 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(144 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(147 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(150 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(153 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(156 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(159 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(162 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(165 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(168 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(171 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(174 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(177 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(180 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(183 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(186 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(189 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(192 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(195 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(198 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(201 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(204 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(207 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(210 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(213 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(216 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(219 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(222 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(225 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(228 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(231 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(234 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(237 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(240 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(243 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(246 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(249 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(252 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(255 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(258 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(261 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(264 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(267 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(270 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(273 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(276 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(279 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(282 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(285 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(288 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(291 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(294 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(297 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(300 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(303 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(306 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(309 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(312 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(315 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(318 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(321 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(324 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(327 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(330 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(333 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(336 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(339 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(342 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(345 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(348 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(351 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(354 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(357 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/></g>
+            <circle cx="140" cy="140" r="115" stroke="var(--track)" stroke-width="9"/>
+            <circle class="tour-arc" cx="140" cy="140" r="115" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="74.8 100" transform="rotate(-90 140 140)"/>
+            <g class="tour-hand" transform="rotate(269.28 140 140)">
+              <circle cx="140" cy="25" r="9" fill="var(--primary)"/>
+              <circle cx="140" cy="25" r="4" fill="var(--raised)"/>
+            </g>
+          </svg>
+          <div><span data-timer>18:42</span><small>Deep work</small></div>
+        </div>
+        <div class="session-task"><svg aria-hidden="true" class="icon i-BookOpen" viewBox="0 0 24 24"><use href="#icon-BookOpen"></use></svg><span>Review architecture notes</span></div>
+        <div class="session-keys">
+          <button id="tour-timer" aria-label="Pause sample session" data-running="true"><svg aria-hidden="true" class="icon i-Pause" viewBox="0 0 24 24"><use href="#icon-Pause"></use></svg><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg></button>
+          <button id="tour-reset" aria-label="Reset sample session"><svg aria-hidden="true" class="icon i-RotateCcw" viewBox="0 0 24 24"><use href="#icon-RotateCcw"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="scene-back" aria-hidden="true">
+        <section class="scene-lesson">
+          <span><svg aria-hidden="true" class="icon i-GraduationCap" viewBox="0 0 24 24"><use href="#icon-GraduationCap"></use></svg> Computer architecture · 06</span>
+          <strong>Memory access</strong>
+          <div class="chips-diagram"><b><svg aria-hidden="true" class="icon i-Cpu" viewBox="0 0 24 24"><use href="#icon-Cpu"></use></svg>CPU</b><i></i><b><svg aria-hidden="true" class="icon i-Layers3" viewBox="0 0 24 24"><use href="#icon-Layers3"></use></svg>Cache</b><i></i><b><svg aria-hidden="true" class="icon i-MemoryStick" viewBox="0 0 24 24"><use href="#icon-MemoryStick"></use></svg>RAM</b></div>
+          <div class="lesson-player"><svg aria-hidden="true" class="icon i-Pause" viewBox="0 0 24 24"><use href="#icon-Pause"></use></svg><i></i><span>12:48</span></div>
+        </section>
+        <section class="scene-protected">
+          <h3><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg> Lock-in is on</h3>
+          <p>You can keep watching your lecture.</p>
+          <span><svg aria-hidden="true" class="icon i-GraduationCap" viewBox="0 0 24 24"><use href="#icon-GraduationCap"></use></svg>Lecture 06 <b><svg aria-hidden="true" class="icon i-Check" viewBox="0 0 24 24"><use href="#icon-Check"></use></svg>Allowed</b></span>
+          <span><svg aria-hidden="true" class="icon i-BookOpen" viewBox="0 0 24 24"><use href="#icon-BookOpen"></use></svg>Reference notes <b><svg aria-hidden="true" class="icon i-Check" viewBox="0 0 24 24"><use href="#icon-Check"></use></svg>Allowed</b></span>
+          <span><svg aria-hidden="true" class="icon i-Ban" viewBox="0 0 24 24"><use href="#icon-Ban"></use></svg>YouTube Shorts <b><svg aria-hidden="true" class="icon i-LockKeyhole" viewBox="0 0 24 24"><use href="#icon-LockKeyhole"></use></svg>Blocked</b></span>
+        </section>
+        <img loading="eager" src="./assets/shield.webp" alt="">
+      </div>
+    </div>
+  </div>
+  <button class="note-float" data-detail="glass" aria-label="Explore the Glass Notes demo">
+    <span class="note-title"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg> Glass Notes <svg aria-hidden="true" class="icon i-Pin" viewBox="0 0 24 24"><use href="#icon-Pin"></use></svg></span>
+    <span class="paper">
+      <strong>Memory hierarchy</strong>
+      <span class="stamp"><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg> 12:48</span>
+      <span class="note-line">A <mark>cache hit</mark> saves a trip to main memory.</span>
+      <span class="sketch">CPU <i>→</i> Cache <i>→</i> RAM<svg viewBox="0 0 100 10" aria-hidden="true"><path d="M2 7Q44 -1 96 4Q64 4 34 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+    </span>
+  </button>
+  <button class="block-float" data-detail="lock" aria-label="Test a blocked website in the demo">
+    <span class="youtube"><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg></span><span><strong>Distraction blocked</strong><small>youtube.com/shorts</small></span><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg>
+  </button>
+</div>
+<dialog id="movie" aria-labelledby="film-title">
+  <div><strong id="film-title">A study session in LockinRa</strong><button aria-label="Close video" class="iconbtn"><svg aria-hidden="true" class="icon i-X" viewBox="0 0 24 24"><use href="#icon-X"></use></svg></button></div>
+  <video controls preload="none" playsinline muted width="1280" height="720" aria-label="22 second walkthrough with on-screen text" aria-describedby="film-description"><source src="./assets/walkthrough.mp4" type="video/mp4"></video>
+  <div class="film-chapters" role="group" aria-label="Jump to a chapter">
+    <button data-seek="0" aria-pressed="true"><svg aria-hidden="true" class="icon i-Timer" viewBox="0 0 24 24"><use href="#icon-Timer"></use></svg>Focus</button>
+    <button data-seek="6" aria-pressed="false"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg>Glass Notes</button>
+    <button data-seek="12" aria-pressed="false"><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg>Blocking</button>
+    <a class="inline" href="./download.html">Download free <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></a>
+  </div>
+  <small id="film-description">Sample session · Start a 25-minute timer, mark a lecture at 12:48 and block Shorts while the lesson stays open.</small>
+  <p role="status" hidden>Playback is unavailable. <a href="./assets/walkthrough.mp4" download>Save the video</a> or try the interactive demo below.</p>
+</dialog>
+
+  <button type="button" id="motion" class="iconbtn" aria-pressed="false" aria-label="Pause scene animations"><svg aria-hidden="true" class="icon i-Pause" viewBox="0 0 24 24"><use href="#icon-Pause"></use></svg><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg></button>
+</section>
+<section id="awards" class="proof wrap" aria-label="Platforms and recognition">
+  <div>
+    <p>Available on your desktop and in your browser</p>
+    <div class="systems">
+      <a href="./download.html?os=win"><svg aria-hidden="true" class="icon i-windows" viewBox="0 0 24 24"><use href="#icon-windows"></use></svg>Windows</a>
+      <a href="./download.html?os=mac"><svg aria-hidden="true" class="icon i-apple" viewBox="0 0 24 24"><use href="#icon-apple"></use></svg>macOS</a>
+      <a href="./download.html?os=linux"><svg aria-hidden="true" class="icon i-linux" viewBox="0 0 24 24"><use href="#icon-linux"></use></svg>Linux</a>
+      <a href="./extension.html?browser=Chrome#install">Chrome</a>
+      <a href="./extension.html?browser=Edge#install">Edge</a>
+      <a href="./extension.html?browser=Firefox#install">Firefox</a>
+    </div>
+  </div>
+  <a class="award" href="https://startupbase.io/products/lockinra#awards">
+    <img loading="lazy" src="./assets/winner.webp" width="82" height="82" alt="">
+    <span><strong>#1 Product of the Month</strong><small>StartupBase · October 2026 <svg aria-hidden="true" class="icon i-ExternalLink" viewBox="0 0 24 24"><use href="#icon-ExternalLink"></use></svg></small></span>
+  </a>
+</section>
+<section class="passage" id="product" aria-label="A focus session">
+  <div class="flurries" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="narrative">
+      <div class="story-choices" role="group" aria-label="Steps in a session">
+        <button aria-pressed="true" data-chapter="0">Focus</button>
+        <button aria-pressed="false" data-chapter="1">Protect</button>
+        <button aria-pressed="false" data-chapter="2">Reflect</button>
+        <button id="chapter-play" aria-label="Pause session story"><svg aria-hidden="true" class="icon i-Pause" viewBox="0 0 24 24"><use href="#icon-Pause"></use></svg><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg></button>
+      </div>
+      <div class="story-chapters">
+        <div><h2>One task.<br><em>One clear goal.</em></h2><p>Give one task 25 minutes. A small timer stays with you as you move between your notes and the lecture.</p></div>
+        <div hidden><h2>Keep the tabs<br><em>you need.</em></h2><p>Let Focus Guardian nudge you back, or use Lock-in to block specific distractions until the timer ends.</p></div>
+        <div hidden><h2>Know where<br><em>time went.</em></h2><p>Open Insights to see what took you off course, when you got back on task and how much time you protected.</p></div>
+      </div>
+      <div class="rowlinks"><button class="btn primary" id="explore"><svg aria-hidden="true" class="icon i-Maximize2" viewBox="0 0 24 24"><use href="#icon-Maximize2"></use></svg>Try the demo</button><a href="./detox.html" class="inline">Explore Detox <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></a></div>
+    </div>
+    <div class="relics" aria-hidden="true">
+      <div class="relic current">
+        <img src="./assets/hourglass.webp" loading="lazy" alt=""><span class="sand"></span>
+        <span class="token"><svg aria-hidden="true" class="icon i-BookOpen" viewBox="0 0 24 24"><use href="#icon-BookOpen"></use></svg>Review lecture notes <b>25 min</b></span>
+      </div>
+      <div class="relic">
+        <img src="./assets/shield.webp" loading="lazy" alt="">
+        <span class="token"><svg aria-hidden="true" class="icon i-GraduationCap" viewBox="0 0 24 24"><use href="#icon-GraduationCap"></use></svg>Lecture <b>Open</b></span><span class="token"><svg aria-hidden="true" class="icon i-Ban" viewBox="0 0 24 24"><use href="#icon-Ban"></use></svg>Social feed <b>Blocked</b></span>
+      </div>
+      <div class="relic">
+        <img src="./assets/peak.webp" loading="lazy" alt="">
+        <span class="token"><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg>23 min focused <b>92%</b></span>
+      </div>
     </div>
   </div>
 </section>
-<section class="interruptions" id="how" aria-labelledby="problem">
-  <div class="interlude wide">
-    <div class="lead-in reveal">
-      <h2 id="problem">It was only <em>one more tab.</em></h2>
+<div id="preview-home" hidden>
+  <section class="window" id="preview" aria-label="Product preview" aria-describedby="sample-info">
+    <div class="chrome">
+      <span class="traffic" aria-hidden="true"><b></b><b></b><b></b></span>
+      <span class="chrome-name">Product preview</span>
+      <div class="chrome-end"><span id="sample-info">Sample data</span><button class="iconbtn" id="expand" aria-label="Expand preview"><svg aria-hidden="true" class="icon i-Maximize2" viewBox="0 0 24 24"><use href="#icon-Maximize2"></use></svg><svg aria-hidden="true" class="icon i-Minimize2" viewBox="0 0 24 24"><use href="#icon-Minimize2"></use></svg></button></div>
     </div>
-    <div class="moments">
-      <article class="moment" style="--order:0">
-        <div class="pair" aria-hidden="true">
-          <img loading="lazy" src="/assets/study.webp" alt="" width="960" height="640">
-          <span class="pane work"><svg aria-hidden="true" focusable="false" class="icon i-GraduationCap line" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Lecture 06</span>
-          <span class="pane pop"><svg aria-hidden="true" focusable="false" class="icon i-messages" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1zm-7 1v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></svg>Social feed<svg aria-hidden="true" focusable="false" class="icon i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>
-        </div>
-        <h3>A student opens a lecture.</h3><p>One new post, and the professor has moved on.</p>
-      </article>
-      <article class="moment" style="--order:1">
-        <div class="pair" aria-hidden="true">
-          <img loading="lazy" src="/assets/write.webp" alt="" width="960" height="640">
-          <span class="pane work"><svg aria-hidden="true" focusable="false" class="icon i-PenLine line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>First draft</span>
-          <span class="pane pop"><svg aria-hidden="true" focusable="false" class="icon i-news" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1-4 0V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a3 3 0 0 0 3 3h11M8 8h4m-4 4h4m-4 4h4"/></svg>Headlines<svg aria-hidden="true" focusable="false" class="icon i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>
-        </div>
-        <h3>A writer opens a draft.</h3><p>One headline later, the sentence is still half written.</p>
-      </article>
-      <article class="moment" style="--order:2">
-        <div class="pair" aria-hidden="true">
-          <img loading="lazy" src="/assets/code.webp" alt="" width="960" height="640">
-          <span class="pane work"><svg aria-hidden="true" focusable="false" class="icon i-git-pull-request" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m12 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 8v8"/><path d="M11 6h5a2 2 0 0 1 2 2v8"/><path d="m14 9l-3-3l3-3"/></g></svg>Pull request</span>
-          <span class="pane pop"><svg aria-hidden="true" focusable="false" class="icon i-ball-football" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="m12 7l4.76 3.45L15 16H9l-1.76-5.55zm0 0V3m3 13l2.5 3m-.74-8.55L20.5 9M9.06 16.05L6.5 19m.74-8.55L3.5 9"/></g></svg>Live scores<svg aria-hidden="true" focusable="false" class="icon i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>
-        </div>
-        <h3>A developer opens a pull request.</h3><p>One quick score check, and it’s back to line one.</p>
-      </article>
+    <div class="view-tabs" role="tablist" aria-label="Product views">
+      <button role="tab" id="tab-guardian" aria-controls="guardian" aria-selected="true" aria-label="Focus Guardian"><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg><span><span class="full">Focus </span>Guardian</span></button>
+      <button role="tab" id="tab-lock" aria-controls="lock" aria-label="Protected Lock-in" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon i-LockKeyhole" viewBox="0 0 24 24"><use href="#icon-LockKeyhole"></use></svg>Lock-in</button>
+      <button role="tab" id="tab-glass" aria-controls="glass" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg>Glass Notes</button>
+      <button role="tab" id="tab-insights" aria-controls="insights" aria-label="Assistant and Insights" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg>Insights</button>
     </div>
-    <div class="turn reveal">
-      <p>Motivation helps you start. Discipline helps you follow through.</p>
-      <a href="#start">Give the next 25 minutes a plan <svg aria-hidden="true" focusable="false" class="icon i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-6l-6 6m-6-6l6 6"/></svg></a>
-      <details class="research">
-        <summary>Why a specific plan? <svg aria-hidden="true" focusable="false" class="icon i-ChevronDown line" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p><a href="https://doi.org/10.1016/S0065-2601(06)38002-1">Research on specific plans</a> suggests that deciding when, where and how to act can help you follow through. In <a href="https://pubmed.ncbi.nlm.nih.gov/26121498/">a separate experiment</a>, a phone notification disrupted attention even when people left the phone alone. Neither study tested LockinRa.</p>
-      </details>
-    </div>
-  </div>
-</section>
-<section class="journey" id="session" aria-label="A session with LockinRa" data-case="study" data-mode="lock" data-step="0">
-  <div class="set" aria-hidden="true">
-    <div class="land ridge" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-    <div class="land den" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-    <div class="land desk" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-    <div class="land summit" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-    <div class="land journal" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-    <canvas class="weather"></canvas>
-  </div>
-  <div class="choose">
-    <div class="scene-tools">
-      <button id="session-theme" class="round" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-      <button id="snow" class="round" aria-label="Pause snowfall" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon i-snowflake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 4l2 1l2-1"/><path d="M12 2v6.5l3 1.72m2.928-3.952l.134 2.232l1.866 1.232"/><path d="m20.66 7l-5.629 3.25l.01 3.458m4.887.56L18.062 15.5l-.134 2.232"/><path d="m20.66 17l-5.629-3.25l-2.99 1.738M14 20l-2-1l-2 1"/><path d="M12 22v-6.5l-3-1.72m-2.928 3.952L5.938 15.5l-1.866-1.232"/><path d="m3.34 17l5.629-3.25l-.01-3.458m-4.887-.56L5.938 8.5l.134-2.232"/><path d="m3.34 7l5.629 3.25l2.99-1.738"/></g></svg><svg aria-hidden="true" focusable="false" class="icon i-snowflake-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 4l2 1l2-1m-2-2v6m1.196 1.186L15 10.22m2.928-3.952l.134 2.232l1.866 1.232"/><path d="m20.66 7l-5.629 3.25L15 11m4.928 3.268l-1.015.67m-4.701-.712l-2.171 1.262M14 20l-2-1l-2 1"/><path d="M12 22v-6.5l-3-1.72m-2.928 3.952L5.938 15.5l-1.866-1.232"/><path d="m3.34 17l5.629-3.25l-.01-3.458m-4.887-.56L5.938 8.5l.134-2.232"/><path d="m3.34 7l5.629 3.25l.802-.466M3 3l18 18"/></g></svg></button>
-    </div>
-    <div class="cases" role="group" aria-label="Choose an example session">
-      <button data-case="study" aria-pressed="true"><svg aria-hidden="true" focusable="false" class="icon i-GraduationCap line" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Study a lecture</button>
-      <button data-case="write" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon i-PenLine line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>Write a draft</button>
-      <button data-case="code" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 8l-4 4l4 4m10-8l4 4l-4 4M14 4l-4 16"/></svg>Review code</button>
-    </div>
-  </div>
-  <div class="steps">
-    <article class="step start" id="start">
-      <div class="frame wide">
-        <div class="copy">
-          <h2>One thing<br><em>at a time.</em></h2>
-          <p class="plan-text" data-bind="plan">When I sit down to study, I’ll set a 25-minute session, keep the lecture open, and block my usual distractions.</p>
-          <div class="options" role="group" aria-label="Focus duration">
-            <button data-minutes="15" aria-pressed="false">15 min</button>
-            <button data-minutes="25" aria-pressed="true">25 min</button>
-            <button data-minutes="45" aria-pressed="false">45 min</button>
-          </div>
-        </div>
-        <figure class="example visual" data-media="start">
-          <div class="land mobile-land" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-          <div class="object clockwork">
-            <img src="/assets/hourglass.webp" alt="" loading="lazy" width="1080" height="1080">
-            <div class="beam" aria-hidden="true"></div>
-          </div>
-          <figcaption class="pane timed">
-            <span class="subject"><svg aria-hidden="true" focusable="false" class="icon i-GraduationCap line" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><svg aria-hidden="true" focusable="false" class="icon i-PenLine line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 8l-4 4l4 4m10-8l4 4l-4 4M14 4l-4 16"/></svg></span>
-            <span data-bind="task">Study how caches work</span>
-            <strong data-bind="duration">25 min</strong>
-            <span class="duration-scale"></span>
-          </figcaption>
-        </figure>
-      </div>
-    </article>
-    <article class="step protect" id="protect">
-      <div class="frame wide">
-        <div class="copy">
-          <h2>Protect your<br><em>attention.</em></h2>
-          <p>Focus Guardian nudges you back. Lock‑in blocks the sites you pick until time’s up.</p>
-          <div class="options rules" role="group" aria-label="Example protection">
-            <button data-mode="guardian" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1"/></svg>Focus Guardian</button>
-            <button data-mode="lock" aria-pressed="true"><svg aria-hidden="true" focusable="false" class="icon i-LockKeyhole line" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>Lock‑in</button>
-          </div>
-          <div class="advice">
-            <span class="guardian" data-bind="nudge">Still studying? Your lecture is one tab away.</span>
-            <span class="lock" data-bind="strict">Social feed stays blocked for this 25-minute commitment.</span>
-          </div>
-          <details class="requirements">
-            <summary>Platform requirements <svg aria-hidden="true" focusable="false" class="icon i-ChevronDown line" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>Site rules need the LockinRa extension in Chrome, Edge or Brave. Lock-in’s beta app shield covers recognized distracting apps on Windows. <a href="#download">Check your platform</a></p>
-          </details>
-        </div>
-        <div class="rule-example visual" data-media="protect">
-          <div class="land mobile-land" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-          <div class="object shield">
-            <img src="/assets/shield.webp" alt="" width="1080" height="1080" loading="lazy">
-            <div class="beam" aria-hidden="true"></div>
-          </div>
-          <div class="pane rule-row reference">
-            <span class="subject"><svg aria-hidden="true" focusable="false" class="icon i-chalkboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a1 1 0 0 1-1 1"/><path d="M11 17a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/></g></svg><svg aria-hidden="true" focusable="false" class="icon i-PenLine line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-git-pull-request" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m12 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 8v8"/><path d="M11 6h5a2 2 0 0 1 2 2v8"/><path d="m14 9l-3-3l3-3"/></g></svg></span>
-            <span data-bind="allowed">University lecture</span>
-            <strong><svg aria-hidden="true" focusable="false" class="icon i-circle-check-filled" viewBox="0 0 24 24"><path fill="currentColor" d="M17 3.34a10 10 0 1 1-14.995 8.984L2 12l.005-.324A10 10 0 0 1 17 3.34m-1.293 5.953a1 1 0 0 0-1.32-.083l-.094.083L11 12.585l-1.293-1.292l-.094-.083a1 1 0 0 0-1.403 1.403l.083.094l2 2l.094.083a1 1 0 0 0 1.226 0l.094-.083l4-4l.083-.094a1 1 0 0 0-.083-1.32"/></svg>Open</strong>
-          </div>
-          <div class="pane rule-row distraction">
-            <span class="subject"><svg aria-hidden="true" focusable="false" class="icon i-messages" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1zm-7 1v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></svg><svg aria-hidden="true" focusable="false" class="icon i-news" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1-4 0V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a3 3 0 0 0 3 3h11M8 8h4m-4 4h4m-4 4h4"/></svg><svg aria-hidden="true" focusable="false" class="icon i-ball-football" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="m12 7l4.76 3.45L15 16H9l-1.76-5.55zm0 0V3m3 13l2.5 3m-.74-8.55L20.5 9M9.06 16.05L6.5 19m.74-8.55L3.5 9"/></g></svg></span>
-            <span data-bind="blocked">Social feed</span>
-            <strong class="guardian"><svg aria-hidden="true" focusable="false" class="icon i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1"/></svg>Nudge</strong><strong class="lock"><svg aria-hidden="true" focusable="false" class="icon i-ban" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m2.7-6.3l12.6 12.6"/></svg>Blocked</strong>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="step capture" id="glass-notes">
-      <div class="frame wide">
-        <div class="copy">
-          <h2>Write it down.<br><em>Stay here.</em></h2>
-          <p data-bind="benefit">With Glass Notes, write over your university lecture while the slide stays in view.</p>
-          <button class="btn primary" id="note" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true" focusable="false" class="icon i-NotebookPen line" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><span>Show Glass Notes</span></button>
-        </div>
-        <div class="visual" data-media="capture">
-          <div class="land mobile-land" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-          <figure class="computer">
-            <img src="/assets/mac.webp" alt="" width="1586" height="992" loading="lazy">
-        <div class="screen">
-          <div class="material">
-            <span data-bind="source">Computer architecture · Lecture 06</span>
-            <strong data-bind="topic">Why caches work</strong>
-            <div class="slide study-slide">
-              <span><svg aria-hidden="true" focusable="false" class="icon i-Cpu line" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>CPU</span><span><svg aria-hidden="true" focusable="false" class="icon i-Layers3 line" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></svg>Cache</span><span><svg aria-hidden="true" focusable="false" class="icon i-MemoryStick line" viewBox="0 0 24 24"><path d="M6 19v-3"/><path d="M10 19v-3"/><path d="M14 19v-3"/><path d="M18 19v-3"/><path d="M8 11V9"/><path d="M16 11V9"/><path d="M12 11V9"/><path d="M2 15h20"/><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></svg>RAM</span>
+    <div class="screens">
+      <div id="guardian" role="tabpanel" aria-labelledby="tab-guardian">
+        <div class="timer-ui">
+          <div class="task" id="active-task"><svg aria-hidden="true" class="icon i-CircleCheck" viewBox="0 0 24 24"><use href="#icon-CircleCheck"></use></svg><span>Review architecture notes</span></div>
+          <div class="dial">
+            <svg viewBox="0 0 280 280" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-linecap="round"><line transform="rotate(0 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(3 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(6 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(9 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(12 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(15 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(18 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(21 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(24 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(27 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(30 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(33 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(36 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(39 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(42 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(45 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(48 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(51 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(54 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(57 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(60 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(63 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(66 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(69 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(72 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(75 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(78 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(81 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(84 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(87 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(90 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(93 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(96 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(99 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(102 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(105 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(108 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(111 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(114 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(117 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(120 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(123 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(126 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(129 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(132 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(135 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(138 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(141 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(144 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(147 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(150 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(153 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(156 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(159 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(162 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(165 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(168 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(171 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(174 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(177 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(180 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(183 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(186 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(189 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(192 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(195 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(198 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(201 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(204 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(207 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(210 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(213 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(216 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(219 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(222 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(225 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(228 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(231 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(234 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(237 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(240 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(243 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(246 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(249 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(252 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(255 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(258 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(261 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(264 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(267 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(270 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(273 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(276 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(279 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(282 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(285 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(288 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(291 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(294 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(297 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(300 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(303 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(306 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(309 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(312 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(315 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(318 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(321 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(324 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(327 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(330 140 140)" x1="140" x2="140" y1="4" y2="15" stroke-width="1.7" opacity="0.88"/><line transform="rotate(333 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(336 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(339 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(342 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(345 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(348 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(351 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(354 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/><line transform="rotate(357 140 140)" x1="140" x2="140" y1="4" y2="9" stroke-width="1" opacity="0.52"/></g>
+              <circle cx="140" cy="140" r="113" stroke="var(--track)" stroke-width="12"/>
+              <circle id="progress" cx="140" cy="140" r="113" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="74.8 100" transform="rotate(-90 140 140)"/>
+              <g id="hand" transform="rotate(269.28 140 140)">
+                <circle cx="140" cy="27" r="9" fill="var(--primary)"/>
+                <circle cx="140" cy="27" r="4" fill="var(--raised)"/>
+              </g>
+            </svg>
+            <div class="readout">
+              <span class="timer-value mono" role="timer" data-timer>18:42</span>
+              <span id="timer-state">In focus</span>
             </div>
-            <div class="slide write-slide">At dawn, fresh snow covered the trail. Only the tops of the fence posts were visible.</div>
-            <pre class="slide code-slide"><code>function loadProfile(id) {
-  if (cache.has(id)) return cache.get(id)
-  return fetchProfile(id)
-}</code></pre>
           </div>
-          <div id="sheet" hidden>
-            <strong><svg aria-hidden="true" focusable="false" class="icon i-NotebookPen line" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>Glass Notes</strong>
-            <span data-bind="note">A cache hit saves a trip to RAM.</span>
-          </div>
-        </div>
-        <figcaption class="sr-only" data-bind="alt">Example lecture slide about cache memory</figcaption>
-
-          </figure>
-        </div>
-      </div>
-    </article>
-    <article class="step reflect" id="reflect">
-      <div class="frame wide">
-        <div class="copy">
-          <h2>See what<br><em>got done.</em></h2>
-          <p>Insights connects your focus time to what you finished. Tomorrow, you’ll know where to pick up.</p>
-          <button class="btn primary" id="finish" aria-controls="recap"><svg aria-hidden="true" focusable="false" class="icon i-Check line" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><svg aria-hidden="true" focusable="false" class="icon i-RotateCcw line" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Finish session</span></button>
-        </div>
-        <div class="visual record" data-media="reflect">
-          <div class="land mobile-land" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-          <div class="object peak">
-            <img src="/assets/peak.webp" alt="" width="1354" height="1161" loading="lazy">
-            <div class="beam" aria-hidden="true"></div>
-          </div>
-          <div class="recap pane" id="recap">
-            <div class="summary-head"><span>Insights · Example data</span><span data-bind="status">In progress</span></div>
-            <div class="metric">
-              <p class="number"><b data-bind="focused">23</b> <em>min</em></p>
-              <div class="progress" aria-hidden="true"><div></div></div>
+          <div class="timer-buttons">
+            <div class="duration segment" role="group" aria-label="Session length">
+              <button data-minutes="25" aria-pressed="true">25 min</button>
+              <button data-minutes="45" aria-pressed="false">45 min</button>
             </div>
-            <p data-bind="total">23 of 25 minutes focused</p>
-            <p class="outcome"><svg aria-hidden="true" focusable="false" class="icon i-Circle line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg><svg aria-hidden="true" focusable="false" class="icon i-CircleCheck line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span data-bind="outcome">Study how caches work</span></p>
+            <button class="btn primary run" id="run">Pause</button>
+            <button class="iconbtn reset" id="reset" title="Reset timer" aria-label="Reset timer"><svg aria-hidden="true" class="icon i-RotateCcw" viewBox="0 0 24 24"><use href="#icon-RotateCcw"></use></svg></button>
           </div>
         </div>
+        <div class="guardian-bar">
+          <div class="source-control">
+            <span class="source-icons" data-source="doc"><svg aria-hidden="true" class="icon i-FileText" viewBox="0 0 24 24"><use href="#icon-FileText"></use></svg><svg aria-hidden="true" class="icon i-Globe" viewBox="0 0 24 24"><use href="#icon-Globe"></use></svg><svg aria-hidden="true" class="icon i-PanelTop" viewBox="0 0 24 24"><use href="#icon-PanelTop"></use></svg></span>
+            <label class="sr" for="source">Switch sample activity</label>
+            <select id="source">
+              <option value="doc">Reference document</option>
+              <option value="tab">New tab</option>
+              <option value="feed">Social feed</option>
+            </select>
+            <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg>
+          </div>
+          <div class="classification" data-kind="relevant" aria-live="polite"><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg><svg aria-hidden="true" class="icon i-CircleDot" viewBox="0 0 24 24"><use href="#icon-CircleDot"></use></svg><svg aria-hidden="true" class="icon i-ShieldAlert" viewBox="0 0 24 24"><use href="#icon-ShieldAlert"></use></svg><span>Relevant</span></div>
+          <button class="iconbtn" id="guardian-info" aria-expanded="false" aria-label="How Focus Guardian works" aria-controls="guardian-detail"><svg aria-hidden="true" class="icon i-Info" viewBox="0 0 24 24"><use href="#icon-Info"></use></svg></button>
+          <div class="guardian-detail pop" id="guardian-detail" hidden>
+            <strong>Focus Guardian</strong>
+            <p>Switch the sample activity to see how it fits your task. On desktop, Guardian uses rules even before you set up a local AI model.</p>
+          </div>
+        </div>
+        <div class="pop nudge" hidden>
+          <p class="nudge-title" tabindex="-1"><svg aria-hidden="true" class="icon i-ShieldAlert" viewBox="0 0 24 24"><use href="#icon-ShieldAlert"></use></svg>Coach Gate</p>
+          <p id="nudge-copy">The feed can wait. Ready to return to your architecture notes?</p>
+          <div><button class="btn primary" id="return-doc">Back to work</button><button class="btn secondary" id="snooze">Snooze 5 min</button></div>
+        </div>
       </div>
-    </article>
-  </div>
-  <div class="track">
-    <nav class="rail" aria-label="Session steps">
-      <a href="#start" aria-current="step">Start</a>
-      <a href="#protect">Protect</a>
-      <a href="#glass-notes">Capture</a>
-      <a href="#reflect">Reflect</a>
-    </nav>
-  </div>
-  <div class="sr-only" role="status" id="announce"></div>
-</section>
+      <div id="lock" role="tabpanel" aria-labelledby="tab-lock" hidden>
+        <div class="panel-heading"><svg aria-hidden="true" class="icon i-LockKeyhole" viewBox="0 0 24 24"><use href="#icon-LockKeyhole"></use></svg><p class="panel-title">Protected Lock-in</p></div>
+        <div class="commit-time"><span class="mono" id="commit-clock" role="timer">25:00</span><span id="commit-state">Commitment active</span></div>
+        <div class="block-item"><svg aria-hidden="true" class="icon i-Globe" viewBox="0 0 24 24"><use href="#icon-Globe"></use></svg><div><strong>reddit.com</strong><small>Browser extension required</small></div><button type="button" class="test-shield-btn" id="test-shield">Test opening</button><span class="block-status">Blocked</span></div>
+        <div class="block-item"><svg aria-hidden="true" class="icon i-AppWindow" viewBox="0 0 24 24"><use href="#icon-AppWindow"></use></svg><div><strong>Steam</strong><small>App shield · Windows beta</small></div><span class="block-status">Blocked</span></div>
+        <p id="commit-text">In-app overrides stay off until time runs out, even if you quit and reopen LockinRa.</p>
+        <p>The shield covers recognized distracting apps and leaves system tools alone.</p>
+        <button id="restart-lock" class="btn primary" hidden>Try again</button>
+        <div class="shield-flash" id="shield-flash" role="status" aria-live="polite" hidden>
+          <div class="shield-badge"><svg aria-hidden="true" class="icon i-Shield" viewBox="0 0 24 24"><use href="#icon-Shield"></use></svg></div>
+          <p class="shield-title">Blocked by LockinRa</p>
+          <p class="shield-copy">Commitment active — overrides stay disabled until the timer ends.</p>
+        </div>
+      </div>
+      <div id="glass" role="tabpanel" aria-labelledby="tab-glass" hidden>
+        <div class="panel-heading"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg><p class="panel-title">Glass Notes</p><kbd>Ctrl+Shift+G</kbd></div>
+        <div class="mini-slide">
+          <span>Computer architecture · Lecture 06</span>
+          <p class="slide-title">Memory hierarchy</p>
+          <p id="capture-line">A cache hit saves a trip to main memory.</p>
+          <div class="mini-diagram">CPU <i></i> Cache <i></i> RAM</div>
+          <div class="mini-overlay">
+            <strong><svg aria-hidden="true" class="icon i-Layers" viewBox="0 0 24 24"><use href="#icon-Layers"></use></svg>Always on top</strong>
+            <div id="mini-ocr" aria-live="polite">Which requests reach RAM?</div>
+          </div>
+        </div>
+        <button class="btn secondary" id="capture-mini" aria-pressed="false"><svg aria-hidden="true" class="icon i-ScanText" viewBox="0 0 24 24"><use href="#icon-ScanText"></use></svg><span>Capture region</span></button>
+      </div>
+      <div id="insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+        <div class="panel-heading"><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg><p class="panel-title">Day Recap</p><small>Sample day · Local</small></div>
+        <dl class="metrics"><div><dt>Focus time</dt><dd>3h 00m</dd></div><div><dt>Distractions</dt><dd>4</dd></div><div><dt>Recoveries</dt><dd>3</dd></div></dl>
+        <div class="score-items" role="group" aria-label="Explain a score">
+          <button aria-pressed="true" data-score="productivity">
+            <span class="score-top"><span>Productivity</span><span class="score-pill good">Good</span></span>
+            <span class="score-val"><b>77</b><span class="score-dir">Higher is better</span></span>
+            <span class="score-meter prod" aria-hidden="true"><i style="width:77%"></i></span>
+            <span class="score-axis"><span>0 · Low</span><span>100 · Peak</span></span>
+          </button>
+          <button aria-pressed="false" data-score="drift">
+            <span class="score-top"><span>Drift</span><span class="score-pill locked">Locked in</span></span>
+            <span class="score-val"><b>8</b><span class="score-dir">Lower is better</span></span>
+            <span class="score-meter drift" role="meter" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Drift score 8 out of 100, lower is better"><i style="width:8%"></i></span>
+            <span class="score-axis"><span>0 · Locked in</span><span>100 · Heavy</span></span>
+          </button>
+        </div>
+        <p id="score-detail" aria-live="polite">50% time (3 of 4 hours), 30% completion (4 of 5), and 20% focus quality (3 recoveries in 4 distractions).</p>
+        <div class="assistant"><strong><svg aria-hidden="true" class="icon i-Sparkles" viewBox="0 0 24 24"><use href="#icon-Sparkles"></use></svg>Assistant</strong><p>You came back to your notes three times. Start tomorrow with the cache example while it’s fresh.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+<dialog id="preview-dialog" aria-label="Expanded product preview"></dialog>
 
-<section class="awards" id="awards" aria-labelledby="award-title">
-  <div class="wide recognition reveal">
-    <img src="/assets/winner.webp" width="420" height="420" alt="" loading="lazy">
-    <div>
-      <a class="month" href="https://startupbase.io/products/lockinra#awards">StartupBase &nbsp; / &nbsp; October 2026</a>
-      <h2 id="award-title">#1 Product<br><em>of the Month</em></h2>
-      <a class="ranking" href="https://startupbase.io/launches/yearly/2026">Ranked #1 on StartupBase’s 2026 leaderboard <svg aria-hidden="true" focusable="false" class="icon i-arrow-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 7L7 17M8 7h9v9"/></svg></a>
+<section id="glass-notes" class="lecture section">
+  <div class="wrap lecture-grid">
+    <div class="lecture-copy">
+      <span class="kicker"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg> Glass Notes</span><h2>Write on top of<br><em>your lecture.</em></h2>
+      <p>Press <kbd>Ctrl+Shift+G</kbd>. A translucent sheet stays on top while the lecture keeps going.</p>
+      <p>Sketch an idea, link two concepts, or type an equation while the slide is still on screen.</p>
+      <p>Capture part of a slide to make its text searchable in your notes.</p>
+      <button class="btn secondary" id="capture-wide" aria-controls="sheet-content"><svg aria-hidden="true" class="icon i-ScanText" viewBox="0 0 24 24"><use href="#icon-ScanText"></use></svg><span>Capture an excerpt</span></button>
+    </div>
+    <div class="scene" aria-label="Interactive university lecture with Glass Notes">
+      <div class="lecture-page">
+        <div class="slide-rule"><svg aria-hidden="true" class="icon i-GraduationCap" viewBox="0 0 24 24"><use href="#icon-GraduationCap"></use></svg><span>Computer Architecture</span><span>Lecture 06</span></div>
+        <p class="slide-heading">Why caches work</p>
+        <p>Programs tend to reuse the same data. A <mark>cache hit</mark> saves a trip to main memory.</p>
+        <div class="memory-map" aria-label="The CPU reads from cache first, then main memory">
+          <div><svg aria-hidden="true" class="icon i-Cpu" viewBox="0 0 24 24"><use href="#icon-Cpu"></use></svg>CPU</div><i></i><div class="cache"><svg aria-hidden="true" class="icon i-Layers3" viewBox="0 0 24 24"><use href="#icon-Layers3"></use></svg>Cache</div><i></i><div><svg aria-hidden="true" class="icon i-MemoryStick" viewBox="0 0 24 24"><use href="#icon-MemoryStick"></use></svg>RAM</div>
+        </div>
+        <p class="slide-foot">Memory hierarchy</p>
+      </div>
+      <div class="sheet" id="sheet">
+        <div class="sheet-bar"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg><strong>Glass Notes</strong><span><svg aria-hidden="true" class="icon i-Layers" viewBox="0 0 24 24"><use href="#icon-Layers"></use></svg>On top</span></div>
+        <div class="sheet-content" id="sheet-content" aria-live="polite">
+          <div id="ink-note">
+            <p>What does a miss cost?</p>
+            <div class="equation"><math aria-label="T average equals T hit plus miss rate times miss penalty"><msub><mi>T</mi><mtext>avg</mtext></msub><mo>=</mo><msub><mi>T</mi><mtext>hit</mtext></msub><mo>+</mo><msub><mi>r</mi><mtext>miss</mtext></msub><mo>×</mo><msub><mi>P</mi><mtext>miss</mtext></msub></math>
+              <svg viewBox="0 0 280 14" fill="none" aria-hidden="true"><path d="M3 10Q81 0 275 5M111 11Q174 6 253 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div hidden id="ocr-note"><strong>Region text · Searchable</strong><p>Programs tend to reuse the same data. A cache hit saves a trip to main memory.</p></div>
+          <div hidden id="connect-note">
+            <svg id="connect-svg" viewBox="0 0 305 94" role="img" aria-label="A cache miss leads to a RAM read"><rect x="2" y="24" width="116" height="42" rx="6"/><text x="60" y="50">Cache miss</text><path id="connection" d="M118 45H153V23H184"/><g id="node" class="draggable-node" role="button" tabindex="0" aria-label="Read RAM shape — drag or press Space to move"><rect x="184" y="2" width="118" height="42" rx="6"/><text x="238" y="28">Read RAM</text><g class="grip" aria-hidden="true"><circle cx="288" cy="17" r="1.4"/><circle cx="293" cy="17" r="1.4"/><circle cx="288" cy="23" r="1.4"/><circle cx="293" cy="23" r="1.4"/><circle cx="288" cy="29" r="1.4"/><circle cx="293" cy="29" r="1.4"/></g></g></svg>
+          </div>
+        </div>
+        <div class="tools" role="group" aria-label="Try Glass Notes">
+          <button data-tool="ink" aria-pressed="true"><svg aria-hidden="true" class="icon i-PenLine" viewBox="0 0 24 24"><use href="#icon-PenLine"></use></svg>Ink</button>
+          <button data-tool="connect" aria-pressed="false"><svg aria-hidden="true" class="icon i-Network" viewBox="0 0 24 24"><use href="#icon-Network"></use></svg><span>Connect</span></button>
+          <button data-tool="ocr" aria-pressed="false"><svg aria-hidden="true" class="icon i-ScanText" viewBox="0 0 24 24"><use href="#icon-ScanText"></use></svg>Capture</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<section class="local" id="privacy" aria-labelledby="private-title">
-  <div class="wide local-inner reveal">
-    <h2 id="private-title">Your work stays<br><em>on your device.</em></h2>
-    <div>
-      <p>LockinRa saves your tasks, notes, habits, focus history and Insights on your computer. You can work offline without an account.</p>
-      <p>If you connect a service or enable cloud AI, the data you choose to share goes to that provider.</p>
-      <a class="textlink" href="/privacy.html">Read the privacy policy <svg aria-hidden="true" focusable="false" class="icon i-arrow-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 7L7 17M8 7h9v9"/></svg></a>
+
+<section class="helper-pitch section"><div class="wrap">
+  <div class="helper-copy">
+    <span class="kicker"><svg aria-hidden="true" class="icon i-Puzzle" viewBox="0 0 24 24"><use href="#icon-Puzzle"></use></svg> Free browser extension</span>
+    <h2>Keep the video.<br><em>Hide the feed.</em></h2>
+    <p>Watch the lecture without Shorts, recommendations or comments. Set site limits and start a focus timer, even with the desktop app closed.</p>
+    <a class="btn primary" href="./extension.html" data-event="helper_pitch"><svg aria-hidden="true" class="icon i-Puzzle" viewBox="0 0 24 24"><use href="#icon-Puzzle"></use></svg>Get Focus Helper</a>
+    <small>Chrome, Edge and Firefox · Manual install</small>
+  </div>
+  <div class="helper-illustration">
+    <div class="mini-helper"><strong><svg aria-hidden="true" class="icon i-Globe" viewBox="0 0 24 24"><use href="#icon-Globe"></use></svg> youtube.com</strong>
+      <div class="video-sample"><span><svg aria-hidden="true" class="icon i-GraduationCap" viewBox="0 0 24 24"><use href="#icon-GraduationCap"></use></svg> Lecture 06</span><b>Memory hierarchy</b><i></i><div><svg aria-hidden="true" class="icon i-Play" viewBox="0 0 24 24"><use href="#icon-Play"></use></svg> 12:48 / 48:20</div></div>
+      <div class="feed-frame"><div class="sample-feed"><span>Up next</span><span>Shorts</span><span>Comments</span></div></div>
+      <button class="switch-feed" aria-pressed="false"><span>Hide distractions</span> <i></i></button>
+    </div>
+  </div>
+</div></section>
+<section class="work section" id="workspace">
+  <div class="wrap">
+    <div class="work-lead">
+      <span class="kicker"><svg aria-hidden="true" class="icon i-PanelsTopLeft" viewBox="0 0 24 24"><use href="#icon-PanelsTopLeft"></use></svg> Desktop tools</span>
+      <h2>From the first idea<br><em>to the last task.</em></h2>
+      <div class="work-choices" role="group" aria-label="Try a workspace tool">
+        <button aria-pressed="true" aria-controls="quick-sample"><svg aria-hidden="true" class="icon i-SquarePen" viewBox="0 0 24 24"><use href="#icon-SquarePen"></use></svg>Capture a task</button>
+        <button aria-pressed="false" aria-controls="desk-sample"><svg aria-hidden="true" class="icon i-PanelsTopLeft" viewBox="0 0 24 24"><use href="#icon-PanelsTopLeft"></use></svg>Open a workspace</button>
+        <button aria-pressed="false" aria-controls="mix-sample"><svg aria-hidden="true" class="icon i-Headphones" viewBox="0 0 24 24"><use href="#icon-Headphones"></use></svg>Mix focus sounds</button>
+        <button aria-pressed="false" aria-controls="recap-sample"><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg>Review your day</button>
+      </div>
+      <p>Try the controls with sample data. Your changes stay in this tab.</p>
+    </div>
+    <div class="work-grid" data-view="0">
+      <article class="feature quick" id="quick-sample">
+        <h3>Quick Add</h3>
+        <p>Press <kbd>Shift+Alt+K</kbd> on desktop to capture a task from any app. Type it, or use voice capture with on-device transcription.</p>
+        <div class="example">
+          <form id="capture-form" autocomplete="off">
+            <label for="quick-text"><svg aria-hidden="true" class="icon i-SquarePen" viewBox="0 0 24 24"><use href="#icon-SquarePen"></use></svg>Quick Add</label>
+            <div class="capture-input"><textarea id="quick-text" rows="1" required maxlength="160" spellcheck="false">Review architecture notes tomorrow @work !high</textarea><button class="btn primary" type="submit">Add task</button></div>
+          </form>
+          <div class="result" id="capture-result" role="status">Try a task with a due date, a project like @work or a priority like !high.</div>
+        </div>
+      </article>
+      <article class="feature workspace" id="desk-sample" hidden>
+        <h3>Workspaces</h3>
+        <p>Open a saved browser profile with your reference pages and allowlist.</p>
+        <div class="example">
+          <div class="space-header"><svg aria-hidden="true" class="icon i-PanelsTopLeft" viewBox="0 0 24 24"><use href="#icon-PanelsTopLeft"></use></svg><strong>Study desk</strong><button class="btn secondary" id="workspace-open" aria-expanded="false" aria-controls="workspace-view">Open workspace</button></div>
+          <div id="workspace-view" aria-live="polite">
+            <div class="space-list"><svg aria-hidden="true" class="icon i-Monitor" viewBox="0 0 24 24"><use href="#icon-Monitor"></use></svg>Chrome · University profile</div>
+            <div class="space-list"><svg aria-hidden="true" class="icon i-FileText" viewBox="0 0 24 24"><use href="#icon-FileText"></use></svg>Lecture slides &amp; cache reference</div>
+            <div class="space-list"><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg>Allowlist · mit.edu, wikipedia.org</div>
+          </div>
+        </div>
+      </article>
+      <article class="feature sounds" id="mix-sample" hidden>
+        <h3>Focus sounds</h3>
+        <p>Keep a small timer beside your work. Mix a little rain with background sound, then let it fade out.</p>
+        <div class="example">
+          <div class="mixer-top">
+            <div class="mini-time"><svg aria-hidden="true" class="icon i-Timer" viewBox="0 0 24 24"><use href="#icon-Timer"></use></svg><span data-timer class="mono">18:42</span><button id="mini-run">Pause</button></div>
+            <button class="btn primary" id="mix" aria-pressed="false"><svg aria-hidden="true" class="icon i-Volume2" viewBox="0 0 24 24"><use href="#icon-Volume2"></use></svg><svg aria-hidden="true" class="icon i-Square" viewBox="0 0 24 24"><use href="#icon-Square"></use></svg><span>Play mix</span></button>
+          </div>
+          <div class="mixer">
+            <label><svg aria-hidden="true" class="icon i-CloudRain" viewBox="0 0 24 24"><use href="#icon-CloudRain"></use></svg>Rain<input type="range" min="0" max="100" value="40" data-track="rain"><output>40%</output></label>
+            <label><svg aria-hidden="true" class="icon i-Coffee" viewBox="0 0 24 24"><use href="#icon-Coffee"></use></svg>Café<input type="range" min="0" max="100" value="0" data-track="cafe"><output>0%</output></label>
+            <label><svg aria-hidden="true" class="icon i-Waves" viewBox="0 0 24 24"><use href="#icon-Waves"></use></svg>Brown Noise<input type="range" min="0" max="100" value="15" data-track="brown"><output>15%</output></label>
+            <label><svg aria-hidden="true" class="icon i-Headphones" viewBox="0 0 24 24"><use href="#icon-Headphones"></use></svg>Lo-fi<input type="range" min="0" max="100" value="0" data-track="lofi"><output>0%</output></label>
+          </div>
+          <small id="audio-state" role="status">Sound off · Sample mix</small>
+        </div>
+      </article>
+      <article class="feature recap" id="recap-sample" hidden>
+        <h3>Daily review</h3>
+        <p>Your local Day Recap shows where you spent time and when you got back on task. Habit streaks count only the days you schedule.</p>
+        <div class="example">
+          <div class="day-heading"><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg><strong>Day Recap</strong><small>Sample Thursday</small></div>
+          <div class="day-bar" role="group" aria-label="3 hours of focus in four blocks of 45, 60, 25 and 50 minutes">
+            <button type="button" class="bar-seg" style="flex:45" aria-pressed="false" aria-label="09:00 Lecture notes, 45 minutes" data-time="09:00" data-title="Lecture notes" data-meta="45 minutes · Undistracted"><span aria-hidden="true"></span></button>
+            <button type="button" class="bar-seg" style="flex:60" aria-pressed="true" aria-label="10:30 Review architecture notes, 60 minutes" data-time="10:30" data-title="Review architecture notes" data-meta="60 minutes · Returned after one distraction"><span aria-hidden="true"></span></button>
+            <button type="button" class="bar-seg" style="flex:25" aria-pressed="false" aria-label="13:15 Cache hierarchy lab, 25 minutes" data-time="13:15" data-title="Cache hierarchy lab" data-meta="25 minutes · Returned after one distraction"><span aria-hidden="true"></span></button>
+            <button type="button" class="bar-seg" style="flex:50" aria-pressed="false" aria-label="15:00 Problem set write-up, 50 minutes" data-time="15:00" data-title="Problem set write-up" data-meta="50 minutes · Returned after one distraction"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="day-metrics"><span><b>3h</b> focused</span><span><b>4</b> distractions</span><span><b>3</b> recoveries</span></div>
+          <div class="day-summary"><span class="mono" id="day-time">10:30</span><span><span id="day-title">Review architecture notes</span><br><small id="day-meta">60 minutes · Returned after one distraction</small></span></div>
+          <button class="textlink" id="see-scores">See how scores work</button>
+        </div>
+      </article>
     </div>
   </div>
 </section>
-<section class="download section" id="download" aria-labelledby="download-title">
-  <div class="land endscape" aria-hidden="true"><div class="day"></div><div class="night"></div></div>
-  <div class="wide download-inner">
-    <div class="close">
-      <img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt="">
-      <h2 id="download-title"><em>There is no tomorrow.</em><br>LOCK IN NOW.</h2>
 
+<section class="section paths" id="use-cases">
+ <div class="wrap">
+   <h2>What would you like<br><em>more time for?</em></h2>
+   <div class="paths-list">
+     <a href="./students.html"><img decoding="async" fetchpriority="low" width="390" height="260" src="./assets/study.webp" alt=""><strong>Study for an exam <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></strong><small>Return to the moment a concept clicked.</small></a>
+     <a href="./developers.html"><img decoding="async" fetchpriority="low" width="390" height="260" src="./assets/code.webp" alt=""><strong>Get back to coding <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></strong><small>Reopen a project with its docs and task.</small></a>
+     <a href="./detox.html"><img decoding="async" fetchpriority="low" width="390" height="260" src="./assets/write.webp" alt=""><strong>Take a digital break <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></strong><small>Plan a 21 or 30 day Detox from games or sites.</small></a>
+   </div>
+ </div>
+</section>
+
+<section class="privacy section" id="privacy">
+  <div class="wrap two-col">
+    <div>
+      <h2>Your work stays<br><em>on your device.</em></h2>
+      <p>LockinRa stores tasks, notes, and focus history locally in SQLite. The core workspace works offline, with no LockinRa account and no desktop telemetry.</p>
+      <p>Optional integrations and cloud AI connect directly to the provider you choose. In v1.9.1, Gemini, OpenAI, and Claude each require your own API key and explicit opt-in.</p>
+      <a class="textlink" href="./privacy.html">Read the full Privacy Policy</a>
+    </div>
+    <div class="setup">
+      <img class="trust-art" loading="lazy" src="./assets/shield.webp" alt="" width="152" height="152">
+      <div class="setup-title"><svg aria-hidden="true" class="icon i-Cpu" viewBox="0 0 24 24"><use href="#icon-Cpu"></use></svg><h3>Local AI setup</h3><small>Sample settings</small></div>
+      <p>Open AI settings in LockinRa, set up Ollama, then choose a model. The first download may need internet access.</p>
+      <label for="model">Model family</label>
+      <div class="model-select"><select id="model"><option>Phi</option><option>Llama</option><option>Qwen</option><option>Gemma</option><option>Mistral</option></select><svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></div>
+      <div class="model-state"><svg aria-hidden="true" class="icon i-HardDrive" viewBox="0 0 24 24"><use href="#icon-HardDrive"></use></svg><span id="model-state" aria-live="polite">Phi runs on this device with Ollama.</span></div>
+      <dl class="model-specs" id="model-specs">
+        <div><dt>Footprint</dt><dd id="spec-ram">~2.2 GB RAM</dd></div>
+        <div><dt>Speed</dt><dd id="spec-speed">Fast</dd></div>
+        <div><dt>Best for</dt><dd id="spec-use">Focus classification &amp; quick notes</dd></div>
+      </dl>
+      <div class="trust-strip">
+        <span><svg aria-hidden="true" class="icon i-Database" viewBox="0 0 24 24"><use href="#icon-Database"></use></svg>SQLite local storage</span>
+        <span><svg aria-hidden="true" class="icon i-Cpu" viewBox="0 0 24 24"><use href="#icon-Cpu"></use></svg>Ollama on-device</span>
+        <span><svg aria-hidden="true" class="icon i-CloudOff" viewBox="0 0 24 24"><use href="#icon-CloudOff"></use></svg>0 KB telemetry</span>
+      </div>
+      <small>This preview won’t download a model.</small>
+    </div>
+  </div>
+</section>
+
+<section class="section compare offer-section" id="compare"><div class="wrap">
+ <div class="pricing-teaser">
+   <h2>Pay once. <em>Keep it forever.</em></h2>
+   <script type="application/json" id="prices">{"USD":{"lifetime":10},"INR":{"lifetime":999}}</script>
+<article class="lifetime" aria-label="LockinRa Pro lifetime license">
+  <div class="license-face">
+    <div class="license-brand"><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"> LockinRa Pro</div>
+    <div class="currency" id="currency" role="group" aria-label="Currency">
+      <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+      <button type="button" data-currency="INR" aria-pressed="false">INR</button>
+    </div>
+    <div class="license-price" aria-live="polite" aria-atomic="true">
+      <strong id="amount" data-pro-price>&#36;10</strong>
+      <span>Lifetime license</span>
+    </div>
+    <a class="btn primary" data-plan-link href="./pricing.html" data-event="compare_pro">View lifetime details <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></a>
+  </div>
+  <div class="license-benefits">
+    <h3>What’s included</h3>
+    <ul>
+      <li><svg aria-hidden="true" class="icon i-ShieldCheck" viewBox="0 0 24 24"><use href="#icon-ShieldCheck"></use></svg><div><strong>Multi-day Detox</strong><span>Block distracting sites and games for days.</span></div></li>
+      <li><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg><div><strong>Glass Notes</strong><span>Mark lecture moments and copy text from slides.</span></div></li>
+      <li><svg aria-hidden="true" class="icon i-PanelsTopLeft" viewBox="0 0 24 24"><use href="#icon-PanelsTopLeft"></use></svg><div><strong>Unlimited workspaces</strong><span>Save your desktop setup and reopen it later.</span></div></li>
+      <li><svg aria-hidden="true" class="icon i-ChartNoAxesColumn" viewBox="0 0 24 24"><use href="#icon-ChartNoAxesColumn"></use></svg><div><strong>Focus insights</strong><span>Review your habits with a personal coach.</span></div></li>
+      <li><svg aria-hidden="true" class="icon i-FolderOpen" viewBox="0 0 24 24"><use href="#icon-FolderOpen"></use></svg><div><strong>Markdown sync</strong><span>Keep a local folder in sync with your notes.</span></div></li>
+    </ul>
+  </div>
+</article>
+<div class="offer-info">
+  <span id="availability">Pro sales haven’t opened yet.</span>
+  <a class="inline" href="./download.html" data-event="free_desktop">Download free <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></a>
+</div>
+
+ </div>
+ <details class="estimate"><summary>Compare your current tools <svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary>
+ <h2>Five jobs. <em>One workspace.</em></h2>
+ <p>Choose the tools you pay for to compare an illustrative year in US dollars. Follow each price to check the current offer.</p>
+ <table>
+  <thead><tr><th scope="col">Your tools</th><th scope="col">In LockinRa</th><th scope="col">Yearly cost (USD)</th></tr></thead>
+  <tbody>
+   <tr><th scope="row"><label><input type="checkbox" data-cost="3996" checked> Freedom Premium</label></th><td>App &amp; site blocking</td><td><a href="https://freedom.to/premium">$3.33 × 12</a></td></tr>
+   <tr><th scope="row"><label><input type="checkbox" data-cost="11988" checked> Rize Basic</label></th><td>Activity insights</td><td><a href="https://rize.io/pricing">$9.99 × 12</a></td></tr>
+   <tr><th scope="row"><label><input type="checkbox" data-cost="4800" checked> Obsidian Sync</label></th><td>Local Notes &amp; Markdown files</td><td><a href="https://obsidian.md/pricing">$4 × 12</a></td></tr>
+   <tr><th scope="row">Unhook</th><td>Focus Helper feed controls</td><td><a href="https://unhook.app/">Excluded</a></td></tr>
+   <tr><th scope="row">Forest</th><td>Desktop focus timer</td><td><a href="https://www.forestapp.cc/">Excluded</a></td></tr>
+  </tbody>
+ </table>
+ <div class="total"><div>Selected tools per year <strong id="sum" aria-live="polite">$207.84</strong></div><a href="./pricing.html" class="btn primary" data-event="compare_pro">View lifetime license <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></a></div>
+ <small>Illustrative annual rates before taxes. Features overlap but differ. A local vault mirror does not provide cloud sync. Other options include Cold Turkey, RescueTime and BlockSite.</small>
+</details></div></section>
+
+<section class="faq section" id="faq">
+  <div class="wrap two-col">
+    <div><h2>Before you install.</h2><a href="./support.html" class="textlink">Get support</a></div>
+    <div class="questions">
+      <details><summary>What can I use for free?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>Focus Helper, the desktop timer, tasks, calendar, notes and one workspace are included. For unlimited workspaces and advanced tools, see the <a class="textlink" href="./pricing.html">Pro lifetime license</a>.</p></details>
+      <details><summary>Can I work offline?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>Yes. Tasks, notes, focus sessions, and history work offline. Voice transcription and local AI work offline once their models are installed. Downloads, connected services, and cloud requests need internet access.</p></details>
+      <details><summary>Do I need to set up AI first?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>No. Focus Guardian can use rules straight away. To add local AI, open AI settings and set up Ollama in the app. Allow 8 GB of RAM for smaller models or 16 GB for larger ones. A dedicated GPU is optional.</p></details>
+      <details><summary>When do I need the browser extension?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p><a class="textlink" href="./extension.html">Focus Helper</a> blocks sites and filters feeds on its own in Chrome, Edge and Firefox. Pair a compatible desktop build for browser context and workspace rules. You can still run the timer and take notes without it.</p></details>
+      <details><summary>What can leave my device?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>Optional Google, Microsoft, GitHub, and Slack integrations exchange data directly with the service you connect. In v1.9.1, cloud AI is off by default. If you enable Gemini, OpenAI, or Claude with your own API key, confirmed requests go directly to that provider. <a class="textlink" href="./privacy.html">Privacy Policy</a></p></details>
+      <details><summary>What changes across platforms?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>The app shield is a Windows beta for recognized distractions. On macOS, Gatekeeper blocks the first launch of this unnotarized build and title detection needs Screen Recording permission. Linux desktop detection works best on X11. Under Wayland, the extension still covers the web.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download section">
+  <div class="flurries" aria-hidden="true"></div>
+  <div class="wrap two-col">
+    <div>
+      <h2 id="download-title">Start the work.<br><em>Stay with it.</em></h2>
+      <p class="dl-version">LockinRa <span class="mono">v1.9.1</span> · Desktop · No account required</p>
+      <div class="dl-links" id="verify"><a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1" class="textlink">Release notes</a><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt" class="textlink">SHA256SUMS.txt</a></div>
     </div>
     <div class="os-picker">
       <h3>Download LockinRa</h3>
-      <p class="version">v1.9.1 · Free open beta</p>
-      <div class="platform" role="tablist" aria-label="Operating system">
-        <button role="tab" aria-controls="win" id="choose-win" aria-selected="true"><svg aria-hidden="true" focusable="false" class="icon i-windows" viewBox="0 0 448 512"><path fill="currentColor" d="m0 93.7l183.6-25.3v177.4H0zm0 324.6l183.6 25.3V268.4H0zm203.8 28L448 480V268.4H203.8zm0-380.6v180.1H448V32z"/></svg>Windows</button>
-        <button role="tab" aria-controls="mac" id="choose-mac" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="icon i-apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8c-18.8-26.9-47.2-41.7-84.7-44.6c-35.5-2.8-74.3 20.7-88.5 20.7c-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2c25.2-.6 43-17.9 75.8-17.9c31.8 0 48.3 17.9 76.4 17.9c48.6-.7 90.4-82.5 102.6-119.3c-65.2-30.7-61.7-90-61.7-91.9m-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5c-24.1 1.4-52 16.4-67.9 34.9c-17.5 19.8-27.8 44.3-25.6 71.9c26.1 2 49.9-11.4 69.5-34.3"/></svg>macOS</button>
-        <button role="tab" aria-controls="linux" id="choose-linux" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="icon i-linux" viewBox="0 0 448 512"><path fill="currentColor" d="M220.8 123.3c1 .5 1.8 1.7 3 1.7c1.1 0 2.8-.4 2.9-1.5c.2-1.4-1.9-2.3-3.2-2.9c-1.7-.7-3.9-1-5.5-.1c-.4.2-.8.7-.6 1.1c.3 1.3 2.3 1.1 3.4 1.7m-21.9 1.7c1.2 0 2-1.2 3-1.7c1.1-.6 3.1-.4 3.5-1.6c.2-.4-.2-.9-.6-1.1c-1.6-.9-3.8-.6-5.5.1c-1.3.6-3.4 1.5-3.2 2.9c.1 1 1.8 1.5 2.8 1.4M420 403.8c-3.6-4-5.3-11.6-7.2-19.7c-1.8-8.1-3.9-16.8-10.5-22.4c-1.3-1.1-2.6-2.1-4-2.9c-1.3-.8-2.7-1.5-4.1-2c9.2-27.3 5.6-54.5-3.7-79.1c-11.4-30.1-31.3-56.4-46.5-74.4c-17.1-21.5-33.7-41.9-33.4-72C311.1 85.4 315.7.1 234.8 0C132.4-.2 158 103.4 156.9 135.2c-1.7 23.4-6.4 41.8-22.5 64.7c-18.9 22.5-45.5 58.8-58.1 96.7c-6 17.9-8.8 36.1-6.2 53.3c-6.5 5.8-11.4 14.7-16.6 20.2c-4.2 4.3-10.3 5.9-17 8.3s-14 6-18.5 14.5c-2.1 3.9-2.8 8.1-2.8 12.4c0 3.9.6 7.9 1.2 11.8c1.2 8.1 2.5 15.7.8 20.8c-5.2 14.4-5.9 24.4-2.2 31.7c3.8 7.3 11.4 10.5 20.1 12.3c17.3 3.6 40.8 2.7 59.3 12.5c19.8 10.4 39.9 14.1 55.9 10.4c11.6-2.6 21.1-9.6 25.9-20.2c12.5-.1 26.3-5.4 48.3-6.6c14.9-1.2 33.6 5.3 55.1 4.1c.6 2.3 1.4 4.6 2.5 6.7v.1c8.3 16.7 23.8 24.3 40.3 23c16.6-1.3 34.1-11 48.3-27.9c13.6-16.4 36-23.2 50.9-32.2c7.4-4.5 13.4-10.1 13.9-18.3c.4-8.2-4.4-17.3-15.5-29.7M223.7 87.3c9.8-22.2 34.2-21.8 44-.4c6.5 14.2 3.6 30.9-4.3 40.4c-1.6-.8-5.9-2.6-12.6-4.9c1.1-1.2 3.1-2.7 3.9-4.6c4.8-11.8-.2-27-9.1-27.3c-7.3-.5-13.9 10.8-11.8 23c-4.1-2-9.4-3.5-13-4.4c-1-6.9-.3-14.6 2.9-21.8M183 75.8c10.1 0 20.8 14.2 19.1 33.5c-3.5 1-7.1 2.5-10.2 4.6c1.2-8.9-3.3-20.1-9.6-19.6c-8.4.7-9.8 21.2-1.8 28.1c1 .8 1.9-.2-5.9 5.5c-15.6-14.6-10.5-52.1 8.4-52.1m-13.6 60.7c6.2-4.6 13.6-10 14.1-10.5c4.7-4.4 13.5-14.2 27.9-14.2c7.1 0 15.6 2.3 25.9 8.9c6.3 4.1 11.3 4.4 22.6 9.3c8.4 3.5 13.7 9.7 10.5 18.2c-2.6 7.1-11 14.4-22.7 18.1c-11.1 3.6-19.8 16-38.2 14.9c-3.9-.2-7-1-9.6-2.1c-8-3.5-12.2-10.4-20-15c-8.6-4.8-13.2-10.4-14.7-15.3q-2.1-7.35 4.2-12.3m3.3 334c-2.7 35.1-43.9 34.4-75.3 18c-29.9-15.8-68.6-6.5-76.5-21.9c-2.4-4.7-2.4-12.7 2.6-26.4v-.2c2.4-7.6.6-16-.6-23.9c-1.2-7.8-1.8-15 .9-20c3.5-6.7 8.5-9.1 14.8-11.3c10.3-3.7 11.8-3.4 19.6-9.9c5.5-5.7 9.5-12.9 14.3-18c5.1-5.5 10-8.1 17.7-6.9c8.1 1.2 15.1 6.8 21.9 16l19.6 35.6c9.5 19.9 43.1 48.4 41 68.9m-1.4-25.9c-4.1-6.6-9.6-13.6-14.4-19.6c7.1 0 14.2-2.2 16.7-8.9c2.3-6.2 0-14.9-7.4-24.9c-13.5-18.2-38.3-32.5-38.3-32.5c-13.5-8.4-21.1-18.7-24.6-29.9s-3-23.3-.3-35.2c5.2-22.9 18.6-45.2 27.2-59.2c2.3-1.7.8 3.2-8.7 20.8c-8.5 16.1-24.4 53.3-2.6 82.4c.6-20.7 5.5-41.8 13.8-61.5c12-27.4 37.3-74.9 39.3-112.7c1.1.8 4.6 3.2 6.2 4.1c4.6 2.7 8.1 6.7 12.6 10.3c12.4 10 28.5 9.2 42.4 1.2c6.2-3.5 11.2-7.5 15.9-9c9.9-3.1 17.8-8.6 22.3-15c7.7 30.4 25.7 74.3 37.2 95.7c6.1 11.4 18.3 35.5 23.6 64.6c3.3-.1 7 .4 10.9 1.4c13.8-35.7-11.7-74.2-23.3-84.9c-4.7-4.6-4.9-6.6-2.6-6.5c12.6 11.2 29.2 33.7 35.2 59c2.8 11.6 3.3 23.7.4 35.7c16.4 6.8 35.9 17.9 30.7 34.8c-2.2-.1-3.2 0-4.2 0c3.2-10.1-3.9-17.6-22.8-26.1c-19.6-8.6-36-8.6-38.3 12.5c-12.1 4.2-18.3 14.7-21.4 27.3c-2.8 11.2-3.6 24.7-4.4 39.9c-.5 7.7-3.6 18-6.8 29c-32.1 22.9-76.7 32.9-114.3 7.2m257.4-11.5c-.9 16.8-41.2 19.9-63.2 46.5c-13.2 15.7-29.4 24.4-43.6 25.5s-26.5-4.8-33.7-19.3c-4.7-11.1-2.4-23.1 1.1-36.3c3.7-14.2 9.2-28.8 9.9-40.6c.8-15.2 1.7-28.5 4.2-38.7c2.6-10.3 6.6-17.2 13.7-21.1c.3-.2.7-.3 1-.5c.8 13.2 7.3 26.6 18.8 29.5c12.6 3.3 30.7-7.5 38.4-16.3c9-.3 15.7-.9 22.6 5.1c9.9 8.5 7.1 30.3 17.1 41.6c10.6 11.6 14 19.5 13.7 24.6M173.3 148.7c2 1.9 4.7 4.5 8 7.1c6.6 5.2 15.8 10.6 27.3 10.6c11.6 0 22.5-5.9 31.8-10.8c4.9-2.6 10.9-7 14.8-10.4s5.9-6.3 3.1-6.6s-2.6 2.6-6 5.1c-4.4 3.2-9.7 7.4-13.9 9.8c-7.4 4.2-19.5 10.2-29.9 10.2s-18.7-4.8-24.9-9.7c-3.1-2.5-5.7-5-7.7-6.9c-1.5-1.4-1.9-4.6-4.3-4.9c-1.4-.1-1.8 3.7 1.7 6.5"/></svg>Linux</button>
+      <div class="platform" role="tablist" aria-label="Choose an operating system">
+        <button role="tab" aria-controls="win" id="choose-win" aria-selected="true"><svg aria-hidden="true" class="icon i-windows" viewBox="0 0 24 24"><use href="#icon-windows"></use></svg>Windows</button>
+        <button role="tab" aria-controls="mac" id="choose-mac" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon i-apple" viewBox="0 0 24 24"><use href="#icon-apple"></use></svg>macOS</button>
+        <button role="tab" aria-controls="linux" id="choose-linux" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon i-linux" viewBox="0 0 24 24"><use href="#icon-linux"></use></svg>Linux</button>
       </div>
+      <span class="detected" id="detection"></span>
       <div class="installer" role="tabpanel" id="win" aria-labelledby="choose-win">
-        <h4>Windows 10 or 11 · x64</h4>
-        <div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.1-win-x64.exe" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.exe" aria-label="Download Windows .exe, 267 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Windows .exe</a><span class="size">267 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.1-win-x64.msi" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.msi" aria-label="Managed install .msi, 278 MB">Managed install .msi</a><a class="textlink" data-installer="LockinRa-1.9.1-win-x64.appx" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.appx" aria-label="Store package .appx, 343 MB">Store package .appx</a></div>
-        <p>Direct downloads are unsigned. SmartScreen may show a warning. Microsoft signs the Store build, which may be a version behind.</p>
-        <p>The beta Lock-in shield can block recognized distracting apps.</p>
-        <div class="tools"><a href="/windows.html">Windows install guide</a><a href="https://apps.microsoft.com/detail/9n6kkxpcv2jw?gl=US&amp;hl=en-US">View on Microsoft Store</a></div>
+        <h3>Windows 10 or 11 · x64</h3>
+        <div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.exe" class="btn primary" data-installer="LockinRa-1.9.1-win-x64.exe" aria-label="Download Windows .exe, 267 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Windows .exe</a>
+    <span class="size">267 MB</span></div>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.msi" class="textlink" data-installer="LockinRa-1.9.1-win-x64.msi" aria-label=".msi, 278 MB">.msi</a> <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.appx" class="textlink" data-installer="LockinRa-1.9.1-win-x64.appx" aria-label=".appx, 343 MB">.appx</a>
+    <a class="textlink" href="https://apps.microsoft.com/detail/9N6KKXPCV2JW">Microsoft Store</a></div>
+        <p>The direct installer is unsigned and SmartScreen may warn on first launch. The signed Store build may trail this release.</p>
+        <a href="./windows.html" class="textlink">Windows install guide</a>
       </div>
       <div class="installer" role="tabpanel" id="mac" aria-labelledby="choose-mac" hidden>
-        <h4>macOS 11 Big Sur or newer</h4>
-        <div role="group" class="options chips" aria-label="Mac processor">
-          <button aria-pressed="true" data-chip="arm">Apple silicon</button>
+        <h3>macOS 11 or newer</h3>
+        <p>Choose your chip. Check About This Mac in the Apple menu if you’re unsure.</p>
+        <div role="group" class="chips" aria-label="Choose your Mac processor">
+          <button aria-pressed="false" data-chip="arm">Apple silicon</button>
           <button aria-pressed="false" data-chip="intel">Intel</button>
         </div>
-        <div id="arm"><div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.1-mac-arm64.dmg" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.dmg" aria-label="Download Apple silicon .dmg, 278 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Apple silicon .dmg</a><span class="size">278 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.1-mac-arm64.zip" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.zip" aria-label="Archive .zip, 271 MB">Archive .zip</a></div></div><div id="intel" hidden><div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.1-mac-x64.dmg" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg" aria-label="Download Intel .dmg, 275 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Intel .dmg</a><span class="size">275 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.1-mac-x64.zip" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.zip" aria-label="Archive .zip, 269 MB">Archive .zip</a></div></div>
-        <p>Check your chip in About This Mac. These builds are ad-hoc signed and unnotarized. Gatekeeper may block the first launch.</p>
-        <p>Screen Recording permission enables window titles and slide capture.</p>
-        <a class="textlink" href="/mac.html">macOS install guide</a>
+        <div id="arm" hidden><div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.dmg" class="btn primary" data-installer="LockinRa-1.9.1-mac-arm64.dmg" aria-label="Download Apple silicon .dmg, 278 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Apple silicon .dmg</a>
+    <span class="size">278 MB</span></div>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.zip" class="textlink" data-installer="LockinRa-1.9.1-mac-arm64.zip" aria-label=".zip, 271 MB">.zip</a>
+    </div></div><div id="intel" hidden><div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg" class="btn primary" data-installer="LockinRa-1.9.1-mac-x64.dmg" aria-label="Download Intel .dmg, 275 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Intel .dmg</a>
+    <span class="size">275 MB</span></div>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.zip" class="textlink" data-installer="LockinRa-1.9.1-mac-x64.zip" aria-label=".zip, 269 MB">.zip</a>
+    </div></div>
+        <p>The app is ad-hoc signed and isn’t notarized. Gatekeeper blocks the first launch. On macOS 15 or later, right-clicking Open no longer works.</p>
+        <a href="./mac.html" class="textlink">macOS install guide</a>
       </div>
       <div class="installer" role="tabpanel" id="linux" aria-labelledby="choose-linux" hidden>
-        <h4>Linux · x86-64 with glibc 2.35+</h4>
-        <div class="installer-links"><a class="btn primary" data-installer="LockinRa-1.9.1-linux-x86_64.AppImage" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.AppImage" aria-label="Download Linux .AppImage, 288 MB"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Linux .AppImage</a><span class="size">288 MB</span></div><div class="alternates"><a class="textlink" data-installer="LockinRa-1.9.1-linux-amd64.deb" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-amd64.deb" aria-label="Ubuntu / Debian .deb, 239 MB">Ubuntu / Debian .deb</a><a class="textlink" data-installer="LockinRa-1.9.1-linux-x86_64.rpm" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.rpm" aria-label="Fedora / openSUSE .rpm, 214 MB">Fedora / openSUSE .rpm</a></div>
-        <p>Use a 64-bit desktop such as Ubuntu 22.04+ or Debian 12+. Packages are unsigned. AppImage may require FUSE 2.</p>
-        <p>Desktop distraction detection works on X11. On Wayland it’s limited, but the browser extension still works.</p>
-        <a class="textlink" href="/linux.html">Linux install guide</a>
-      </div>
-      <div class="verification" id="verify">
-        <p>Check your file against <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt">SHA256SUMS.txt</a> before installing.</p>
-        <div class="tools">
-          <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">Release notes</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a>
-        </div>
+        <h3>Linux · x86-64</h3>
+        <div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.AppImage" class="btn primary" data-installer="LockinRa-1.9.1-linux-x86_64.AppImage" aria-label="Download Linux .AppImage, 288 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Linux .AppImage</a>
+    <span class="size">288 MB</span></div>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-amd64.deb" class="textlink" data-installer="LockinRa-1.9.1-linux-amd64.deb" aria-label=".deb, 239 MB">.deb</a> <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.rpm" class="textlink" data-installer="LockinRa-1.9.1-linux-x86_64.rpm" aria-label=".rpm, 214 MB">.rpm</a>
+    </div>
+        <p>Requires glibc 2.35 or newer. AppImage may need FUSE 2. On Wayland, desktop-app detection is limited. Use X11 for full detection.</p>
+        <a href="./linux.html" class="textlink">Linux install guide</a>
       </div>
     </div>
   </div>
@@ -373,16 +691,18 @@
 
 </main>
   <footer>
-    <div class="wide foot">
-      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+    <div class="wrap foot">
+      <a class="brand" href="./index.html" aria-label="LockinRa home"><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"><span>Lockin<em>Ra</em></span></a>
       <small>© 2026 LockinRa</small>
       <nav aria-label="Footer">
-        <a href="/privacy.html">Privacy</a>
-        <a href="/support.html">Support</a>
+        <a href="./extension.html">Focus Helper</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
         <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">Release notes</a>
-        <a href="#main">Back to top</a>
       </nav>
     </div>
+    <div class="signature" aria-hidden="true"><span>LockinRa</span></div>
   </footer>
 </body>
 </html>

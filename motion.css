@@ -1,0 +1,336 @@
+/* One continuous scene from the masthead to the app frame. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.05;
+    transform: translateY(32px) scale(0.989);
+  }
+}
+@keyframes paint {
+  from {
+    opacity: 0.22;
+  }
+}
+@keyframes snowfall {
+  0% {
+    transform: translate3d(-1.5rem, -1rem, 0);
+  }
+  35% {
+    transform: translate3d(0.48rem, 34cqh, 0);
+  }
+  65% {
+    transform: translate3d(-0.88rem, 68cqh, 0);
+  }
+  100% {
+    transform: translate3d(1.86rem, 102cqh, 0);
+  }
+}
+@keyframes buoy {
+  from {
+    translate: 0 -4px;
+  }
+  to {
+    translate: 0 5px;
+  }
+}
+@keyframes writing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes cascade {
+  from {
+    opacity: 0;
+    transform: translateY(11px) scale(0.99);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0.2;
+    transform: translateX(-0.48rem);
+  }
+}
+@keyframes pen {
+  from {
+    stroke-dashoffset: 305;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pour {
+  to {
+    background-position-y: 15px;
+  }
+}
+@keyframes turn-page {
+  from {
+    opacity: 0.1;
+    transform: translateY(-7px) scale(0.984);
+  }
+}
+@keyframes stretch {
+  from {
+    transform: scaleX(0.16);
+  }
+}
+@keyframes check {
+  from {
+    opacity: 0;
+    transform: scale(0.92) rotate(-3deg);
+  }
+}
+@keyframes grain-shift {
+  from {
+    opacity: 0.36;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.flurries {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.artwork .flurries {
+  z-index: 1;
+  mask-image: linear-gradient(90deg, #000, transparent 39%, transparent 61%, black);
+}
+.flurries i {
+  position: absolute;
+  top: 0;
+  display: block;
+  border-radius: 100%;
+  aspect-ratio: 1;
+  background: white;
+  box-shadow: 0 0 5px #e5f6ff;
+  animation: snowfall 15s linear infinite;
+}
+.flurries i:nth-child(5n) {
+  filter: blur(1.5px);
+}
+[data-theme='dark'] .artwork .stars {
+  animation: grain-shift 4.6s 0.9s ease-in-out infinite alternate;
+}
+[data-theme='light'] .artwork .stars {
+  animation: none;
+}
+
+.tour .desktop-sample:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(ellipse 29% 12% at var(--shine, 50%) 0%, #ffffff38, transparent);
+  mix-blend-mode: screen;
+}
+.relic img {
+  transform: perspective(850px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.47s var(--out);
+}
+.relic.current .sand {
+  animation: pour 0.45s linear infinite;
+}
+.relic.current .token {
+  animation: buoy 3.25s 0.85s ease-in-out alternate infinite;
+}
+.relic.current .token + .token {
+  animation-delay: 2.25s;
+}
+.passage:not([data-near]) *,
+.opening:not([data-near]) :is(.flurries, .sky) *,
+.download:not([data-near]) *,
+.land:not([data-near]) .case-art {
+  animation-play-state: paused !important;
+}
+#chapter-play {
+  width: 2.15rem;
+  height: 2.15rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #fff1;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+#chapter-play[aria-label^='Pause'] .i-Play,
+#chapter-play[aria-label^='Play'] .i-Pause {
+  display: none;
+}
+#chapter-play:hover {
+  background: #ffffff24;
+}
+#chapter-play:after {
+  display: none;
+}
+#motion {
+  z-index: 4;
+}
+[data-still] :is(.flurries i, .stars, .token, .sand, .case-art, .film-still, .focus-line i) {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > :is(h1, p, .actions, .assurances, #watch) {
+    animation: settle 0.68s var(--out) backwards;
+  }
+  .intro h1 {
+    animation-delay: 0.08s;
+  }
+  .intro p {
+    animation-delay: 0.18s;
+  }
+  .intro .actions {
+    animation-delay: 0.26s;
+  }
+  .intro .assurances {
+    animation-delay: 0.32s;
+  }
+  .opening .artwork {
+    animation: paint 1.12s var(--out) backwards;
+  }
+  .tour {
+    animation: arrive 0.87s 0.33s var(--out) backwards;
+  }
+  .tour :is(.block-float, .note-float) {
+    animation: settle 0.62s 0.69s var(--out) backwards;
+  }
+  .tour .block-float {
+    animation-delay: 0.84s;
+  }
+  .tour[data-scene='glass'] .note-line {
+    animation: writing 0.93s 0.44s steps(30, end) backwards;
+  }
+  .tour[data-scene='glass'] .sketch {
+    animation: writing 0.62s 1.48s var(--out) backwards;
+  }
+  .tour[data-scene='glass'] .sketch path {
+    animation-delay: 1.97s;
+  }
+  .tour[data-scene='glass'] .stamp {
+    animation: stamp 0.44s 0.32s var(--out) backwards;
+  }
+  .tour[data-scene='block'] .scene-protected > span {
+    animation: cascade 0.56s 0.24s var(--out) backwards;
+  }
+  .tour[data-scene='block'] .scene-protected > span:nth-of-type(2) {
+    animation-delay: 0.39s;
+  }
+  .tour[data-scene='block'] .scene-protected > span:nth-of-type(3) {
+    animation-delay: 0.55s;
+  }
+  .tour[data-scene='block'] .scene-protected b {
+    animation: check 0.37s 0.81s var(--out) backwards;
+  }
+  .tour[data-scene='block'] .scene-protected > span:last-child b {
+    animation-delay: 1.22s;
+  }
+  .tour[data-scene='block'] .block-float {
+    animation: cascade 0.55s 0.65s var(--out) backwards;
+  }
+  .tour[data-scene='focus'] .tour-arc {
+    transition: stroke-dasharray 0.34s var(--out);
+  }
+  .tour[data-scene='focus'] .tour-hand {
+    transition: transform 0.34s var(--out);
+  }
+  .arrived > :is(div, article, h2),
+  .proof.arrived,
+  .case-flow article.arrived {
+    animation: settle 0.67s var(--out) backwards;
+  }
+  .arrived > :nth-child(2) {
+    animation-delay: 0.105s;
+  }
+  .arrived > :nth-child(3) {
+    animation-delay: 0.21s;
+  }
+  .arrived .lecture-page {
+    animation: arrive 0.56s 0.18s var(--out) backwards;
+  }
+  .arrived .sheet {
+    animation: turn-page 0.7s 0.39s var(--out) backwards;
+  }
+  .arrived .equation path {
+    stroke-dasharray: 305;
+    animation: pen 0.87s 1s var(--out) backwards;
+  }
+  .arrived .memory-map > div {
+    animation: cascade 0.58s 0.48s var(--out) backwards;
+  }
+  .arrived .memory-map .cache {
+    animation-delay: 0.69s;
+  }
+  .arrived .memory-map > div:last-child {
+    animation-delay: 0.91s;
+  }
+  .arrived .mini-helper {
+    animation: arrive 0.74s 0.23s var(--out) backwards;
+  }
+  .arrived .sample-feed span {
+    animation: cascade 0.48s 0.57s var(--out) backwards;
+  }
+  .arrived .sample-feed span:nth-child(2) {
+    animation-delay: 0.67s;
+  }
+  .arrived .sample-feed span:nth-child(3) {
+    animation-delay: 0.77s;
+  }
+  .arrived .paths-list a {
+    animation: arrive 0.71s 0.11s var(--out) backwards;
+  }
+  .arrived .paths-list a:nth-child(2) {
+    animation-delay: 0.21s;
+  }
+  .arrived .paths-list a:nth-child(3) {
+    animation-delay: 0.31s;
+  }
+  .recap:not([hidden]) .day-bar {
+    transform-origin: left;
+    animation: stretch 0.7s var(--out) backwards;
+  }
+  .case-grid .case-copy,
+  [data-page='pricing'] .pricing-teaser > h1 {
+    animation: settle 0.6s var(--out) backwards;
+  }
+  .case-grid aside,
+  [data-page='pricing'] .lifetime,
+  [data-page='pricing'] .offer-info {
+    animation: arrive 0.66s 0.13s var(--out) backwards;
+  }
+  .case-grid .entry {
+    animation: cascade 0.54s 0.32s var(--out) backwards;
+  }
+  .case-grid .entry:nth-of-type(2) {
+    animation-delay: 0.45s;
+  }
+  .case-grid .entry:nth-of-type(3) {
+    animation-delay: 0.58s;
+  }
+  .case-art {
+    animation: buoy 3.15s ease-in-out alternate infinite;
+  }
+  .real-app[open] figure {
+    animation: settle 0.44s var(--out) backwards;
+  }
+  .passage .relic.current img {
+    animation: check 0.82s var(--out) backwards;
+  }
+}
+@media (max-width: 450px) {
+  .story-choices {
+    gap: 1.12rem;
+  }
+}

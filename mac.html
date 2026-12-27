@@ -1,95 +1,141 @@
 <!doctype html>
-<html lang="en" data-direction="hybrid">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install on macOS · LockinRa</title>
-  <meta name="description" content="Choose your Mac processor and check the ad-hoc signed macOS build.">
-  <meta name="theme-color" content="#e1edf8">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition {navigation:auto} }</style>
+  <title>Install LockinRa on macOS · LockinRa</title>
+  <meta name="description" content="Choose your Mac processor and learn how to open the ad-hoc signed macOS build.">
+  <meta name="referrer" content="no-referrer">
+
   <link rel="canonical" href="https://lockinra.xyz/mac.html">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:site_name" content="LockinRa">
-  <meta property="og:url" content="https://lockinra.xyz/mac.html">
   <meta property="og:image:type" content="image/png">
-  <meta name="twitter:title" content="Install on macOS · LockinRa">
-  <meta name="twitter:description" content="Choose your Mac processor and check the ad-hoc signed macOS build.">
-  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
-  <meta name="twitter:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:url" content="https://lockinra.xyz/mac.html">
+  <meta name="theme-color" content="#fffaf0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Install on macOS · LockinRa">
-  <meta property="og:description" content="Choose your Mac processor and check the ad-hoc signed macOS build.">
+  <meta property="og:title" content="Install LockinRa on macOS · LockinRa">
+  <meta property="og:description" content="Choose your Mac processor and learn how to open the ad-hoc signed macOS build.">
   <meta property="og:image" content="https://lockinra.xyz/assets/lockinra-og.png">
-  <meta property="og:image:alt" content="LockinRa. Start the work. Stay with it. A snowy valley at first light.">
+  <meta property="og:image:alt" content="LockinRa. One quiet place for your best work. A private workspace with a timer, Glass Notes and distraction blocking.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:title" content="Install LockinRa on macOS · LockinRa">
+  <meta name="twitter:description" content="Choose your Mac processor and learn how to open the ad-hoc signed macOS build.">
+  <meta name="twitter:image" content="https://lockinra.xyz/assets/lockinra-og.png">
+  <meta name="twitter:image:alt" content="LockinRa. One quiet place for your best work. A private workspace with a timer, Glass Notes and distraction blocking.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <script>
-    (function(){
-      var theme
-      try { theme=localStorage.getItem('lockinra-theme') } catch(e){}
-      if(theme!=='light' && theme!=='dark') theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
-      document.documentElement.dataset.theme=theme
-      document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#101d2c':'#e1edf8'
-    })()
-  </script>
-  <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/NewsreaderItalic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/story.css">
-  <script type="module" src="/site.js"></script>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/JetBrainsMono-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('lockinra-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <link rel="preload" href="./assets/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./stories.css">
+  <link rel="stylesheet" href="./store.css">
+  <link rel="stylesheet" href="./shop.css">
+  <link rel="stylesheet" href="./moon.css">
+  <link rel="stylesheet" href="./alpine.css">
+  <link rel="stylesheet" href="./chapters.css">
+  <link rel="stylesheet" href="./lifetime.css">
+  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./journey.css">
+  <script type="module" src="./site.js"></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bcd6aaa806f1443cafbd6d820843db3e"}'></script>
 </head>
-<body data-page="mac">
+<body data-page="mac" data-version="1.9.1" data-counts="off" data-commerce="off">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icon-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="icon-NotebookPen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="icon-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol><symbol id="icon-CloudOff" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol><symbol id="icon-Table2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></symbol><symbol id="icon-Download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol><symbol id="icon-Search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="icon-Menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol><symbol id="icon-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="icon-apple" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" transform="translate(3 0) scale(0.046875)"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8c-18.8-26.9-47.2-41.7-84.7-44.6c-35.5-2.8-74.3 20.7-88.5 20.7c-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2c25.2-.6 43-17.9 75.8-17.9c31.8 0 48.3 17.9 76.4 17.9c48.6-.7 90.4-82.5 102.6-119.3c-65.2-30.7-61.7-90-61.7-91.9m-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5c-24.1 1.4-52 16.4-67.9 34.9c-17.5 19.8-27.8 44.3-25.6 71.9c26.1 2 49.9-11.4 69.5-34.3"/></g></symbol></defs></svg>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wide bar">
-      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="LockinRa home"><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"><span>Lockin<em>Ra</em></span></a>
       <nav aria-label="Main" id="nav">
-        <a href="/#how">How it works</a>
-        <a href="/#awards">Awards</a>
-        <a href="/#privacy">Privacy</a>
+        <details class="drop features">
+          <summary>Product <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary>
+          <div>
+            <div class="shelf" aria-hidden="true">
+              <img loading="lazy" src="./assets/hourglass.webp" width="170" height="172" alt="">
+              <span>Make time<br>for <em>one thing.</em></span>
+            </div>
+            <div class="menu-links">
+              <a href="./index.html#product"><svg aria-hidden="true" class="icon i-Timer" viewBox="0 0 24 24"><use href="#icon-Timer"></use></svg><span>Focus sessions<small>Choose a task and protect your time</small></span></a>
+              <a href="./index.html#glass-notes"><svg aria-hidden="true" class="icon i-NotebookPen" viewBox="0 0 24 24"><use href="#icon-NotebookPen"></use></svg><span>Glass Notes<small>Write while the lecture plays</small></span></a>
+              <a href="./index.html#workspace"><svg aria-hidden="true" class="icon i-PanelsTopLeft" viewBox="0 0 24 24"><use href="#icon-PanelsTopLeft"></use></svg><span>Desktop tools<small>Tasks, workspaces, sounds and insights</small></span></a>
+              <a href="./index.html#privacy"><svg aria-hidden="true" class="icon i-CloudOff" viewBox="0 0 24 24"><use href="#icon-CloudOff"></use></svg><span>Local privacy<small>See what stays on your device</small></span></a>
+              <a href="./index.html#compare"><svg aria-hidden="true" class="icon i-Table2" viewBox="0 0 24 24"><use href="#icon-Table2"></use></svg><span>Compare tools<small>Compare the cost of your tools</small></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="drop audiences">
+          <summary>Use cases <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary>
+          <div>
+            <a href="./students.html"><img src="./assets/study.webp" alt="" width="88" height="59" loading="lazy"><span>Students<small>Keep up with lectures and prepare for exams.</small></span></a>
+            <a href="./developers.html"><img src="./assets/code.webp" alt="" width="88" height="59" loading="lazy"><span>Developers<small>Restore your workspace and get back to code.</small></span></a>
+            <a href="./detox.html"><img src="./assets/peak.webp" alt="" width="88" height="59" loading="lazy"><span>Digital Detox<small>Plan a longer break from games and sites.</small></span></a>
+          </div>
+        </details>
+        <a href="./extension.html">Extension</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./index.html#faq">FAQ</a>
+        <a class="btn primary nav-cta" href="./download.html"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Download desktop app</a>
       </nav>
       <div class="bar-actions">
-        <button class="iconbtn theme" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" focusable="false" class="icon i-Moon line" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg aria-hidden="true" focusable="false" class="icon i-Sun line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-        <a class="btn primary small" href="/#download">Download</a>
-        <button class="iconbtn menu" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" focusable="false" class="icon i-Menu line" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg aria-hidden="true" focusable="false" class="icon i-X line" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button id="find" class="iconbtn" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" title="Search the site (Ctrl or ⌘ K)"><svg aria-hidden="true" class="icon i-Search" viewBox="0 0 24 24"><use href="#icon-Search"></use></svg></button>
+        <button class="iconbtn theme" id="theme" aria-label="Switch to dark mode"><span class="landscape" aria-hidden="true"><i></i></span></button>
+        <a class="btn primary" href="./download.html" data-event="nav_desktop"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Download<span> LockinRa</span></a>
+        <button class="iconbtn menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon i-Menu" viewBox="0 0 24 24"><use href="#icon-Menu"></use></svg><svg aria-hidden="true" class="icon i-X" viewBox="0 0 24 24"><use href="#icon-X"></use></svg></button>
       </div>
     </div>
+    <span class="reading" aria-hidden="true"></span>
   </header>
-  <main id="main"><article class="guide wrap">
-  <h1>LockinRa for macOS</h1>
+  <dialog id="finder" aria-label="Search LockinRa">
+    <div class="search-line"><svg aria-hidden="true" class="icon i-Search" viewBox="0 0 24 24"><use href="#icon-Search"></use></svg><input type="search" autocomplete="off" id="query" role="combobox" autofocus aria-label="Search pages and features" aria-controls="results" aria-expanded="true" placeholder="Search pages and features…"><form method="dialog"><button class="iconbtn" aria-label="Close search"><svg aria-hidden="true" class="icon i-X" viewBox="0 0 24 24"><use href="#icon-X"></use></svg></button></form></div>
+    <div id="results" role="listbox" aria-label="Pages and features"></div>
+    <p class="empty-results" hidden role="status">No results. Try “timer”, “notes” or “download”.</p>
+    <div class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> Choose</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div>
+  </dialog>
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+  <main id="main"><header class="guide-heading" style="--scene:var(--summit)">
+    <div class="wrap"><span class="kicker"><svg aria-hidden="true" class="icon i-apple" viewBox="0 0 24 24"><use href="#icon-apple"></use></svg>macOS setup</span><h1>LockinRa for macOS</h1></div>
+  </header>
+  <div class="wrap reading-layout">
+    <aside class="contents"><details open><summary>On this page <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary><nav aria-label="On this page"><a href="#before-the-first-launch">Before the first launch</a><a href="#open-the-app-on-macos-15-or-later">Open the app on macOS 15 or later</a><a href="#terminal-options">Terminal options</a><a href="#permissions-and-updates">Permissions and updates</a></nav></details></aside>
+    <article class="guide">
   <p>Requires macOS 11 Big Sur or newer. In the Apple menu, choose <strong>About This Mac</strong>. Choose Apple silicon for an Apple M-series chip, or Intel for an Intel processor.</p>
-  <div class="hero-buttons"><a class="btn primary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.dmg"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Apple silicon .dmg</a><a class="btn secondary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg"><svg aria-hidden="true" focusable="false" class="icon i-Download line" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Intel .dmg</a></div>
-  <h2>Before the first launch</h2>
+  <div class="hero-buttons"><a class="btn primary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.dmg"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Apple silicon .dmg</a><a class="btn secondary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Intel .dmg</a></div>
+  <h2 id="before-the-first-launch">Before the first launch</h2>
   <p>This build is ad-hoc signed and <strong>not notarized by Apple</strong>. Gatekeeper blocks the first launch. Compare the file’s SHA-256 with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt">the published checksums</a> and continue only if you trust the source.</p>
-  <p>Open the disk image and drag LockinRa into Applications. If macOS says the app is damaged, stop and <a href="/support.html">contact support</a>. That is different from an unverified developer warning.</p>
-  <h2>Open the app on macOS 15 or later</h2>
+  <p>Open the disk image and drag LockinRa into Applications. If macOS says the app is damaged, stop and <a href="./support.html">contact support</a>. That is different from an unverified developer warning.</p>
+  <h2 id="open-the-app-on-macos-15-or-later">Open the app on macOS 15 or later</h2>
   <ol><li>Double-click LockinRa and dismiss the Gatekeeper warning.</li><li>Go to <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>. Scroll to Security.</li><li>Find the LockinRa message and choose <strong>Open Anyway</strong>. Authenticate when prompted. This option appears only after the blocked launch.</li></ol>
   <p>On macOS 14 and earlier, right-click the app and choose Open, then Open again. The right-click method was removed in macOS 15.</p>
-  <h2>Terminal options</h2>
+  <h2 id="terminal-options">Terminal options</h2>
   <p>You can verify the installed app’s code signature with this command.</p>
   <pre><code>codesign --verify --deep --strict --verbose=2 /Applications/LockinRa.app</code></pre>
   <p>The <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">release notes</a> also document an app-specific quarantine command and a terminal installer. Review the <a href="https://github.com/0xabhilok/lockinra-site/blob/main/install-macos.sh">installer script</a> before using it. It chooses the build for your processor and checks its hash and signature.</p>
-  <h2>Permissions and updates</h2>
+  <h2 id="permissions-and-updates">Permissions and updates</h2>
   <p>Reading window titles requires Screen Recording permission. Without it, focus detection still sees the app name. The mini-player works with Music and Spotify. This build has no automatic updates.</p>
   <p>Allow 8 GB of RAM for small local models or 16 GB for larger ones.</p>
-  <a class="textlink" href="/download.html?os=mac#download">All macOS files</a>
+  <a class="textlink" href="./download.html?os=mac#download">All macOS files</a>
 </article>
-</main>
+  </div></main>
   <footer>
-    <div class="wide foot">
-      <a class="brand" href="/" aria-label="LockinRa home"><img class="brand-mark" width="40" height="40" src="/assets/favicon.svg" alt=""><span>LockinRa</span></a>
+    <div class="wrap foot">
+      <a class="brand" href="./index.html" aria-label="LockinRa home"><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"><span>Lockin<em>Ra</em></span></a>
       <small>© 2026 LockinRa</small>
       <nav aria-label="Footer">
-        <a href="/privacy.html">Privacy</a>
-        <a href="/support.html">Support</a>
+        <a href="./extension.html">Focus Helper</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
         <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">Release notes</a>
-        <a href="#main">Back to top</a>
       </nav>
     </div>
+    <div class="signature" aria-hidden="true"><span>LockinRa</span></div>
   </footer>
 </body>
 </html>

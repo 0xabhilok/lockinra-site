@@ -1,0 +1,135 @@
+@property --dusk {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+.artwork .sky-cover,
+.artwork .sky {
+  position: absolute;
+  display: none;
+}
+.artwork.layered :is(.sky-cover, .sky) {
+  display: block;
+}
+.artwork .sky-cover {
+  mask-image: radial-gradient(circle closest-side, #000 var(--disc), transparent 100%);
+}
+.sky,
+.twilight,
+.stars {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stars,
+.twilight,
+.luna {
+  position: absolute;
+}
+.luna {
+  width: var(--size);
+  height: var(--size);
+  top: 0;
+  left: 0;
+  offset-path: var(--arc);
+  offset-anchor: 50% 50%;
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  background: url('./assets/moon.webp') center/contain no-repeat;
+  opacity: 0;
+  isolation: isolate;
+}
+.luna:before,
+.luna:after {
+  content: '';
+  position: absolute;
+  inset: -290%;
+  border-radius: 50%;
+  z-index: -1;
+}
+.luna:before {
+  background: radial-gradient(
+    closest-side,
+    #e4f3ff57,
+    rgba(167, 207, 255, 0.105) 29%,
+    rgba(154, 195, 249, 0.034) 55%,
+    transparent
+  );
+}
+.luna:after {
+  inset: -60%;
+  background: radial-gradient(closest-side, #fffce6c9, #fff5d63b 40%, transparent 70%);
+}
+.stars {
+  opacity: 0;
+}
+.twilight {
+  background:
+    radial-gradient(
+      ellipse 39% 32% at var(--origin) var(--horizon),
+      #ffc990db 0%,
+      #f7aa8840 46%,
+      transparent 93%
+    ),
+    linear-gradient(177deg, #253e7814 5%, #816fbc47 36%, #fca48070 64%, transparent 82%);
+  opacity: calc(min(var(--dusk), 1 - var(--dusk)) * 1.42);
+}
+[data-theme='dark'] .twilight {
+  --dusk: 1;
+}
+[data-theme='dark'] .stars {
+  opacity: 0.82;
+}
+[data-theme='dark'] .luna {
+  opacity: 1;
+  offset-distance: 100%;
+}
+#theme {
+  display: grid;
+  place-items: center;
+}
+#theme .icon {
+  display: block;
+  grid-area: 1/1;
+  transform-origin: 50% 50%;
+}
+[data-theme='light'] :is(#theme) .i-Sun {
+  opacity: 0;
+  transform: rotate(-55deg) scale(0.5);
+}
+[data-theme='dark'] :is(#theme) .i-Moon {
+  opacity: 0;
+  transform: rotate(48deg) scale(0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ready :is(#theme) .icon {
+    transition:
+      transform 0.44s var(--ease),
+      opacity 0.24s ease;
+  }
+  .ready .luna {
+    transition:
+      offset-distance 0.42s cubic-bezier(0.4, 0, 0.68, 0.88),
+      opacity 0.29s 0.06s ease-in,
+      transform 0.12s ease;
+  }
+  .ready .stars {
+    transition: opacity 0.26s ease-in;
+  }
+  .ready .twilight {
+    transition: --dusk 0.52s ease;
+  }
+  .ready[data-theme='dark'] .luna {
+    transition:
+      offset-distance 0.98s cubic-bezier(0.22, 0.54, 0.18, 1),
+      opacity 0.25s ease-out,
+      transform 0.29s 0.385s ease;
+  }
+  .ready[data-theme='dark'] .stars {
+    transition: opacity 0.76s 0.12s ease-out;
+  }
+  .ready[data-theme='dark'] .twilight {
+    transition: --dusk 0.69s cubic-bezier(0.2, 0.63, 0.34, 1);
+  }
+}

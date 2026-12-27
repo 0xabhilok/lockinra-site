@@ -1,138 +1,161 @@
-import { mountSky } from './sky.js';
-import { setupScenes, endScene } from './scenes.js';
-import { setupJourney } from './journey.js';
+import { get, all, press, tabs } from './ui.js';
+import { initPreview } from './preview.js';
+import { initWork } from './work.js';
+import { initAlpine } from './alpine.js';
+import { initStore } from './store.js';
+import { initMixer } from './audio.js';
+import { initJourney } from './journey.js';
 const root = document.documentElement;
-const byId = (id) => document.getElementById(id);
-const media = matchMedia('(prefers-color-scheme: dark)');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const theme = byId('theme');
-const storageKey = 'lockinra-theme';
-let choice = '';
-try {
-    choice = localStorage.getItem(storageKey) || '';
+const theme = get('#theme');
+function updateTheme() {
+    const dark = root.dataset.theme === 'dark';
+    theme.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' mode');
+    get('meta[name=theme-color]').content = dark ? '#0f1e30' : '#fffaf0';
 }
-catch { }
-function applyTheme(mode) {
-    root.dataset.theme = mode;
-    const dark = mode === 'dark';
-    const title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    theme.setAttribute('aria-label', title);
-    theme.title = title;
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#101d2c' : '#e1edf8');
-}
-applyTheme(root.dataset.theme);
-const landscape = document.querySelector('.hero .artwork');
-if (landscape)
-    mountSky(landscape);
-requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
-theme.addEventListener('click', () => {
-    choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(choice);
+updateTheme();
+theme.onclick = () => {
+    root.classList.add('switching');
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try {
-        localStorage.setItem(storageKey, choice);
+        localStorage.setItem('lockinra-theme', root.dataset.theme);
     }
     catch { }
-});
-media.addEventListener('change', () => {
-    if (!choice)
-        applyTheme(media.matches ? 'dark' : 'light');
-});
-window.addEventListener('storage', ev => {
-    if (ev.key !== storageKey && ev.key !== null)
-        return;
-    choice = ev.newValue || '';
-    applyTheme(choice || (media.matches ? 'dark' : 'light'));
-});
-const menu = byId('menu');
-const nav = byId('nav');
-function toggleMenu(open) {
+    updateTheme();
+    root.getBoundingClientRect();
+    requestAnimationFrame(() => root.classList.remove('switching'));
+};
+const menu = get('.menu'), nav = get('#nav'), scrim = document.querySelector('#nav-scrim');
+function toggleMenu(open, restore = false) {
     menu.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    nav.toggleAttribute('data-open', open);
+    if (!open)
+        closeDrops();
+    if (scrim)
+        scrim.hidden = !open;
     if (open)
-        nav.querySelector('a')?.focus({ preventScroll: true });
+        get('summary', nav).focus();
+    else if (restore)
+        menu.focus();
 }
-menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
-document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
+menu.onclick = () => toggleMenu(!nav.hasAttribute('data-open'));
+const drops = all('.drop');
+const closeDrops = () => drops.forEach((d) => (d.open = false));
+drops.forEach((d) => {
+    d.ontoggle = () => {
+        if (d.open)
+            drops.forEach((other) => {
+                if (other !== d)
+                    other.open = false;
+            });
+    };
+    d.addEventListener('keydown', (event) => {
+        const links = all('a', d);
+        const current = links.indexOf(document.activeElement);
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key))
+            return;
+        event.preventDefault();
+        d.open = true;
+        const next = event.key === 'ArrowDown'
+            ? (current + 1) % links.length
+            : current <= 0
+                ? links.length - 1
+                : current - 1;
+        links[next].focus();
+    });
+});
+nav.onclick = (event) => {
+    if (event.target.closest('a')) {
         toggleMenu(false);
-        menu.focus({ preventScroll: true });
+        closeDrops();
     }
-});
-document.addEventListener('click', e => {
-    if (!menu.contains(e.target))
-        toggleMenu(false);
-});
-document.addEventListener('focusin', e => {
-    if (!nav.contains(e.target) && !menu.contains(e.target))
-        toggleMenu(false);
-});
-matchMedia('(min-width: 761px)').addEventListener('change', () => toggleMenu(false));
-const tabs = Array.from(document.querySelectorAll('.platform [role=tab]'));
-if (tabs.length) {
-    function select(id, focus = false) {
-        for (const tab of tabs) {
-            const panel = tab.getAttribute('aria-controls');
-            const selected = id === panel;
-            tab.setAttribute('aria-selected', String(selected));
-            tab.tabIndex = selected ? 0 : -1;
-            byId(panel).hidden = !selected;
-            if (selected && focus)
-                tab.focus({ preventScroll: true });
+};
+for (const type of ['pointerdown', 'focusin'])
+    document.addEventListener(type, (e) => {
+        if (!e.target?.closest('.drop'))
+            closeDrops();
+    });
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        const d = drops.find((d) => d.open);
+        if (d) {
+            get('summary', d).focus();
+            closeDrops();
         }
     }
-    // Keep links from older releases pointed at the corresponding download tab.
-    const previousTab = () => document.body.dataset.page === 'download'
-        ? new Map([['#windows','win'], ['#macos','mac'], ['#linux','linux']]).get(location.hash.toLowerCase())
-        : undefined;
-    const ask = new URLSearchParams(location.search).get('os') || previousTab();
-    window.addEventListener('hashchange', () => {
-        const tab = previousTab();
-        if (tab) select(tab);
+});
+for (const link of all('#nav a'))
+    if (link.getAttribute('href') === './' + document.body.dataset.page + '.html')
+        link.setAttribute('aria-current', 'page');
+if (scrim)
+    scrim.onclick = () => toggleMenu(false, true);
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+        event.preventDefault();
+        toggleMenu(false, true);
+    }
+});
+document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('.masthead'))
+        toggleMenu(false);
+});
+document.addEventListener('focusin', (event) => {
+    if (!event.target.closest('.masthead') && nav.hasAttribute('data-open'))
+        toggleMenu(false);
+});
+matchMedia('(max-width:900px)').addEventListener('change', () => toggleMenu(false));
+function initDownloads() {
+    const ua = navigator.userAgent;
+    const device = navigator;
+    const platform = device.userAgentData?.platform || navigator.platform || ua;
+    const mobile = device.userAgentData?.mobile ||
+        /iPhone|iPad|iPod|Android|Mobile|CrOS/i.test(ua) ||
+        (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+    const detected = mobile
+        ? ''
+        : /^Win/i.test(platform)
+            ? 'win'
+            : /^Mac/i.test(platform)
+                ? 'mac'
+                : /^Linux/i.test(platform)
+                    ? 'linux'
+                    : '';
+    const wanted = new URLSearchParams(location.search).get('os') || '';
+    const names = { win: 'Windows', mac: 'macOS', linux: 'Linux' };
+    const first = Object.hasOwn(names, wanted) ? wanted : detected || 'win';
+    const choose = tabs(get('.platform'), (id) => {
+        get('#detection').textContent =
+            detected === id ? names[id] + ' detected' : !detected ? 'Choose your desktop operating system' : '';
     });
-    const os = /Macintosh/.test(navigator.userAgent) ? 'mac' : /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : 'win';
-    select(ask && ['win', 'mac', 'linux'].includes(ask) ? ask : os);
-    tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(tab.getAttribute('aria-controls')));
-        tab.addEventListener('keydown', ev => {
-            const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
-            if (next === undefined)
-                return;
-            ev.preventDefault();
-            select(tabs[(next + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+    choose(get('#choose-' + first), false);
+    const chips = all('[data-chip]');
+    chips.forEach((button) => (button.onclick = () => {
+        chips.forEach((item) => {
+            press(item, item === button);
+            get('#' + item.dataset.chip).hidden = item !== button;
         });
-    });
-    document.querySelectorAll('[data-platform]').forEach(a => {
-        a.addEventListener('click', () => select(a.dataset.platform));
-    });
-    const chips = document.querySelectorAll('[data-chip]');
-    for (const chip of chips)
-        chip.addEventListener('click', () => {
-            for (const el of chips) {
-                el.setAttribute('aria-pressed', String(el === chip));
-                byId(el.dataset.chip).hidden = el !== chip;
-            }
-        });
+    }));
 }
-const story = byId('session');
-endScene();
-if (story) {
-    setupJourney(story);
-    setupScenes(story);
+if (document.querySelector('#download'))
+    initDownloads();
+if (document.querySelector('#product')) {
+    initPreview();
+    initWork();
+    initMixer();
 }
-// Natural scroll remains in charge. The text stays visible with scripting off.
-if (!reduce.matches && 'IntersectionObserver' in window) {
-    const reveals = new IntersectionObserver(entries => {
-        for (const entry of entries)
-            if (entry.isIntersecting) {
-                entry.target.classList.add('shown');
-                reveals.unobserve(entry.target);
-            }
-    }, { rootMargin: '0px 0px 32px 0px' });
-    const moments = new IntersectionObserver(entries => {
-        for (const entry of entries)
-            if (entry.isIntersecting)
-                entry.target.classList.add('interrupted');
-    }, { rootMargin: '0px 0px -30% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
-    document.querySelectorAll('.moment').forEach(el => moments.observe(el));
+initStore();
+initAlpine();
+initJourney();
+// Keep the former landing page links working for bookmarks and shared campaigns.
+if (document.body.dataset.page === 'index') {
+    function followLegacyLink() {
+        const hash = location.hash;
+        const chapter = ['#start', '#protect', '#reflect'].indexOf(hash);
+        if (chapter >= 0)
+            get('[data-chapter="' + chapter + '"]').click();
+        if (chapter >= 0 || hash === '#how')
+            get('#product').scrollIntoView();
+    }
+    followLegacyLink();
+    addEventListener('hashchange', followLegacyLink);
 }

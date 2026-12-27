@@ -1,0 +1,23 @@
+# LockinRa Focus Helper
+
+## Chrome, Edge and other Chromium browsers
+
+1. Keep the **Chrome-Edge** folder in a permanent location. If you downloaded a ZIP, extract it first. Select the folder containing `manifest.json`.
+2. Visit `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
+3. Choose **Load unpacked** and select that folder. Pin Focus Helper from the Extensions menu.
+4. For private windows, open **Details** and enable **Allow in Incognito** or **Allow in InPrivate**. Check the status in **Privacy & backup**.
+5. Open the toolbar popup. Try blocking a site or starting a focus session. The dashboard button opens all settings.
+
+Keep the same folder for updates. Replace its files, click **Reload** on the extensions page, then refresh open tabs. Avoid installing a second copy. Export your rules before switching folders or removing an existing installation.
+
+## Firefox desktop
+
+Use Firefox 142 or newer. Extract the Firefox ZIP or use the **Firefox** folder. In `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and open `manifest.json`. This unsigned development install ends when Firefox closes. A signed build is needed for normal permanent installation.
+
+## Optional desktop connection
+
+Use a build of LockinRa Desktop containing the Focus Helper pairing panel. Open **Focus → Block Sites → Focus Helper**, generate a one-time code and enter it in the extension’s **Desktop sync** page within two minutes. Pair only with your own device. The existing desktop-exported folder includes a private credential and pairs automatically. Never share that folder.
+
+Turn on **Share sites and hidden feeds** in each browser if you want to manage those rules together. Standalone rules, budgets and timers work with Desktop closed.
+
+Browser-only strict locks cannot prevent someone from uninstalling the extension, changing the system clock or using an unprotected browser. Use Desktop for available system-level controls. Test your allowlist before starting a strict lock.

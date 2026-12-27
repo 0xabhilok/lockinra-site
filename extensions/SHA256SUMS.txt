@@ -1,0 +1,3 @@
+bb21c5eb3afac9b0f66bbdad60e2fad77cde640ef56d25dbf292c08b15210096  LockinRa-Focus-Helper-Chrome-1.0.0.zip
+bb21c5eb3afac9b0f66bbdad60e2fad77cde640ef56d25dbf292c08b15210096  LockinRa-Focus-Helper-Edge-1.0.0.zip
+03d896f045a1f6ec67ec949c1c7d9c5e81fc6361a95fe51e67ffce25b561b40e  LockinRa-Focus-Helper-Firefox-1.0.0.zip

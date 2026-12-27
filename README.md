@@ -155,16 +155,22 @@ gh api repos/0xabhilok/lockinra-site/traffic/clones --jq '{total: .count, unique
 
 ## The site
 
-Static HTML, no build step — GitHub Pages serves this directory as-is at the domain in `CNAME`.
+GitHub Pages serves the static files at the root of `main` on the domain in `CNAME`. Keep `CNAME`, the homepage verification tag, the web manifest and `install-macos.sh` when refreshing the site.
+
+The pricing page previews lifetime prices in USD and INR. Its dialog links to the free download. Keep checkout disabled until the payment and license delivery service is ready and the public desktop release can activate licenses. Keep server code, credentials and signing keys outside this repository.
 
 | File | Page |
 | --- | --- |
 | `index.html` | Landing page |
+| `students.html`, `developers.html`, `detox.html` | Use cases |
+| `extension.html`, `extensions/` | Focus Helper installation, generic browser packages and checksums |
+| `pricing.html`, `activate.html` | Price preview and offline activation instructions |
 | `download.html` | Downloads hub — all three platforms |
 | `windows.html`, `mac.html`, `linux.html` | Platform-specific install guides |
 | `support.html` | Support page |
 | `privacy.html` | Privacy policy |
 | `sitemap.xml`, `robots.txt`, `site.webmanifest` | Site metadata |
-| `style.css`, `story.css` | Theme and responsive layouts |
-| `site.js`, `journey.js`, `scenes.js` | Navigation, downloads and the interactive session |
-| `assets/` | Original winter artwork, social image, fonts and licenses |
+| `style.css`, `alpine.css`, `chapters.css`, `motion.css`, `journey.css` | Themes, responsive layouts and animation |
+| `site.js`, `journey.js`, `store.js`, `pricing.js` | Navigation, search, guides, film chapters, downloads and pricing |
+| `alpine.js`, `sky.js`, `preview.js`, `work.js`, `audio.js`, `ui.js` | Interactive demos and shared controls |
+| `assets/` | Artwork, demo video, desktop screenshots, social image, fonts and licenses |

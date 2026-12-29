@@ -21,6 +21,9 @@ const destinations = [
     ['macOS setup', 'mac.html', 'download mac install intel apple silicon'],
     ['Linux setup', 'linux.html', 'download install appimage deb rpm ubuntu'],
     ['Privacy policy', 'privacy.html', 'data storage tracking'],
+    ['Terms of Service', 'terms.html', 'license personal use purchase conditions'],
+    ['Refund policy', 'refunds.html', 'cancel order duplicate payment money back'],
+    ['Recover a license', 'support.html#recovery', 'lost email key activation reinstall'],
     ['Support', 'support.html', 'contact help feedback email'],
 ];
 function finder() {

@@ -185,3 +185,5 @@ footer{border-top:1px solid var(--line)}
   button:active:not(:disabled):not([role=tab]),a.btn:active{transform:none}
 }
 .switching *:not(.artwork,.artwork *,#theme *){transition:none!important}
+
+.foot nav{flex-wrap:wrap;row-gap:.35rem}.guide a{overflow-wrap:anywhere}

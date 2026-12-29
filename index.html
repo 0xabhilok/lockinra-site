@@ -7,7 +7,7 @@
   <title>LockinRa — Focus timer, website blocker and Glass Notes</title>
   <meta name="description" content="Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.">
   <meta name="referrer" content="no-referrer">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","softwareVersion":"1.9.1","downloadUrl":"https://lockinra.xyz/download.html","image":"https://lockinra.xyz/assets/lockinra-og.png","name":"LockinRa","description":"Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lockinra.xyz/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","downloadUrl":"https://lockinra.xyz/download.html","image":"https://lockinra.xyz/assets/lockinra-og.png","name":"LockinRa","description":"Protect focus time, capture lecture notes and see where your day went. Try LockinRa in your browser and download it for Windows, macOS or Linux.","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux","url":"https://lockinra.xyz/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <link rel="canonical" href="https://lockinra.xyz/">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:site_name" content="LockinRa">
@@ -641,8 +641,8 @@
   <div class="wrap two-col">
     <div>
       <h2 id="download-title">Start the work.<br><em>Stay with it.</em></h2>
-      <p class="dl-version">LockinRa <span class="mono">v1.9.1</span> · Desktop · No account required</p>
-      <div class="dl-links" id="verify"><a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1" class="textlink">Release notes</a><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt" class="textlink">SHA256SUMS.txt</a></div>
+      <p class="dl-version">Free desktop app · No LockinRa account required</p>
+      <div class="dl-links" id="verify"><a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.10.0" class="textlink">Linux v1.10.0</a><a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1" class="textlink">Windows &amp; Mac v1.9.1</a></div>
     </div>
     <div class="os-picker">
       <h3>Download LockinRa</h3>
@@ -654,15 +654,13 @@
       <span class="detected" id="detection"></span>
       <div class="installer" role="tabpanel" id="win" aria-labelledby="choose-win">
         <h3>Windows 10 or 11 · x64</h3>
-        <div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.exe" class="btn primary" data-installer="LockinRa-1.9.1-win-x64.exe" aria-label="Download Windows .exe, 267 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Windows .exe</a>
-    <span class="size">267 MB</span></div>
-    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.msi" class="textlink" data-installer="LockinRa-1.9.1-win-x64.msi" aria-label=".msi, 278 MB">.msi</a> <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.appx" class="textlink" data-installer="LockinRa-1.9.1-win-x64.appx" aria-label=".appx, 343 MB">.appx</a>
-    <a class="textlink" href="https://apps.microsoft.com/detail/9N6KKXPCV2JW">Microsoft Store</a></div>
-        <p>The direct installer is unsigned and SmartScreen may warn on first launch. The signed Store build may trail this release.</p>
+        <div class="installer-links"><a class="btn primary" href="https://apps.microsoft.com/detail/9N6KKXPCV2JW" data-store-install><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Get it from Microsoft Store</a></div>
+    <div class="alternates"><span>Direct v1.9.1</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.exe" class="textlink" data-installer="LockinRa-1.9.1-win-x64.exe" aria-label=".exe, 267 MB">.exe</a> <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.msi" class="textlink" data-installer="LockinRa-1.9.1-win-x64.msi" aria-label=".msi, 278 MB">.msi</a></div>
+        <p>Microsoft signs the Store app and handles updates. Direct installers are unsigned. Back up your profile before switching channels.</p>
         <a href="./windows.html" class="textlink">Windows install guide</a>
       </div>
       <div class="installer" role="tabpanel" id="mac" aria-labelledby="choose-mac" hidden>
-        <h3>macOS 11 or newer</h3>
+        <h3>macOS 11 or newer · v1.9.1</h3>
         <p>Choose your chip. Check About This Mac in the Apple menu if you’re unsure.</p>
         <div role="group" class="chips" aria-label="Choose your Mac processor">
           <button aria-pressed="false" data-chip="arm">Apple silicon</button>
@@ -670,22 +668,19 @@
         </div>
         <div id="arm" hidden><div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.dmg" class="btn primary" data-installer="LockinRa-1.9.1-mac-arm64.dmg" aria-label="Download Apple silicon .dmg, 278 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Apple silicon .dmg</a>
     <span class="size">278 MB</span></div>
-    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.zip" class="textlink" data-installer="LockinRa-1.9.1-mac-arm64.zip" aria-label=".zip, 271 MB">.zip</a>
-    </div></div><div id="intel" hidden><div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg" class="btn primary" data-installer="LockinRa-1.9.1-mac-x64.dmg" aria-label="Download Intel .dmg, 275 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Intel .dmg</a>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-arm64.zip" class="textlink" data-installer="LockinRa-1.9.1-mac-arm64.zip" aria-label=".zip, 271 MB">.zip</a></div></div><div id="intel" hidden><div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.dmg" class="btn primary" data-installer="LockinRa-1.9.1-mac-x64.dmg" aria-label="Download Intel .dmg, 275 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Intel .dmg</a>
     <span class="size">275 MB</span></div>
-    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.zip" class="textlink" data-installer="LockinRa-1.9.1-mac-x64.zip" aria-label=".zip, 269 MB">.zip</a>
-    </div></div>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-mac-x64.zip" class="textlink" data-installer="LockinRa-1.9.1-mac-x64.zip" aria-label=".zip, 269 MB">.zip</a></div></div>
         <p>The app is ad-hoc signed and isn’t notarized. Gatekeeper blocks the first launch. On macOS 15 or later, right-clicking Open no longer works.</p>
         <a href="./mac.html" class="textlink">macOS install guide</a>
       </div>
       <div class="installer" role="tabpanel" id="linux" aria-labelledby="choose-linux" hidden>
-        <h3>Linux · x86-64</h3>
-        <div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.AppImage" class="btn primary" data-installer="LockinRa-1.9.1-linux-x86_64.AppImage" aria-label="Download Linux .AppImage, 288 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Linux .AppImage</a>
-    <span class="size">288 MB</span></div>
-    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-amd64.deb" class="textlink" data-installer="LockinRa-1.9.1-linux-amd64.deb" aria-label=".deb, 239 MB">.deb</a> <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.rpm" class="textlink" data-installer="LockinRa-1.9.1-linux-x86_64.rpm" aria-label=".rpm, 214 MB">.rpm</a>
-    </div>
+        <h3>Linux · x86-64 · v1.10.0</h3>
+        <div class="installer-links"><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-1.10.0-linux-x86_64.AppImage" class="btn primary" data-installer="LockinRa-1.10.0-linux-x86_64.AppImage" aria-label="Download Linux .AppImage, 293 MB"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg> Download Linux .AppImage</a>
+    <span class="size">293 MB</span></div>
+    <div class="alternates"><span>Also available</span><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-1.10.0-linux-amd64.deb" class="textlink" data-installer="LockinRa-1.10.0-linux-amd64.deb" aria-label=".deb, 243 MB">.deb</a> <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-1.10.0-linux-x86_64.rpm" class="textlink" data-installer="LockinRa-1.10.0-linux-x86_64.rpm" aria-label=".rpm, 218 MB">.rpm</a></div>
         <p>Requires glibc 2.35 or newer. AppImage may need FUSE 2. On Wayland, desktop-app detection is limited. Use X11 for full detection.</p>
-        <a href="./linux.html" class="textlink">Linux install guide</a>
+        <a href="./linux.html" class="textlink">Installation and signature checks</a>
       </div>
     </div>
   </div>

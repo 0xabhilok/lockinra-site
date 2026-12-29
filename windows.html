@@ -105,16 +105,19 @@
     <div class="wrap"><span class="kicker"><svg aria-hidden="true" class="icon i-windows" viewBox="0 0 24 24"><use href="#icon-windows"></use></svg>Windows setup</span><h1>LockinRa for Windows</h1></div>
   </header>
   <div class="wrap reading-layout">
-    <aside class="contents"><details open><summary>On this page <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary><nav aria-label="On this page"><a href="#check-your-download">Check your download</a><a href="#other-ways-to-install">Other ways to install</a></nav></details></aside>
+    <aside class="contents"><details open><summary>On this page <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary><nav aria-label="On this page"><a href="#upgrading-an-existing-installation">Upgrading an existing installation</a><a href="#check-your-download">Check your download</a><a href="#other-ways-to-install">Other ways to install</a></nav></details></aside>
     <article class="guide">
-  <p>Version 1.9.1 runs on 64-bit Windows 10 and 11. The per-user installer lets you choose an installation folder and needs no administrator rights.</p>
-  <a class="btn primary" href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.exe"><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Download Windows .exe</a>
+  <p>For 64-bit Windows 10 and 11, the Microsoft Store provides the signed app and manages updates. The listing shows the version currently available to you.</p>
+  <a class="btn primary" href="https://apps.microsoft.com/detail/9N6KKXPCV2JW" data-store-install><svg aria-hidden="true" class="icon i-Download" viewBox="0 0 24 24"><use href="#icon-Download"></use></svg>Get it from Microsoft Store</a>
+  <h2 id="upgrading-an-existing-installation">Upgrading an existing installation</h2>
+  <p>Finish any focus session, close the app and back up your profile. Keep using the same installation channel. A Store install may use a different profile from a direct install.</p>
+  <p>The previous <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-win-x64.exe">v1.9.1 direct installer</a> remains available. It cannot activate a Pro key.</p>
   <h2 id="check-your-download">Check your download</h2>
   <p>The direct builds lack an Authenticode signature. Compare the SHA-256 hash of the file in your Downloads folder with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt">SHA256SUMS.txt</a>. Run this in PowerShell from the same folder.</p>
   <pre><code>Get-FileHash .\LockinRa-1.9.1-win-x64.exe -Algorithm SHA256</code></pre>
-  <p>Only continue if the checksum matches and you trust the download. If SmartScreen shows “Windows protected your PC”, choose <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+  <p>If the checksum differs or Windows warns about the file, stop and use the Microsoft Store.</p>
   <h2 id="other-ways-to-install">Other ways to install</h2>
-  <p>The <a href="https://apps.microsoft.com/detail/9N6KKXPCV2JW">Microsoft Store</a> signs the app and handles updates. Its version can lag behind GitHub during review. Use the MSI for managed deployment. The APPX package is also available on the release.</p>
+  <p>For managed installations, the <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.9.1">v1.9.1 release</a> includes an MSI. Ask your administrator about updates.</p>
   <p>Browser protection requires the Chrome, Edge, or Brave extension. The Windows beta app shield covers recognized distracting apps and exempts system tools.</p>
   <a class="textlink" href="./download.html?os=win#download">All Windows files</a>
 </article>

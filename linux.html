@@ -105,20 +105,28 @@
     <div class="wrap"><span class="kicker"><svg aria-hidden="true" class="icon i-linux" viewBox="0 0 24 24"><use href="#icon-linux"></use></svg>Linux setup</span><h1>LockinRa for Linux</h1></div>
   </header>
   <div class="wrap reading-layout">
-    <aside class="contents"><details open><summary>On this page <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary><nav aria-label="On this page"><a href="#appimage">AppImage</a><a href="#debian-ubuntu-and-fedora-packages">Debian, Ubuntu, and Fedora packages</a><a href="#desktop-detection-and-media">Desktop detection and media</a></nav></details></aside>
+    <aside class="contents"><details open><summary>On this page <svg aria-hidden="true" class="icon i-ChevronDown" viewBox="0 0 24 24"><use href="#icon-ChevronDown"></use></svg></summary><nav aria-label="On this page"><a href="#verify-the-download">Verify the download</a><a href="#appimage">AppImage</a><a href="#debian-ubuntu-and-fedora-packages">Debian, Ubuntu, and Fedora packages</a><a href="#desktop-detection-and-media">Desktop detection and media</a></nav></details></aside>
     <article class="guide">
-  <p>Use a 64-bit x86 desktop with glibc 2.35 or newer, such as Ubuntu 22.04+ or Debian 12+. Linux builds are unsigned. Compare your download with <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/SHA256SUMS.txt">SHA256SUMS.txt</a> before running it.</p>
+  <p>Version 1.10.0 runs on 64-bit x86 desktops with glibc 2.35 or newer, including Ubuntu 22.04+ and Debian 12+. Close LockinRa and back up your profile before upgrading. Use the same package format as your previous installation.</p>
+  <h2 id="verify-the-download">Verify the download</h2>
+  <p>Download the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-Linux-Public-Key.asc">public key</a>, <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/SHA256SUMS.txt">checksums</a> and <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/SHA256SUMS.txt.asc">checksum signature</a> into your package folder. Check the fingerprint before importing the key. Run the remaining commands only if the fingerprint and signature match.</p>
+  <pre><code>gpg --show-keys --fingerprint LockinRa-Linux-Public-Key.asc
+# D798 E5E8 2E0A D512 FEE4 711F 182D 7308 FC54 0068
+gpg --import LockinRa-Linux-Public-Key.asc
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>
+  <p>Confirm your exact file is listed as OK. The <a href="https://github.com/0xabhilok/lockinra-site/releases/tag/v1.10.0">release page</a> also includes a separate signature for each package.</p>
   <h2 id="appimage">AppImage</h2>
-  <p><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.AppImage">Download the AppImage</a> and run these commands in its folder. You can also allow execution in the file’s Permissions tab and double-click it.</p>
-  <pre><code>chmod +x LockinRa-1.9.1-linux-x86_64.AppImage
-./LockinRa-1.9.1-linux-x86_64.AppImage</code></pre>
+  <p><a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-1.10.0-linux-x86_64.AppImage">Download the AppImage</a> and run these commands in its folder. You can also allow execution in the file’s Permissions tab and double-click it.</p>
+  <pre><code>chmod +x LockinRa-1.10.0-linux-x86_64.AppImage
+./LockinRa-1.10.0-linux-x86_64.AppImage</code></pre>
   <p>If FUSE 2 is missing, install it with <code>sudo apt install libfuse2</code> on Debian or Ubuntu, or <code>sudo dnf install fuse</code> on Fedora. To run without FUSE, use the following command.</p>
-  <pre><code>./LockinRa-1.9.1-linux-x86_64.AppImage --appimage-extract-and-run</code></pre>
+  <pre><code>./LockinRa-1.10.0-linux-x86_64.AppImage --appimage-extract-and-run</code></pre>
   <h2 id="debian-ubuntu-and-fedora-packages">Debian, Ubuntu, and Fedora packages</h2>
-  <p>Use the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-amd64.deb">DEB package</a> on Debian or Ubuntu.</p>
-  <pre><code>sudo apt install ./LockinRa-1.9.1-linux-amd64.deb</code></pre>
-  <p>Use the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.9.1/LockinRa-1.9.1-linux-x86_64.rpm">RPM package</a> on Fedora or another compatible distribution.</p>
-  <pre><code>sudo dnf install ./LockinRa-1.9.1-linux-x86_64.rpm</code></pre>
+  <p>Use the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-1.10.0-linux-amd64.deb">DEB package</a> on Debian or Ubuntu.</p>
+  <pre><code>sudo apt install ./LockinRa-1.10.0-linux-amd64.deb</code></pre>
+  <p>Use the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-1.10.0-linux-x86_64.rpm">RPM package</a> on Fedora or another compatible distribution.</p>
+  <pre><code>sudo dnf install ./LockinRa-1.10.0-linux-x86_64.rpm</code></pre>
   <p>Launch installed packages from the applications menu. The AppImage is self-contained. All three store your data in <code>~/.config/LockinRa</code>.</p>
   <h2 id="desktop-detection-and-media">Desktop detection and media</h2>
   <p>X11 supports full desktop-app distraction detection. Wayland restricts window titles, so app detection is limited. The browser extension still covers websites. The mini-player requires <code>playerctl</code>. Close-to-tray works where a system tray is available.</p>

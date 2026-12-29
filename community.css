@@ -1,0 +1,250 @@
+.faq-links {
+  display: flex;
+  gap: 0 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* The contact sheet shares the alpine day and night scenes with the setup guides. */
+.feedback-land {
+  --back: var(--notebook);
+  padding-block: clamp(2.75rem, 5vw, 5rem) clamp(4rem, 8vw, 8rem);
+}
+.feedback-layout,
+.launch-note {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 50fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+.feedback-land h1,
+.payment-note h1 {
+  font-size: clamp(3.35rem, 6vw, 6rem);
+}
+.feedback-land h1 em {
+  display: block;
+}
+.feedback-land .case-copy p {
+  max-width: 37ch;
+}
+.feedback-sheet {
+  min-width: 0;
+  padding: clamp(1.45rem, 2.8vw, 2.45rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.7rem;
+  box-shadow: var(--sheet-shadow);
+}
+.launch-note {
+  max-width: 55rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 2rem;
+  border-block: 1px solid var(--line);
+}
+.launch-note h2 {
+  font-size: clamp(2.65rem, 4.2vw, 3.6rem);
+  margin-bottom: 1rem;
+}
+.launch-note .kicker {
+  margin-bottom: 1rem;
+}
+#order-waitlist {
+  display: block;
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: .95rem;
+}
+.community-form fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.community-form > fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.field,
+.score legend {
+  display: grid;
+  min-width: 0;
+  gap: .44rem;
+  font-size: .91rem;
+  font-weight: 580;
+  letter-spacing: -.012em;
+}
+.field :is(input, select, textarea) {
+  font-size: 1rem;
+  font-weight: 425;
+  width: 100%;
+  min-width: 0;
+  padding: .7rem .85rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 65%, var(--strong));
+  background: var(--raised);
+  border-radius: .72rem;
+  line-height: 1.4;
+}
+.field select {
+  appearance: auto;
+  text-overflow: ellipsis;
+}
+.field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.score legend {
+  display: block;
+  padding: 0;
+  margin-bottom: .5rem;
+}
+.score legend small {
+  font-weight: 450;
+  font-size: inherit;
+}
+.score-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(.3rem, .6vw, .52rem);
+}
+.score-row label > span {
+  display: grid;
+  place-items: center;
+  min-height: 2.8rem;
+  border: 1px solid var(--strong);
+  background: var(--raised);
+  border-radius: .7rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.score-row label:hover > span {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+.score-row input:checked + span {
+  border-color: var(--primary);
+  color: var(--on-primary);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+.score-row input:focus-visible + span {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.score-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 1.7rem;
+  margin-top: .18rem;
+}
+#clear-rating {
+  font-size: .83rem;
+  padding: .15rem .42rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.form-fineprint,
+.form-status {
+  font-size: .86rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.form-status:not(:empty),
+.community-form > .form-fineprint {
+  margin-top: 1rem;
+}
+.form-status[data-state='error'] {
+  color: var(--danger);
+  font-weight: 520;
+}
+.form-status[data-state='sent'] {
+  margin-top: 0;
+  background: var(--tint);
+  padding: 1.25rem;
+  font-size: 1rem;
+  color: var(--deep);
+  border-radius: .95rem;
+}
+.community-form .btn {
+  justify-self: start;
+  white-space: normal;
+}
+.community-form fieldset:disabled .btn {
+  opacity: .65;
+}
+.launch-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  line-height: 1.48;
+  font-size: .945rem;
+  cursor: pointer;
+}
+.launch-consent input {
+  flex: none;
+  width: 1.24rem;
+  height: 1.24rem;
+  margin: .06rem 0 0;
+  accent-color: var(--primary);
+}
+.payment-note {
+  --back: var(--cabin);
+  padding-block: clamp(4rem, 9vw, 9rem) clamp(7rem, 14vw, 15rem);
+}
+.payment-note p {
+  max-width: min(50ch, 50%);
+}
+@media (max-width: 900px) {
+  .feedback-layout,
+  .launch-note {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 37rem;
+    gap: 1.9rem;
+  }
+  .feedback-land .rowlinks {
+    margin-top: 1rem;
+  }
+  .feedback-land .kicker {
+    margin-bottom: .9rem;
+  }
+  .payment-note p {
+    max-width: 48ch;
+  }
+  .payment-note:after {
+    background: linear-gradient(var(--canvas), color-mix(in srgb, var(--canvas) 88%, transparent) 78%, transparent);
+  }
+}
+@media (max-width: 580px) {
+  .feedback-land h1,
+  .payment-note h1 {
+    font-size: clamp(2.75rem, 11.8vw, 3.4rem);
+  }
+  .feedback-layout .case-copy p,
+  .payment-note p {
+    font-size: 1rem;
+    margin-top: .85rem;
+  }
+  .feedback-sheet {
+    border-radius: 1.25rem;
+    padding: 1.3rem 1rem;
+  }
+  .community-form .btn {
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .score-row input:checked + span {
+    outline: 3px solid Highlight;
+    outline-offset: -5px;
+  }
+  .score-row input:focus-visible + span {
+    border: 3px dashed CanvasText;
+  }
+}

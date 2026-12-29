@@ -111,7 +111,7 @@
   <h2 id="verify-the-download">Verify the download</h2>
   <p>Download the <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/LockinRa-Linux-Public-Key.asc">public key</a>, <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/SHA256SUMS.txt">checksums</a> and <a href="https://github.com/0xabhilok/lockinra-site/releases/download/v1.10.0/SHA256SUMS.txt.asc">checksum signature</a> into your package folder. Check the fingerprint before importing the key. Run the remaining commands only if the fingerprint and signature match.</p>
   <pre><code>gpg --show-keys --fingerprint LockinRa-Linux-Public-Key.asc
-# D798 E5E8 2E0A D512 FEE4 711F 182D 7308 FC54 0068
+# D798 E5E8 2E0A D512 FEE4 71F1 82D7 308F C540 0668
 gpg --import LockinRa-Linux-Public-Key.asc
 gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
 sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>

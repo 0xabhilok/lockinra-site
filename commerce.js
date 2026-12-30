@@ -1,10 +1,10 @@
-const shop = 'https://shop.lockinra.xyz';
-const website = 'https://lockinra.xyz';
+export const shop = 'https://shop.lockinra.xyz';
+export const website = 'https://lockinra.xyz';
 const requestOptions = {
     credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
     mode: 'same-origin', cache: 'no-store',
 };
-// The shop requires its exact Origin on POST. With same-origin mode a
+// Recovery requires the shop's exact Origin. With same-origin mode a
 // no-referrer policy can serialize Origin as null. An empty referrer keeps
 // the Referer header absent while strict-origin preserves the shop Origin.
 export const shopPostOptions = {
@@ -20,8 +20,8 @@ export async function loadPlans(origin, send = fetch) {
         throw Error('Unavailable host');
     return readPlans(origin, local, send);
 }
-// Public site access is limited to reading availability. Checkout and recovery
-// always use the shop origin. No customer details or query strings are forwarded.
+// Pricing on the main website reads availability from the shop API.
+// Recovery stays entirely on the shop and never receives cross-origin access.
 export function pricingAvailability() {
     return location.origin === website ? readPlans(website, false, fetch) : loadPlans(location.origin);
 }
@@ -39,12 +39,15 @@ async function readPlans(origin, local, send) {
         throw Error('Unexpected plans');
     return { plans: data.plans, test: local };
 }
-export function reviewInShop(currency) {
-    if (location.origin !== website)
+export function reviewOnWebsite(currency) {
+    if (location.origin !== shop)
         return false;
-    location.assign(shop + '/pricing?currency=' + currency + '#review');
+    // Forward only the selected currency. The buyer must confirm on the website.
+    location.assign(website + '/pricing.html?currency=' + currency + '#review');
     return true;
 }
+// Cached store modules on other pages still import the previous name.
+export { reviewOnWebsite as reviewInShop };
 export function checkoutDestination(value, sandbox) {
     if (typeof value !== 'string')
         throw Error('Missing destination');

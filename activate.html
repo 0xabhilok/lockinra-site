@@ -7,6 +7,27 @@
   <title>Pro activation guide · LockinRa</title>
   <meta name="description" content="Use Settings → License for offline activation in LockinRa 1.10.0 and later.">
   <meta name="referrer" content="no-referrer">
+  <script id="checkout-return">
+  // Dodo may append customer details. Keep only a routing hint, before other scripts run.
+  (() => {
+    if (!location.search && !location.hash) return
+    const clean = new URL(location.href)
+    const statuses = clean.searchParams.getAll('status')
+    clean.search = clean.hash = ''
+    try {
+      history.replaceState(null, '', clean.href)
+    } catch {
+      location.replace(clean.href)
+      return
+    }
+    if ('activate' !== 'activate' || statuses.length !== 1) return
+    switch (statuses[0]) {
+      case 'succeeded': location.replace('./payment-success.html'); break
+      case 'failed': location.replace('./payment-failed.html'); break
+      case 'cancelled': location.replace('./payment-cancelled.html'); break
+    }
+  })()
+</script>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://lockinra.xyz/activate.html">
   <link rel="manifest" href="/site.webmanifest">

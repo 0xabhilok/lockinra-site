@@ -1,5 +1,5 @@
 import { all, get, press } from './ui.js';
-import { checkoutDestination, pricingAvailability, reviewInShop, shopPostOptions } from './commerce.js';
+import { checkoutDestination, pricingAvailability, reviewOnWebsite, shop, shopPostOptions, website } from './commerce.js';
 export function initPricing() {
     const rates = JSON.parse(get('#prices').textContent);
     const buttons = all('[data-currency]');
@@ -82,7 +82,7 @@ export function initPricing() {
     if (order && review && checkout) {
         const message = get('[role=status]', order);
         review.onclick = () => {
-            if (enabled() && reviewInShop(region))
+            if (enabled() && reviewOnWebsite(region))
                 return;
             message.textContent = '';
             order.showModal();
@@ -98,15 +98,18 @@ export function initPricing() {
             reset();
         };
         checkout.onclick = async () => {
-            if (!enabled() || checkout.disabled || document.body.dataset.commerce !== 'on' || reviewInShop(region))
+            if (!enabled() || checkout.disabled || document.body.dataset.commerce !== 'on')
+                return;
+            if (reviewOnWebsite(region) || (!sandbox && location.origin !== website))
                 return;
             const controller = new AbortController();
             request = controller;
             checkout.disabled = true;
             message.textContent = 'Opening checkout…';
             try {
-                const response = await fetch('/api/checkout', {
+                const response = await fetch(sandbox ? '/api/checkout' : shop + '/api/checkout', {
                     ...shopPostOptions,
+                    mode: sandbox ? 'same-origin' : 'cors',
                     headers: { 'content-type': 'application/json' },
                     body: JSON.stringify({ region, term: 'lifetime' }),
                     signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),
@@ -114,8 +117,17 @@ export function initPricing() {
                 if (response.status !== 200 || response.redirected)
                     throw Error();
                 const destination = checkoutDestination((await response.json()).url, sandbox);
-                if (!controller.signal.aborted)
-                    location.assign(destination);
+                if (controller.signal.aborted)
+                    return;
+                // Dodo verifies the opening website. Share only its HTTPS origin with
+                // the validated hosted checkout, never the pricing URL or query.
+                const link = document.createElement('a');
+                link.href = destination;
+                link.referrerPolicy = 'strict-origin';
+                link.hidden = true;
+                order.append(link);
+                link.click();
+                link.remove();
             }
             catch {
                 if (controller.signal.aborted)
@@ -135,8 +147,9 @@ export function initPricing() {
             sandbox = data.test;
             ready = data.plans;
             render();
-            if (enabled() && location.origin === 'https://shop.lockinra.xyz' &&
-                url.hash === '#review' && !order.open) {
+            if (enabled() && url.hash === '#review' && !order.open) {
+                if (reviewOnWebsite(region) || location.origin !== website)
+                    return;
                 history.replaceState(history.state, '', location.pathname + location.search);
                 order.showModal();
             }

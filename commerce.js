@@ -4,6 +4,12 @@ const requestOptions = {
     credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
     mode: 'same-origin', cache: 'no-store',
 };
+// The shop requires its exact Origin on POST. With same-origin mode a
+// no-referrer policy can serialize Origin as null. An empty referrer keeps
+// the Referer header absent while strict-origin preserves the shop Origin.
+export const shopPostOptions = {
+    ...requestOptions, method: 'POST', referrer: '', referrerPolicy: 'strict-origin',
+};
 // A checkout may run locally only against the existing test server. Never offer
 // real license recovery on a preview host or send a lookup across origins.
 export async function loadPlans(origin, send = fetch) {
@@ -56,7 +62,7 @@ export async function requestLicenseCopy(origin, email, paymentId, send = fetch)
         email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
         throw Error('Invalid request');
     const res = await send(shop + '/api/recover', {
-        ...requestOptions, method: 'POST', headers: { 'Content-Type': 'application/json' },
+        ...shopPostOptions, headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, payment_id }), signal: AbortSignal.timeout(12000),
     });
     if (res.status === 429)

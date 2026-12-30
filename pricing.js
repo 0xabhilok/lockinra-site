@@ -1,5 +1,5 @@
 import { all, get, press } from './ui.js';
-import { checkoutDestination, pricingAvailability, reviewInShop } from './commerce.js';
+import { checkoutDestination, pricingAvailability, reviewInShop, shopPostOptions } from './commerce.js';
 export function initPricing() {
     const rates = JSON.parse(get('#prices').textContent);
     const buttons = all('[data-currency]');
@@ -106,12 +106,7 @@ export function initPricing() {
             message.textContent = 'Opening checkout…';
             try {
                 const response = await fetch('/api/checkout', {
-                    method: 'POST',
-                    redirect: 'error',
-                    credentials: 'omit',
-                    mode: 'same-origin',
-                    referrerPolicy: 'no-referrer',
-                    cache: 'no-store',
+                    ...shopPostOptions,
                     headers: { 'content-type': 'application/json' },
                     body: JSON.stringify({ region, term: 'lifetime' }),
                     signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),

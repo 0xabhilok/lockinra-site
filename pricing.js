@@ -1,17 +1,6 @@
 import { all, get, press } from './ui.js';
 import { checkoutDestination, pricingAvailability, reviewOnWebsite, shop, shopPostOptions, website } from './commerce.js';
 const countKey = 'lockinra-launch-670';
-// The owner reported 592 outside claims over the preceding five days. Use
-// that snapshot for one day across all visitors, without adding it to sales.
-const reportTime = Date.parse('2026-12-30T10:07:00+05:30');
-function fillingFast(offer, recentBuyers) {
-    if (offer.remaining === 0)
-        return false;
-    const age = Date.now() - reportTime;
-    const freshReport = offer.limit === 670 && offer.outsideClaims === 592 &&
-        age >= 0 && age < 24 * 60 * 60 * 1000;
-    return freshReport || Math.min(recentBuyers, offer.claimed) >= Math.max(5, offer.remaining);
-}
 function previousClaimed() {
     try {
         const saved = localStorage.getItem(countKey);
@@ -65,13 +54,14 @@ export function initPricing() {
                 const progress = get('#launch-progress');
                 progress.max = launch.limit;
                 progress.value = combined;
-                const count = launch.buyersLastFiveDays;
-                const valid = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
+                // The dated update belongs to this launch and ends with its last place.
                 const pace = document.querySelector('#launch-pace');
                 if (pace)
-                    pace.hidden = !fillingFast(launch, valid ? count : 0);
+                    pace.hidden = !active || launch.limit !== 670 || launch.outsideClaims < 592;
                 const recent = document.querySelector('#recent-buyers');
                 if (recent) {
+                    const count = launch.buyersLastFiveDays;
+                    const valid = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
                     const label = valid
                         ? count.toLocaleString('en-US') + (count === 1 ? ' person' : ' people') +
                             ' bought lifetime Pro here in the past 5 days.'

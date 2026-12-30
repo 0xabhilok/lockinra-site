@@ -1,3 +1,7 @@
+#waitlist[hidden], #order-waitlist[hidden], #checkout[hidden], #preview-download[hidden],
+[data-recovery-link][hidden] {
+  display: none !important;
+}
 .faq-links {
   display: flex;
   gap: 0 1.5rem;

@@ -1,5 +1,6 @@
 import { all, get, press, bringIntoView } from './ui.js';
 import { initPricing } from './pricing.js';
+import { initRecovery } from './commerce.js';
 function demo() {
     const tour = get('.tour'), automatic = get('#tour-auto'), items = all('[data-scene-btn]');
     const sequence = ['focus', 'glass', 'block'];
@@ -200,6 +201,8 @@ export function initStore() {
         install();
     if (document.querySelector('#prices'))
         initPricing();
+    if (document.querySelector('#recovery'))
+        void initRecovery();
     const choices = all('[data-days]');
     choices.forEach((button) => (button.onclick = () => {
         choices.forEach((b) => press(b, button === b));

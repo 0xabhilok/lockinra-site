@@ -40,11 +40,11 @@
   <link rel="stylesheet" href="./moon.css">
   <link rel="stylesheet" href="./alpine.css">
   <link rel="stylesheet" href="./chapters.css">
-  <link rel="stylesheet" href="./lifetime.css?v=8d27b1f11959">
+  <link rel="stylesheet" href="./lifetime.css?v=68814775ea92">
   <link rel="stylesheet" href="./motion.css">
   <link rel="stylesheet" href="./journey.css">
   <link rel="stylesheet" href="./community.css">
-  <script type="importmap" id="checkout-modules">{"imports":{"./commerce.js":"./commerce.js?v=55531f61015f","./pricing.js":"./pricing.js?v=4883e01965ac"}}</script>
+  <script type="importmap" id="checkout-modules">{"imports":{"./commerce.js":"./commerce.js?v=55531f61015f","./pricing.js":"./pricing.js?v=1202561025fb"}}</script>
   <script type="module" src="./site.js"></script>
   <script type="module" src="./community.js"></script>
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -592,9 +592,11 @@
       <noscript>First 670 buyers pay $10 or ₹999 in India. Then $100 or ₹9,999. Enable JavaScript to check availability.</noscript>
     </div>
     <div class="launch-meter" id="launch-meter" hidden>
-      <div class="launch-numbers"><span id="launch-claimed"></span><strong id="launch-left"></strong></div>
+      <div class="launch-numbers">
+        <span id="launch-claimed"></span>
+        <span class="launch-status"><strong id="launch-left"></strong> <span id="launch-pace" hidden>Filling fast</span></span>
+      </div>
       <progress id="launch-progress" max="670" value="0" aria-label="Lifetime launch offers claimed"></progress>
-      <span id="outside-claims" hidden></span>
       <span id="recent-buyers" hidden></span>
       <span id="launch-change" hidden></span>
     </div>

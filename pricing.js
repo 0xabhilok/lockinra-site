@@ -1,6 +1,17 @@
 import { all, get, press } from './ui.js';
 import { checkoutDestination, pricingAvailability, reviewOnWebsite, shop, shopPostOptions, website } from './commerce.js';
 const countKey = 'lockinra-launch-670';
+// The owner reported 592 outside claims over the preceding five days. Use
+// that snapshot for one day across all visitors, without adding it to sales.
+const reportTime = Date.parse('2026-12-30T10:07:00+05:30');
+function fillingFast(offer, recentBuyers) {
+    if (offer.remaining === 0)
+        return false;
+    const age = Date.now() - reportTime;
+    const freshReport = offer.limit === 670 && offer.outsideClaims === 592 &&
+        age >= 0 && age < 24 * 60 * 60 * 1000;
+    return freshReport || Math.min(recentBuyers, offer.claimed) >= Math.max(5, offer.remaining);
+}
 function previousClaimed() {
     try {
         const saved = localStorage.getItem(countKey);
@@ -54,20 +65,15 @@ export function initPricing() {
                 const progress = get('#launch-progress');
                 progress.max = launch.limit;
                 progress.value = combined;
-                const outside = document.querySelector('#outside-claims');
-                if (outside) {
-                    outside.hidden = launch.outsideClaims === 0;
-                    outside.textContent = 'Includes ' + launch.outsideClaims + ' claims reported by LockinRa outside this checkout.';
-                }
+                const count = launch.buyersLastFiveDays;
+                const valid = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
+                const pace = document.querySelector('#launch-pace');
+                if (pace)
+                    pace.hidden = !fillingFast(launch, valid ? count : 0);
                 const recent = document.querySelector('#recent-buyers');
                 if (recent) {
-                    const count = launch.buyersLastFiveDays;
-                    const valid = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
-                    // Only show a pace claim when the last five days of verified online
-                    // purchases could fill all remaining spots, with at least five buyers.
-                    const fast = valid && left > 0 && Math.min(count, launch.claimed) >= Math.max(5, left);
                     const label = valid
-                        ? (fast ? 'Filling fast · ' : '') + count.toLocaleString('en-US') + (count === 1 ? ' person' : ' people') +
+                        ? count.toLocaleString('en-US') + (count === 1 ? ' person' : ' people') +
                             ' bought lifetime Pro here in the past 5 days.'
                         : '';
                     if (recent.textContent !== label)

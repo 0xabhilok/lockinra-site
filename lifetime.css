@@ -199,6 +199,21 @@
   gap: .25rem;
 }
 .launch-numbers strong { color: var(--primary); font-weight: 675; }
+.launch-numbers:has(#launch-pace:not([hidden])) {
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+}
+.launch-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem .5rem;
+  color: var(--primary);
+  font-weight: 640;
+}
+#launch-pace { white-space: nowrap; }
 .launch-meter progress {
   display: block;
   margin-top: .52rem;
@@ -225,14 +240,6 @@
   color: var(--on-primary);
   background: var(--primary);
   white-space: nowrap;
-}
-#outside-claims:not([hidden]) {
-  display: block;
-  margin-top: .58rem;
-  color: var(--muted);
-  font-size: .75rem;
-  line-height: 1.45;
-  text-wrap: pretty;
 }
 #recent-buyers:not([hidden]) {
   display: block;

@@ -40,11 +40,11 @@
   <link rel="stylesheet" href="./moon.css">
   <link rel="stylesheet" href="./alpine.css">
   <link rel="stylesheet" href="./chapters.css">
-  <link rel="stylesheet" href="./lifetime.css?v=8d27b1f11959">
+  <link rel="stylesheet" href="./lifetime.css?v=68814775ea92">
   <link rel="stylesheet" href="./motion.css">
   <link rel="stylesheet" href="./journey.css">
   <link rel="stylesheet" href="./community.css">
-  <script type="importmap" id="checkout-modules">{"imports":{"./commerce.js":"./commerce.js?v=55531f61015f","./pricing.js":"./pricing.js?v=4883e01965ac"}}</script>
+  <script type="importmap" id="checkout-modules">{"imports":{"./commerce.js":"./commerce.js?v=55531f61015f","./pricing.js":"./pricing.js?v=1202561025fb"}}</script>
   <script type="module" src="./site.js"></script>
   <script type="module" src="./community.js"></script>
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -122,9 +122,11 @@
       <noscript>First 670 buyers pay $10 or ₹999 in India. Then $100 or ₹9,999. Enable JavaScript to check availability.</noscript>
     </div>
     <div class="launch-meter" id="launch-meter" hidden>
-      <div class="launch-numbers"><span id="launch-claimed"></span><strong id="launch-left"></strong></div>
+      <div class="launch-numbers">
+        <span id="launch-claimed"></span>
+        <span class="launch-status"><strong id="launch-left"></strong> <span id="launch-pace" hidden>Filling fast</span></span>
+      </div>
       <progress id="launch-progress" max="670" value="0" aria-label="Lifetime launch offers claimed"></progress>
-      <span id="outside-claims" hidden></span>
       <span id="recent-buyers" hidden></span>
       <span id="launch-change" hidden></span>
     </div>
@@ -184,7 +186,7 @@
 <section class="wrap license-help">
   <h2>Good to <em>know.</em></h2>
   <div class="questions">
-    <details><summary>How does the launch price work?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>The first 670 lifetime licenses cost $10 or ₹999 with Indian billing. After that, Pro costs $100 or ₹9,999. LockinRa reports 592 claims outside this checkout. The counter adds completed online redemptions in both currencies. The discount applies automatically, once per customer. Confirm the final total before paying.</p></details>
+    <details><summary>How does the launch price work?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>The first 670 lifetime licenses cost $10 or ₹999 with Indian billing. After that, Pro costs $100 or ₹9,999. LockinRa reported 592 claims outside this checkout in the five days ending 30 December 2026. The counter adds completed online redemptions in both currencies. The discount applies automatically, once per customer. Confirm the final total before paying.</p></details>
     <details><summary>Can I buy Pro now?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>Choose your currency above to see availability. Before paying, open <strong>Settings → License</strong> in your desktop app. If this option is missing, <a href="./download.html">check for a compatible update</a> first.</p></details>
     <details><summary>What can I use for free?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>The desktop app includes the focus timer, daily Lock-in, tasks, calendar, basic notes and one workspace. The <a href="./extension.html">Focus Helper extension</a> also works on its own for free.</p></details>
     <details><summary>How does activation work?<svg aria-hidden="true" class="icon i-Plus" viewBox="0 0 24 24"><use href="#icon-Plus"></use></svg></summary><p>Version 1.10.0 checks your license on your device. Older builds such as v1.9.1 cannot activate a key. <a href="./activate.html">See activation steps</a>.</p></details>

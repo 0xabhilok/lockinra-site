@@ -40,10 +40,11 @@
   <link rel="stylesheet" href="./moon.css">
   <link rel="stylesheet" href="./alpine.css">
   <link rel="stylesheet" href="./chapters.css">
-  <link rel="stylesheet" href="./lifetime.css">
+  <link rel="stylesheet" href="./lifetime.css?v=aa8c501f77cf">
   <link rel="stylesheet" href="./motion.css">
   <link rel="stylesheet" href="./journey.css">
   <link rel="stylesheet" href="./community.css">
+  <script type="importmap" id="checkout-modules">{"imports":{"./commerce.js":"./commerce.js?v=68b304e89218","./pricing.js":"./pricing.js?v=f06a59e999c2"}}</script>
   <script type="module" src="./site.js"></script>
   <script type="module" src="./community.js"></script>
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -574,17 +575,26 @@
 <section class="section compare offer-section" id="compare"><div class="wrap">
  <div class="pricing-teaser">
    <h2>Pay once. <em>Keep it forever.</em></h2>
-   <script type="application/json" id="prices">{"USD":{"lifetime":10},"INR":{"lifetime":999}}</script>
+   <script type="application/json" id="prices">{"USD":{"lifetime":10,"standard":100},"INR":{"lifetime":999,"standard":9999}}</script>
 <article class="lifetime" aria-label="LockinRa Pro lifetime license">
-  <div class="license-face">
+  <div class="license-face launch-face">
     <div class="license-brand"><img class="app-logo" alt="" src="./assets/favicon.svg" width="38" height="38"> LockinRa Pro</div>
     <div class="currency" id="currency" role="group" aria-label="Currency">
       <button type="button" data-currency="USD" aria-pressed="true">USD</button>
       <button type="button" data-currency="INR" aria-pressed="false">INR</button>
     </div>
     <div class="license-price" aria-live="polite" aria-atomic="true">
-      <strong id="amount" data-pro-price>&#36;10</strong>
-      <span>Lifetime license</span>
+      <span class="launch-kicker" id="price-label">Lifetime license</span>
+      <strong id="amount" data-pro-price>—</strong>
+      <span class="launch-savings" id="launch-savings" hidden>
+        <span id="after-launch"></span><b id="price-saving"></b>
+      </span>
+      <noscript>First 670 buyers pay $10 or ₹999 in India. Then $100 or ₹9,999. Enable JavaScript to check availability.</noscript>
+    </div>
+    <div class="launch-meter" id="launch-meter" hidden>
+      <div class="launch-numbers"><span id="launch-claimed"></span><strong id="launch-left"></strong></div>
+      <progress id="launch-progress" max="670" value="0" aria-label="Launch prices remaining"></progress>
+      <span id="launch-change" hidden></span>
     </div>
     <a class="btn primary" data-plan-link href="./pricing.html" data-event="compare_pro">View lifetime details <svg aria-hidden="true" class="icon i-MoveRight" viewBox="0 0 24 24"><use href="#icon-MoveRight"></use></svg></a>
   </div>

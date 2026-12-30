@@ -1,5 +1,15 @@
 import { all, get, press } from './ui.js';
 import { checkoutDestination, pricingAvailability, reviewOnWebsite, shop, shopPostOptions, website } from './commerce.js';
+const countKey = 'lockinra-launch-670';
+function previousClaimed() {
+    try {
+        const saved = localStorage.getItem(countKey);
+        if (saved && /^\d{1,3}$/.test(saved) && Number(saved) <= 670)
+            return Number(saved);
+    }
+    catch { /* Storage is optional. */ }
+}
+const money = (region, cents) => (region === 'USD' ? '$' : '₹') + (cents / 100).toLocaleString(region === 'INR' ? 'en-IN' : 'en-US');
 export function initPricing() {
     const rates = JSON.parse(get('#prices').textContent);
     const buttons = all('[data-currency]');
@@ -12,10 +22,43 @@ export function initPricing() {
     let region = url.searchParams.get('currency') === 'INR' ? 'INR' : 'USD';
     let ready = [];
     let sandbox = false;
-    // Only an explicit selection can change the price. No locale or time zone guessing.
+    let launch;
+    let loading = true;
+    let baseline = previousClaimed();
+    const meter = document.querySelector('#launch-meter');
+    const teaser = !order;
+    const live = location.origin === website || location.origin === shop;
+    const quote = () => launch?.prices[region].amount ?? rates[region].lifetime * 100;
+    const localPreview = !live && document.body.dataset.commerce !== 'on';
+    // The server decides the current tier. Browser storage only supplies a
+    // comparison with a real count this browser has previously displayed.
     const enabled = () => ready.includes(region + '_lifetime');
     function render() {
-        const price = (region === 'USD' ? '$' : '₹') + rates[region].lifetime;
+        const price = launch || sandbox || localPreview ? money(region, quote()) : '—';
+        amount.toggleAttribute('data-wide', price.length > 5);
+        const active = !!launch && launch.claimed < launch.limit;
+        if (meter) {
+            get('#price-label').textContent = active ? 'Launch price · Lifetime' : 'Lifetime license';
+            get('#launch-savings').hidden = !active;
+            meter.hidden = !launch;
+            if (launch) {
+                const { amount: current, standard } = launch.prices[region];
+                const left = launch.limit - launch.claimed;
+                get('#after-launch').textContent = money(region, standard) + ' after launch';
+                get('#price-saving').textContent = 'Save ' + money(region, standard - current);
+                get('#launch-claimed').textContent = launch.claimed + ' of ' + launch.limit + ' claimed';
+                get('#launch-left').textContent = left === 0 ? 'Offer ended' : (left <= 67 ? 'Only ' : '') + left + ' left';
+                meter.classList.toggle('low', left > 0 && left <= 67);
+                const progress = get('#launch-progress');
+                progress.max = launch.limit;
+                progress.value = left;
+                const change = get('#launch-change');
+                const delta = launch.claimed - (baseline ?? launch.claimed);
+                change.hidden = delta <= 0 || left === 0;
+                if (delta > 0)
+                    change.textContent = delta + ' more claimed since you last looked';
+            }
+        }
         buttons.forEach((b) => press(b, b.dataset.currency === region));
         if (amount.textContent !== price) {
             amount.textContent = price;
@@ -23,24 +66,33 @@ export function initPricing() {
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
                 amount.animate([{ opacity: 0.18, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 290, easing: 'cubic-bezier(.22,.72,.14,1)' });
         }
-        for (const link of all('a[href^="./pricing.html"]')) {
-            link.href = './pricing.html' + (region === 'INR' ? '?currency=INR' : '') + link.hash;
+        for (const link of all('[data-plan-link]')) {
+            link.setAttribute('href', './pricing.html' + (region === 'INR' ? '?currency=INR' : '') + link.hash);
         }
         const available = enabled();
         if (!order || !review || !checkout) {
-            status.textContent = 'One payment · No subscription';
+            status.textContent = loading ? 'Checking price…' : available || localPreview
+                ? 'One payment · Tax included' : 'See pricing for availability';
             return;
         }
-        status.textContent = !available
+        status.textContent = loading ? 'Checking price…' : !available
             ? 'Checkout is currently unavailable.'
             : sandbox
                 ? 'Test checkout · No real charges'
                 : region === 'INR' ? 'Tax included · Indian billing address required' : 'Tax included · One payment';
         const signup = document.querySelector('#waitlist');
         if (signup)
-            signup.hidden = available;
-        get('span', review).textContent = available ? 'Get lifetime access' : 'How to get Pro';
+            signup.hidden = available || loading;
+        review.disabled = loading;
+        get('span', review).textContent = loading ? 'Checking price…' : available ? 'Get lifetime access' : 'How to get Pro';
         get('#order-summary').textContent = price + ' ' + region + ' · One payment';
+        const pricing = document.querySelector('#order-pricing');
+        if (pricing) {
+            pricing.hidden = !active;
+            if (active)
+                pricing.textContent = 'Launch discount applied automatically. Check that Dodo shows ' +
+                    price + ' before you pay.';
+        }
         get('#order-note').textContent = !available
             ? 'You can use LockinRa for free today. Version 1.10.0 includes an optional 14-day trial. Join the waitlist for a single launch email.'
             : sandbox
@@ -111,9 +163,16 @@ export function initPricing() {
                     ...shopPostOptions,
                     mode: sandbox ? 'same-origin' : 'cors',
                     headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({ region, term: 'lifetime' }),
+                    body: JSON.stringify({ region, term: 'lifetime', ...(!sandbox ? { expectedAmount: quote() } : {}) }),
                     signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),
                 });
+                if (response.status === 409) {
+                    if (controller.signal.aborted)
+                        return;
+                    checkout.disabled = true;
+                    message.textContent = 'The price changed. Close this window to review the current price.';
+                    return;
+                }
                 if (response.status !== 200 || response.redirected)
                     throw Error();
                 const destination = checkoutDestination((await response.json()).url, sandbox);
@@ -137,25 +196,78 @@ export function initPricing() {
             }
         };
     }
+    const poll = (teaser && live) || (document.body.dataset.commerce === 'on' && !!order);
+    loading = poll;
     if (url.searchParams.has('term') || (url.searchParams.has('currency') && region === 'USD'))
         select(region);
     else
         render();
-    if (document.body.dataset.commerce === 'on' && order && review && checkout) {
-        void pricingAvailability()
-            .then((data) => {
+    if (!poll)
+        return;
+    let busy = false;
+    let lastRead = 0;
+    async function refresh(force = false) {
+        if (busy || order?.open || document.hidden || (!force && Date.now() - lastRead < 30000))
+            return;
+        busy = true;
+        try {
+            const data = await pricingAvailability();
+            if (order?.open)
+                return;
+            if (live && data.plans.length) {
+                const offer = data.launch;
+                if (!offer || !meter)
+                    throw Error('Refresh pricing');
+                for (const currency of ['USD', 'INR']) {
+                    const expected = offer.claimed < offer.limit ? rates[currency].lifetime : rates[currency].standard;
+                    if (offer.prices[currency].standard !== rates[currency].standard * 100 ||
+                        offer.prices[currency].amount !== expected * 100)
+                        throw Error('Price mismatch');
+                }
+                baseline ??= offer.claimed;
+                try {
+                    localStorage.setItem(countKey, String(offer.claimed));
+                }
+                catch { /* Optional. */ }
+            }
+            launch = data.launch;
             sandbox = data.test;
             ready = data.plans;
-            render();
-            if (enabled() && url.hash === '#review' && !order.open) {
-                if (reviewOnWebsite(region) || location.origin !== website)
-                    return;
-                history.replaceState(history.state, '', location.pathname + location.search);
-                order.showModal();
-            }
-        })
-            .catch(() => {
-            status.textContent = 'Checkout is unavailable.';
-        });
+            lastRead = Date.now();
+        }
+        catch {
+            if (order?.open)
+                return;
+            launch = undefined;
+            ready = [];
+        }
+        finally {
+            busy = false;
+        }
+        loading = false;
+        render();
+        if (order && enabled() && location.hash === '#review' && !order.open) {
+            if (reviewOnWebsite(region) || location.origin !== website)
+                return;
+            history.replaceState(history.state, '', location.pathname + location.search);
+            order.showModal();
+        }
     }
+    order?.addEventListener('close', () => void refresh(true));
+    document.addEventListener('visibilitychange', () => { if (visible || !teaser)
+        void refresh(); });
+    window.addEventListener('pageshow', event => { if (event.persisted)
+        void refresh(true); });
+    const card = get('.lifetime');
+    let visible = !teaser;
+    const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible)
+            void refresh();
+    }, { rootMargin: '300px' });
+    observer.observe(card);
+    window.setInterval(() => { if (visible && !document.hidden)
+        void refresh(); }, 60000);
+    if (!teaser)
+        void refresh();
 }

@@ -37,7 +37,21 @@ async function readPlans(origin, local, send) {
         data.plans.some((key) => key !== 'USD_lifetime' && key !== 'INR_lifetime') ||
         data.plans.length !== new Set(data.plans).size)
         throw Error('Unexpected plans');
-    return { plans: data.plans, test: local };
+    const result = { plans: data.plans, test: local };
+    if (data.launch != null && !local) {
+        const offer = data.launch;
+        if (offer.limit !== 670 || !Number.isSafeInteger(offer.claimed) ||
+            offer.claimed < 0 || offer.claimed > offer.limit)
+            throw Error('Invalid launch count');
+        for (const region of ['USD', 'INR']) {
+            const quote = offer.prices?.[region];
+            if (!Number.isSafeInteger(quote?.amount) || quote.amount < 1 ||
+                !Number.isSafeInteger(quote.standard) || quote.standard < quote.amount)
+                throw Error('Invalid quote');
+        }
+        result.launch = offer;
+    }
+    return result;
 }
 export function reviewOnWebsite(currency) {
     if (location.origin !== shop)

@@ -183,7 +183,7 @@
   width: min(100%, 17rem);
   margin: 0 auto .9rem;
   border-radius: .85rem;
-  padding: .7rem .85rem .8rem;
+  padding: .78rem .9rem .88rem;
   background: color-mix(in srgb, var(--surface) 93%, transparent);
   color: var(--ink);
   text-align: left;
@@ -193,36 +193,44 @@
   line-height: 1.35;
 }
 .launch-numbers {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .25rem;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .56rem;
+  text-align: center;
+}
+#launch-claimed {
+  padding-inline: 1rem;
+  font-weight: 590;
+  text-wrap: balance;
 }
 .launch-numbers strong { color: var(--primary); font-weight: 675; }
-.launch-numbers:has(#launch-pace:not([hidden])) {
-  flex-direction: column;
-  align-items: center;
-  gap: .4rem;
+.launch-meter.low .launch-numbers::after {
+  content: '';
+  position: absolute;
+  inset-block-start: .3rem;
+  inset-inline-end: 0;
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  color: var(--success);
+  background: currentColor;
+  box-shadow: 0 0 0 .18rem color-mix(in srgb, currentColor 15%, transparent);
+  pointer-events: none;
 }
 .launch-status {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: .25rem .5rem;
+  gap: .35rem .62rem;
   color: var(--primary);
   font-weight: 640;
 }
 #launch-pace { white-space: nowrap; }
-#launch-pace small {
-  display: block;
-  color: var(--muted);
-  font-size: .72rem;
-  font-weight: 510;
-}
 .launch-meter progress {
   display: block;
-  margin-top: .52rem;
+  margin-top: .68rem;
   width: 100%;
   height: .36rem;
   border-radius: 1rem;
@@ -239,9 +247,8 @@
 }
 .launch-meter progress::-moz-progress-bar { border-radius: 1rem; background: var(--primary); }
 .launch-meter.low { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 42%, transparent); }
-.launch-meter.low .launch-numbers { align-items: center; }
 .launch-meter.low #launch-left {
-  padding: .18rem .42rem;
+  padding: .22rem .5rem;
   border-radius: .4rem;
   color: var(--on-primary);
   background: var(--primary);
@@ -261,6 +268,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .launch-meter progress::-webkit-progress-value { transition: width .45s var(--out); }
+  .launch-meter.low .launch-numbers::after { animation: launch-pulse 3.2s ease-in-out infinite; }
+  @keyframes launch-pulse {
+    0%, 100% { color: var(--success); opacity: 1; transform: scale(1); }
+    24%, 76% { color: var(--success); opacity: .08; transform: scale(.7); }
+    26%, 74% { color: var(--danger); opacity: .08; transform: scale(.7); }
+    50% { color: var(--danger); opacity: 1; transform: scale(1); }
+  }
 }
 .license-face .btn {
   margin-top: auto;

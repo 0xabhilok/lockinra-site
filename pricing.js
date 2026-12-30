@@ -52,6 +52,18 @@ export function initPricing() {
                 const progress = get('#launch-progress');
                 progress.max = launch.limit;
                 progress.value = left;
+                const recent = document.querySelector('#recent-buyers');
+                if (recent) {
+                    const count = launch.buyersLastFiveDays;
+                    const valid = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
+                    const label = valid
+                        ? count.toLocaleString('en-US') + (count === 1 ? ' person' : ' people') +
+                            ' bought lifetime Pro here in the past 5 days.'
+                        : '';
+                    if (recent.textContent !== label)
+                        recent.textContent = label;
+                    recent.hidden = !valid;
+                }
                 const change = get('#launch-change');
                 const delta = launch.claimed - (baseline ?? launch.claimed);
                 change.hidden = delta <= 0 || left === 0;

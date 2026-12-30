@@ -32,7 +32,7 @@ export function initPricing() {
     const localPreview = !live && document.body.dataset.commerce !== 'on';
     // The server decides the current tier. Browser storage only supplies a
     // comparison with a real count this browser has previously displayed.
-    const enabled = () => ready.includes(region + '_lifetime');
+    const enabled = () => ready.includes(region + '_lifetime') && !launch?.allReserved;
     function render() {
         const price = launch || sandbox || localPreview ? money(region, quote()) : '—';
         amount.toggleAttribute('data-wide', price.length > 5);
@@ -49,7 +49,8 @@ export function initPricing() {
                 get('#after-launch').textContent = money(region, standard) + ' after launch';
                 get('#price-saving').textContent = 'Save ' + money(region, standard - current);
                 get('#launch-claimed').textContent = combined + ' out of ' + launch.limit + ' claimed';
-                get('#launch-left').textContent = left === 0 ? 'Offer ended' : (low ? 'Only ' : '') + left + ' left';
+                get('#launch-left').textContent = left === 0 ? 'Offer ended'
+                    : launch.allReserved ? left + ' on hold' : (low ? 'Only ' : '') + left + ' left';
                 meter.classList.toggle('low', low);
                 const progress = get('#launch-progress');
                 progress.max = launch.limit;
@@ -87,6 +88,19 @@ export function initPricing() {
         for (const link of all('[data-plan-link]')) {
             link.setAttribute('href', './pricing.html' + (region === 'INR' ? '?currency=INR' : '') + link.hash);
         }
+        const signup = document.querySelector('#waitlist');
+        if (launch?.allReserved) {
+            status.textContent = 'Pending payments are holding the last discounts. Availability updates automatically.';
+            if (review) {
+                review.disabled = true;
+                get('span', review).textContent = 'Discounts on hold';
+            }
+            if (checkout)
+                checkout.hidden = true;
+            if (signup)
+                signup.hidden = true;
+            return;
+        }
         const available = enabled();
         if (!order || !review || !checkout) {
             status.textContent = loading ? 'Checking price…' : available || localPreview
@@ -98,7 +112,6 @@ export function initPricing() {
             : sandbox
                 ? 'Test checkout · No real charges'
                 : region === 'INR' ? 'Tax included · Indian billing address required' : 'Tax included · One payment';
-        const signup = document.querySelector('#waitlist');
         if (signup)
             signup.hidden = available || loading;
         review.disabled = loading;
@@ -188,7 +201,7 @@ export function initPricing() {
                     if (controller.signal.aborted)
                         return;
                     checkout.disabled = true;
-                    message.textContent = 'The price changed. Close this window to review the current price.';
+                    message.textContent = 'Availability changed. Close this window to review the current price and remaining offers.';
                     return;
                 }
                 if (response.status !== 200 || response.redirected)
@@ -224,8 +237,10 @@ export function initPricing() {
         return;
     let busy = false;
     let lastRead = 0;
+    let nextRead;
     async function refresh(force = false) {
-        if (busy || order?.open || document.hidden || (!force && Date.now() - lastRead < 30000))
+        const minimumDelay = launch?.allReserved ? 10000 : 30000;
+        if (busy || order?.open || document.hidden || (!force && Date.now() - lastRead < minimumDelay))
             return;
         busy = true;
         try {
@@ -264,6 +279,12 @@ export function initPricing() {
         }
         loading = false;
         render();
+        // Use one timer and check sooner while a pending payment holds the last place.
+        window.clearTimeout(nextRead);
+        nextRead = window.setTimeout(() => {
+            if (visible)
+                void refresh(true);
+        }, launch?.allReserved ? 15000 : 60000);
         if (order && enabled() && location.hash === '#review' && !order.open) {
             if (reviewOnWebsite(region) || location.origin !== website)
                 return;
@@ -284,8 +305,6 @@ export function initPricing() {
             void refresh();
     }, { rootMargin: '300px' });
     observer.observe(card);
-    window.setInterval(() => { if (visible && !document.hidden)
-        void refresh(); }, 60000);
     if (!teaser)
         void refresh();
 }

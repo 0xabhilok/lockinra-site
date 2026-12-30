@@ -53,8 +53,10 @@ async function readPlans(origin, local, send) {
         const outsideClaims = offer.outsideClaims ?? 0;
         if (!Number.isSafeInteger(outsideClaims) || outsideClaims < 0 || outsideClaims > offer.limit)
             throw Error('Invalid outside claim count');
-        const remaining = Math.max(0, offer.limit - outsideClaims - offer.claimed);
-        if (offer.remaining !== undefined && offer.remaining !== remaining)
+        const remaining = offer.limit - outsideClaims - offer.claimed;
+        if (remaining < 0 || (offer.remaining !== undefined && offer.remaining !== remaining) ||
+            (offer.allReserved !== undefined && typeof offer.allReserved !== 'boolean') ||
+            (offer.allReserved && !remaining))
             throw Error('Inconsistent availability');
         result.launch = { ...offer, outsideClaims, remaining };
     }

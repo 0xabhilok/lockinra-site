@@ -49,7 +49,14 @@ async function readPlans(origin, local, send) {
                 !Number.isSafeInteger(quote.standard) || quote.standard < quote.amount)
                 throw Error('Invalid quote');
         }
-        result.launch = offer;
+        // Accept the previous deployment's online-only snapshot during rollout.
+        const outsideClaims = offer.outsideClaims ?? 0;
+        if (!Number.isSafeInteger(outsideClaims) || outsideClaims < 0 || outsideClaims > offer.limit)
+            throw Error('Invalid outside claim count');
+        const remaining = Math.max(0, offer.limit - outsideClaims - offer.claimed);
+        if (offer.remaining !== undefined && offer.remaining !== remaining)
+            throw Error('Inconsistent availability');
+        result.launch = { ...offer, outsideClaims, remaining };
     }
     return result;
 }

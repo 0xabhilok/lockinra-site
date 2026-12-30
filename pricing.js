@@ -36,28 +36,38 @@ export function initPricing() {
     function render() {
         const price = launch || sandbox || localPreview ? money(region, quote()) : '—';
         amount.toggleAttribute('data-wide', price.length > 5);
-        const active = !!launch && launch.claimed < launch.limit;
+        const active = !!launch && launch.remaining > 0;
         if (meter) {
             get('#price-label').textContent = active ? 'Launch price · Lifetime' : 'Lifetime license';
             get('#launch-savings').hidden = !active;
             meter.hidden = !launch;
             if (launch) {
                 const { amount: current, standard } = launch.prices[region];
-                const left = launch.limit - launch.claimed;
+                const left = launch.remaining;
+                const combined = launch.limit - left;
+                const low = left > 0 && left <= launch.limit * 0.15;
                 get('#after-launch').textContent = money(region, standard) + ' after launch';
                 get('#price-saving').textContent = 'Save ' + money(region, standard - current);
-                get('#launch-claimed').textContent = launch.claimed + ' of ' + launch.limit + ' claimed';
-                get('#launch-left').textContent = left === 0 ? 'Offer ended' : (left <= 67 ? 'Only ' : '') + left + ' left';
-                meter.classList.toggle('low', left > 0 && left <= 67);
+                get('#launch-claimed').textContent = combined + ' out of ' + launch.limit + ' claimed';
+                get('#launch-left').textContent = left === 0 ? 'Offer ended' : (low ? 'Only ' : '') + left + ' left';
+                meter.classList.toggle('low', low);
                 const progress = get('#launch-progress');
                 progress.max = launch.limit;
-                progress.value = left;
+                progress.value = combined;
+                const outside = document.querySelector('#outside-claims');
+                if (outside) {
+                    outside.hidden = launch.outsideClaims === 0;
+                    outside.textContent = 'Includes ' + launch.outsideClaims + ' claims reported by LockinRa outside this checkout.';
+                }
                 const recent = document.querySelector('#recent-buyers');
                 if (recent) {
                     const count = launch.buyersLastFiveDays;
                     const valid = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
+                    // Only show a pace claim when the last five days of verified online
+                    // purchases could fill all remaining spots, with at least five buyers.
+                    const fast = valid && left > 0 && Math.min(count, launch.claimed) >= Math.max(5, left);
                     const label = valid
-                        ? count.toLocaleString('en-US') + (count === 1 ? ' person' : ' people') +
+                        ? (fast ? 'Filling fast · ' : '') + count.toLocaleString('en-US') + (count === 1 ? ' person' : ' people') +
                             ' bought lifetime Pro here in the past 5 days.'
                         : '';
                     if (recent.textContent !== label)
@@ -231,7 +241,7 @@ export function initPricing() {
                 if (!offer || !meter)
                     throw Error('Refresh pricing');
                 for (const currency of ['USD', 'INR']) {
-                    const expected = offer.claimed < offer.limit ? rates[currency].lifetime : rates[currency].standard;
+                    const expected = offer.remaining > 0 ? rates[currency].lifetime : rates[currency].standard;
                     if (offer.prices[currency].standard !== rates[currency].standard * 100 ||
                         offer.prices[currency].amount !== expected * 100)
                         throw Error('Price mismatch');

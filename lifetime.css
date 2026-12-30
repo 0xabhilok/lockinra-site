@@ -217,7 +217,23 @@
   background: var(--primary);
 }
 .launch-meter progress::-moz-progress-bar { border-radius: 1rem; background: var(--primary); }
-.launch-meter.low { box-shadow: inset 0 0 0 1px var(--primary); }
+.launch-meter.low { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 42%, transparent); }
+.launch-meter.low .launch-numbers { align-items: center; }
+.launch-meter.low #launch-left {
+  padding: .18rem .42rem;
+  border-radius: .4rem;
+  color: var(--on-primary);
+  background: var(--primary);
+  white-space: nowrap;
+}
+#outside-claims:not([hidden]) {
+  display: block;
+  margin-top: .58rem;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
 #recent-buyers:not([hidden]) {
   display: block;
   margin-top: .58rem;
